@@ -1363,9 +1363,16 @@ body {
 
   .mobile-nav { display: flex; }
   .alt-view { padding: 12px 10px 24px; }
-  .filter-bar { padding: 6px 10px; gap: 8px; overflow-x: hidden; }
-  .search-wrap { flex: 0 0 42%; min-width: 125px; }
-  .filter-chips { flex: 1; min-width: 0; overflow-x: auto; }
+  .sidebar-header { display: none; }
+  .filter-bar {
+    padding: 6px 10px 8px;
+    gap: 6px;
+    flex-wrap: wrap;
+    overflow-x: hidden;
+  }
+  .search-wrap { flex: 1 0 100%; width: 100%; }
+  #search-input { font-size: 0.86rem; padding: 6px 10px; }
+  .filter-chips { flex: 1 0 100%; width: 100%; min-width: 0; overflow-x: auto; padding-bottom: 1px; }
 
   .mapas-view { flex-direction: column; }
   .mapas-left {

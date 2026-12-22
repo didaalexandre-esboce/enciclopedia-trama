@@ -54,13 +54,21 @@ window.FAMILIA_EXTRA_PERSONAGENS = [
 ];
 
 window.FAMILIA_PDF = {
+  jesus: {
+    periodoAproximado: "Nascido por volta de 4–6 a.C. em Belém (Judeia). Viveu cerca de 30 anos em Nazaré antes de iniciar o ministério público (~27 d.C.), encerrado com a crucificação em Jerusalém (~30–33 d.C.).",
+    ondeEstavaCrucificacao: "Foi preso no Getsêmani na Quinta-feira à noite, julgado diante de Anás, Caifás, Sinédrio, Pôncio Pilatos e Herodes Antipas, e crucificado no Gólgota (Calvário) na Sexta-feira por volta do meio-dia.",
+    missaoEMorteResumo: "Pregou o Reino de Deus principalmente na Galileia (baseado em Cafarnaum), formou os Doze Apóstolos e enviou os Setenta Discípulos. Morreu na cruz em Jerusalém sob Pôncio Pilatos; no terceiro dia os relatos anunciam o sepulcro vazio e a Ressurreição.",
+    resumoHistoria: "Centro de toda a fé cristã e da história que dá origem à Igreja Primitiva. Sua mensagem de amor, perdão, Eucaristia e Reino de Deus foi transmitida pelas testemunhas oculares (Maria, os Apóstolos e os primeiros discípulos) às gerações seguintes.",
+    morteOnde: "No Gólgota (Calvário), nos arredores de Jerusalém (atual Basílica do Santo Sepulcro), por volta de 15h (hora nona).",
+    morteComo: "Crucificação romana após flagelação e coroa de espinhos. Antes de morrer, entregou Maria aos cuidados do apóstolo João e foi sepultado em um túmulo novo por José de Arimateia e Nicodemos."
+  },
   maria_nazare: {
-    periodoAproximado: "Nascida por volta de 18–16 a.C. na Galileia/Judeia. Esteve ao lado de Jesus durante todo o ministério e viveu após a ressurreição até cerca de 45–50 d.C.",
-    ondeEstavaCrucificacao: "Estava aos pés da cruz em Jerusalém, onde Jesus a confiou oficialmente aos cuidados do apóstolo João.",
-    missaoEMorteResumo: "Após a ressurreição e Pentecostes, permaneceu com a primeira comunidade em Jerusalém. Segundo a tradição antiga, foi levada por São João para Éfeso (atual Turquia), onde passou seus últimos anos.",
-    resumoHistoria: "Mãe de Jesus e figura central da memória familiar cristã. Relatos da infância de Jesus — como o nascimento em Belém e o episódio aos 12 anos no Templo — são atribuídos pela tradição à preservação feita por Maria e transmitida aos evangelistas.",
+    periodoAproximado: "Nascida por volta de 18–16 a.C. na Galileia/Judeia (filha de São Joaquim e Santa Ana). Acompanhou Jesus do nascimento à cruz e permaneceu com a primeira comunidade cristã até cerca de 45–50 d.C.",
+    ondeEstavaCrucificacao: "Estava em Jerusalém, de pé junto à cruz no Gólgota, onde Jesus a confiou oficialmente aos cuidados do apóstolo João (\"Eis a tua mãe\").",
+    missaoEMorteResumo: "Após a ressurreição, esteve reunida em oração com os apóstolos no Cenáculo em Pentecostes. Segundo a tradição antiga, foi acolhida por São João em Jerusalém e depois levada para Éfeso (atual Turquia), onde passou seus últimos anos.",
+    resumoHistoria: "Mãe de Jesus e primeira discípula fiel. Grande parte das memórias da infância de Jesus — a Anunciação, a visita a Santa Isabel em Ein Karem, o nascimento em Belém, a fuga para o Egito e o episódio aos 12 anos no Templo — foi preservada por Maria e transmitida à comunidade apostólica (especialmente ao círculo de João e Lucas).",
     morteOnde: "As duas grandes tradições antigas apontam Jerusalém (Monte Sião / Dormição) ou Éfeso (Turquia, na casa junto a São João).",
-    morteComo: "Na tradição católica, é celebrada na Assunção (término de sua vida terrena e elevação em corpo e alma); na tradição oriental fala-se em Dormição de Maria."
+    morteComo: "Na tradição católica, celebra-se a Assunção (término de sua vida terrena e elevação em corpo e alma); na tradição oriental, a Dormição de Maria."
   },
   jose_nazare: {
     periodoAproximado: "Nascido no século I a.C. (possivelmente em Belém ou Nazaré). Viveu até antes do início do ministério público de Jesus (por volta de 27 d.C.).",

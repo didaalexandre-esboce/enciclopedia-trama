@@ -30,8 +30,8 @@
       subtitulo: window.ESTUDO_IGREJA.subtitulo,
       icone: window.ESTUDO_IGREJA.icone,
       tipo: 'pessoas',
-      secondaryLabel: 'Passagem de Bastão',
-      mobSecondaryLabel: 'Bastão'
+      secondaryLabel: 'Sucessão',
+      mobSecondaryLabel: 'Sucessão'
     },
     {
       id: 'biblia',
@@ -1046,7 +1046,7 @@
       const baseList = getIgrejaList();
       alt.innerHTML = `
         <div class="alt-intro">
-          <h2>🤝 Passagem de Bastão</h2>
+          <h2>🤝 Sucessão</h2>
           <p>Toque em um grupo para abrir a lista e escolher alguém.</p>
         </div>
         ${grupos.map((g) => {
