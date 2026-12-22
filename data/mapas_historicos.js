@@ -1,6 +1,13 @@
 // Mapas históricos em alta definição convertidos dos PDFs de Dida (assets/mapas/)
 window.MAPAS_HISTORICOS = [
   {
+    id: "sucessao_oliveira",
+    titulo: "A Sucessão de Jesus (Oliveira)",
+    subtitulo: "Árvore visual da Família, Apóstolos, 70 Discípulos, Pais da Igreja e Bíblia",
+    imagem: "./assets/mapas/sucessao_jesus_oliveira.jpg",
+    indice: []
+  },
+  {
     id: "paulo_viagens",
     titulo: "Viagens Missionárias do Apóstolo Paulo",
     subtitulo: "Pontos 1 a 26 — Primeira, segunda, terceira viagem e viagem a Roma",

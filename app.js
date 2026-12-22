@@ -1047,7 +1047,11 @@
       alt.innerHTML = `
         <div class="alt-intro">
           <h2>🤝 Sucessão</h2>
-          <p>Toque em um grupo para abrir a lista e escolher alguém.</p>
+          <p>Toque na oliveira para ampliar ou escolha um grupo abaixo.</p>
+        </div>
+        <div class="sucessao-oliveira-card" id="open-oliveira-zoom" title="Toque para ampliar no modo Mapas">
+          <img src="./assets/mapas/sucessao_jesus_oliveira.jpg" alt="A Sucessão de Jesus — Oliveira estilizada" loading="lazy" />
+          <small>Toque na imagem para ampliar com zoom</small>
         </div>
         ${grupos.map((g) => {
           const members = baseList.filter((p) => p.elo === g.elo);
@@ -1068,6 +1072,14 @@
             </div>`;
         }).join('')}
       `;
+      const oliveiraCard = document.getElementById('open-oliveira-zoom');
+      if (oliveiraCard) {
+        oliveiraCard.addEventListener('click', () => {
+          mapasState.activeId = 'sucessao_oliveira';
+          resetMapaZoom();
+          switchView('mapas');
+        });
+      }
       alt.querySelectorAll('[data-toggle-group]').forEach((btn) => {
         btn.addEventListener('click', () => {
           btn.closest('.elo-group').classList.toggle('open');
