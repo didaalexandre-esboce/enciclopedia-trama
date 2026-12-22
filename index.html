@@ -26,7 +26,7 @@
         <h1>Enciclopédia Trama</h1>
         <select id="study-selector" class="study-selector" aria-label="Escolher estudo"></select>
       </div>
-      <p id="study-subtitle">De Jesus à Primeira Bíblia — Apóstolos, Padres e Concílios</p>
+      <p id="study-subtitle" class="hidden"></p>
     </div>
 
     <nav class="desktop-tabs" aria-label="Modos de visualização">
@@ -118,13 +118,13 @@
 
   <!-- NAVEGAÇÃO INFERIOR (CELULAR) -->
   <nav class="mobile-nav" aria-label="Navegação no celular">
-    <button class="mob-btn active" data-mob="mapa">
-      <span>🏠</span>
-      <small>Home</small>
-    </button>
-    <button class="mob-btn" data-mob="lista">
+    <button class="mob-btn active" data-mob="lista">
       <span>📋</span>
       <small>Lista</small>
+    </button>
+    <button class="mob-btn" data-mob="mapa">
+      <span>🗺️</span>
+      <small>Mapa</small>
     </button>
     <button class="mob-btn" data-mob="bastao" id="mob-secondary">
       <span>🤝</span>
@@ -133,10 +133,6 @@
     <button class="mob-btn" data-mob="mapas">
       <span>🧭</span>
       <small>Mapas</small>
-    </button>
-    <button class="mob-btn" data-mob="estudo">
-      <span>📚</span>
-      <small>Estudo</small>
     </button>
   </nav>
 

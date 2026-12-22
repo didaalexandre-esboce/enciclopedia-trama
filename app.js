@@ -1031,30 +1031,33 @@
 
     if (s.id === 'igreja') {
       const grupos = [
-        { elo: 'jesus', titulo: 'Jesus Cristo — A Cabeça' },
+        { elo: 'jesus', titulo: 'Jesus Cristo' },
         { elo: '0-familiares', titulo: 'Elo 0 — Família de Jesus e Precursor' },
-        { elo: '1-apostolos', titulo: 'Elo 1 — Apóstolos (testemunhas diretas)' },
-        { elo: '1b-70-discipulos', titulo: '70 Pós-Apóstolos / Discípulos' },
-        { elo: '2-padres-apostolicos', titulo: 'Elo 2 — Pais da Igreja / Padres Apostólicos' },
+        { elo: '1-apostolos', titulo: 'Elo 1 — Apóstolos' },
+        { elo: '1b-70-discipulos', titulo: 'Elo 2 — 70 Pós-Apóstolos / Discípulos' },
+        { elo: '2-padres-apostolicos', titulo: 'Elo 3 — Pais da Igreja e Bispos' },
         { elo: 'papas', titulo: 'Papas' },
         { elo: 'concilios', titulo: 'Concílios' },
         { elo: 'influenciaram-biblia', titulo: 'Influenciaram a Bíblia' },
         { elo: 'governantes', titulo: 'Governantes / Imperadores' },
         { elo: '5-historiadores', titulo: 'Historiadores' },
-        { elo: 'eventos', titulo: 'Eventos' }
+        { elo: 'eventos', titulo: 'Eventos e Cartas' }
       ];
       const baseList = getIgrejaList();
       alt.innerHTML = `
         <div class="alt-intro">
-          <h2>🤝 Passagem de Bastão — De Jesus às gerações seguintes</h2>
-          <p>Toque em qualquer pessoa para abrir a trilha completa até Jesus e ver seu caminho no mapa.</p>
+          <h2>🤝 Passagem de Bastão</h2>
+          <p>Toque em um grupo para abrir a lista e escolher alguém.</p>
         </div>
         ${grupos.map((g) => {
           const members = baseList.filter((p) => p.elo === g.elo);
           if (!members.length) return '';
           return `
             <div class="elo-group">
-              <div class="elo-group-title">${g.titulo} (${members.length})</div>
+              <button type="button" class="elo-group-title" data-toggle-group="1">
+                <span>${g.titulo} (${members.length})</span>
+                <span class="elo-chevron">▸</span>
+              </button>
               <div class="elo-cards">
                 ${members.map((p) => `
                   <button class="elo-card" style="border-left-color:${getEloColor(p.elo)}" data-open="${escapeHtml(p.id)}">
@@ -1065,6 +1068,11 @@
             </div>`;
         }).join('')}
       `;
+      alt.querySelectorAll('[data-toggle-group]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.closest('.elo-group').classList.toggle('open');
+        });
+      });
     } else if (s.id === 'biblia') {
       alt.innerHTML = `
         <div class="alt-intro">
@@ -1240,6 +1248,9 @@
   renderStudySelectors();
   bindEvents();
   renderAll(true);
+  if (window.innerWidth <= 768) {
+    setMobileTab('lista');
+  }
 
   // Registro PWA (funciona quando hospedado em HTTPS ou localhost)
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
