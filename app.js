@@ -1,0 +1,1248 @@
+/* Enciclopédia Trama — App Unificado (Desktop + Celular/PWA) */
+(function () {
+  // ===== ESTADO =====
+  const state = {
+    studyId: 'igreja',
+    view: 'mapa',       // 'mapa' | 'bastao'
+    mobTab: 'mapa',     // 'mapa' | 'lista' | 'bastao' | 'estudo'
+    filter: 'todos',
+    search: '',
+    selectedId: null,
+    journey: {
+      active: false,
+      personId: null,
+      personName: '',
+      stops: [],
+      index: 0,
+      timer: null
+    }
+  };
+
+  let map = null;
+  let markersLayer = null;
+  let journeyLayer = null;
+
+  // Catálogo unificado de estudos
+  const STUDIES = [
+    {
+      id: 'igreja',
+      nome: window.ESTUDO_IGREJA.nome,
+      subtitulo: window.ESTUDO_IGREJA.subtitulo,
+      icone: window.ESTUDO_IGREJA.icone,
+      tipo: 'pessoas',
+      secondaryLabel: 'Passagem de Bastão',
+      mobSecondaryLabel: 'Bastão'
+    },
+    {
+      id: 'biblia',
+      nome: window.ESTUDO_BIBLIA.nome,
+      subtitulo: window.ESTUDO_BIBLIA.subtitulo,
+      icone: window.ESTUDO_BIBLIA.icone,
+      tipo: 'marcos',
+      secondaryLabel: 'Linha do Tempo',
+      mobSecondaryLabel: 'Linha'
+    },
+    ...window.ESTUDOS_FUTUROS.map((f) => ({
+      id: f.id,
+      nome: f.nome,
+      subtitulo: f.subtitulo,
+      icone: f.icone,
+      tipo: 'futuro',
+      status: f.status,
+      personagens: f.personagens,
+      secondaryLabel: 'Visão Geral',
+      mobSecondaryLabel: 'Lista'
+    }))
+  ];
+
+  // ===== UTILITÁRIOS =====
+  function getStudy(id = state.studyId) {
+    return STUDIES.find((s) => s.id === id) || STUDIES[0];
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatYear(y) {
+    if (y === null || y === undefined || y === '') return '';
+    const n = Number(y);
+    if (Number.isNaN(n)) return String(y);
+    return n < 0 ? `${Math.abs(n)} a.C.` : `${n} d.C.`;
+  }
+
+  function getEloColor(elo) {
+    if (elo === 'jesus') return '#D97706';
+    if (elo === '0-familiares') return '#2E6F40';
+    if (elo === '1-apostolos') return '#8B2635';
+    if (elo === '2-padres-apostolicos') return '#B8860B';
+    if (elo === 'papas') return '#9A3412';
+    if (elo === '1b-70-discipulos') return '#C05621';
+    if (elo === 'concilios') return '#1D4ED8';
+    if (elo === 'influenciaram-biblia') return '#2B4C7E';
+    if (elo === 'governantes') return '#475569';
+    if (elo === 'eventos') return '#15803D';
+    if (elo === '5-historiadores') return '#5E4B8B';
+    return '#58574B';
+  }
+
+  function getLifeStops(p) {
+    if (p.trajetoVida && p.trajetoVida.length) return p.trajetoVida;
+    if (window.TRAJETOS_VIDA && window.TRAJETOS_VIDA[p.id]) return window.TRAJETOS_VIDA[p.id];
+    const stops = [];
+    if (p.latOrigem && p.lngOrigem) {
+      stops.push({
+        ano: p.anoInicio ? formatYear(p.anoInicio) : 'Início',
+        local: p.cidadeOrigem || 'Origem',
+        lat: p.latOrigem,
+        lng: p.lngOrigem,
+        resumo: `Início / origem registrada para ${p.nome}.`
+      });
+    }
+    if (p.lat && p.lng) {
+      stops.push({
+        ano: p.anoFim ? formatYear(p.anoFim) : (p.anoInicio ? formatYear(p.anoInicio) : 'Período'),
+        local: p.cidade || 'Local principal',
+        lat: p.lat,
+        lng: p.lng,
+        resumo: p.resumoLeigo || 'Local principal registrado neste estudo.'
+      });
+    }
+    return stops;
+  }
+
+  function getNoteKey(studyId, itemId) {
+    return `trama_note_${studyId}_${itemId}`;
+  }
+
+  // ===== MAPA LEAFLET (Esri World Topo — gratuito e sem API key) =====
+  function initMap() {
+    map = L.map('map', { zoomControl: true }).setView([36.5, 22.0], 5);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
+      maxZoom: 18
+    }).addTo(map);
+    markersLayer = L.layerGroup().addTo(map);
+    journeyLayer = L.layerGroup().addTo(map);
+  }
+
+  // Cache de retratos da Wikimedia (somente Apóstolos)
+  const WIKI_CACHE_KEY = 'trama_wiki_avatars_v2';
+  let wikiAvatars = {};
+  try { wikiAvatars = JSON.parse(localStorage.getItem(WIKI_CACHE_KEY) || '{}'); } catch (_) { wikiAvatars = {}; }
+  const wikiLoading = new Set();
+
+  function getInitials(nome) {
+    return String(nome || '?')
+      .replace(/^(São|Santo|Santa|Virgem)\s+/i, '')
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0] || '')
+      .join('')
+      .toUpperCase();
+  }
+
+  function isPersonComFoto(person) {
+    if (!person || person.elo === 'eventos' || person.elo === 'concilios' || person.isCidade) return false;
+    return true;
+  }
+
+  function ensureApostoloAvatar(id) {
+    if (window.WIKI_FOTOS_URL && window.WIKI_FOTOS_URL[id]) return;
+    if (!window.APOSTOLOS_WIKI_TITLES || !window.APOSTOLOS_WIKI_TITLES[id]) return;
+    if (wikiAvatars[id] !== undefined || wikiLoading.has(id)) return;
+    wikiLoading.add(id);
+    const title = encodeURIComponent(window.APOSTOLOS_WIKI_TITLES[id]);
+    fetch(`https://pt.wikipedia.org/api/rest_v1/page/summary/${title}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const src = data && data.thumbnail && data.thumbnail.source ? data.thumbnail.source : '';
+        wikiAvatars[id] = src;
+        try { localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiAvatars)); } catch (_) {}
+        if (src) {
+          document.querySelectorAll(`[data-avatar-id="${id}"]`).forEach((el) => {
+            const img = document.createElement('img');
+            img.className = el.className.replace('avatar-fallback', '').trim();
+            img.src = src;
+            img.alt = el.getAttribute('aria-label') || id;
+            img.loading = 'lazy';
+            img.dataset.avatarId = id;
+            el.replaceWith(img);
+          });
+        }
+      })
+      .catch(() => { wikiAvatars[id] = ''; })
+      .finally(() => wikiLoading.delete(id));
+  }
+
+  function renderAvatarHtml(person, sizeClass) {
+    if (!isPersonComFoto(person)) return '';
+    const preloaded = (window.WIKI_FOTOS_URL && window.WIKI_FOTOS_URL[person.id]) || '';
+    const cached = preloaded || wikiAvatars[person.id];
+    if (cached) {
+      return `<img class="${sizeClass}" src="${escapeHtml(cached)}" alt="${escapeHtml(person.nome)}" loading="lazy" data-avatar-id="${escapeHtml(person.id)}" onerror="this.outerHTML='<span class=\\'${sizeClass} avatar-fallback\\'>${escapeHtml(getInitials(person.nome))}</span>'" />`;
+    }
+    ensureApostoloAvatar(person.id);
+    return `<span class="${sizeClass} avatar-fallback" data-avatar-id="${escapeHtml(person.id)}" aria-label="${escapeHtml(person.nome)}">${escapeHtml(getInitials(person.nome))}</span>`;
+  }
+
+  // ===== ESTADO DOS MAPAS HISTÓRICOS =====
+  const mapasState = {
+    activeId: 'paulo_viagens',
+    scale: 1,
+    x: 0,
+    y: 0,
+    dragging: false,
+    startX: 0,
+    startY: 0
+  };
+
+  function applyMapaTransform() {
+    const img = document.getElementById('mapas-img');
+    if (!img) return;
+    img.style.transform = `translate(${mapasState.x}px, ${mapasState.y}px) scale(${mapasState.scale})`;
+    const lbl = document.getElementById('mz-level');
+    if (lbl) lbl.textContent = `${Math.round(mapasState.scale * 100)}%`;
+  }
+
+  function resetMapaZoom() {
+    mapasState.scale = 1;
+    mapasState.x = 0;
+    mapasState.y = 0;
+    applyMapaTransform();
+  }
+
+  function renderMapasView() {
+    const list = window.MAPAS_HISTORICOS || [];
+    const active = list.find((m) => m.id === mapasState.activeId) || list[0];
+    if (!active) return;
+
+    const left = document.getElementById('mapas-left');
+    left.innerHTML = `
+      <h3>🧭 Mapas Históricos</h3>
+      ${list.map((m) => `
+        <button class="mapa-choice-btn ${m.id === active.id ? 'active' : ''}" data-mapa-id="${escapeHtml(m.id)}">
+          <strong>${escapeHtml(m.titulo)}</strong>
+          <small>${escapeHtml(m.subtitulo)}</small>
+        </button>
+      `).join('')}
+    `;
+    left.querySelectorAll('[data-mapa-id]').forEach((b) => {
+      b.addEventListener('click', () => {
+        mapasState.activeId = b.dataset.mapaId;
+        resetMapaZoom();
+        renderMapasView();
+      });
+    });
+
+    document.getElementById('mapas-current-title').textContent = active.titulo;
+    const img = document.getElementById('mapas-img');
+    if (img.getAttribute('src') !== active.imagem) {
+      img.setAttribute('src', active.imagem);
+      img.setAttribute('alt', active.titulo);
+    }
+    applyMapaTransform();
+
+    const right = document.getElementById('mapas-right');
+    if (active.indice && active.indice.length) {
+      right.classList.remove('hidden');
+      right.innerHTML = `
+        <h3>📋 Índice (${active.indice.length} pontos)</h3>
+        ${active.indice.map((txt, idx) => `
+          <div class="indice-item">
+            <span class="indice-num">${idx + 1}</span>
+            <span>${escapeHtml(txt)}</span>
+          </div>
+        `).join('')}
+      `;
+    } else {
+      right.classList.add('hidden');
+      right.innerHTML = '';
+    }
+  }
+
+  // ===== SELETOR DE ESTUDOS =====
+  function renderStudySelectors() {
+    const sel = document.getElementById('study-selector');
+    sel.innerHTML = STUDIES.map(
+      (s) => `<option value="${s.id}" ${s.id === state.studyId ? 'selected' : ''}>${s.icone} ${escapeHtml(s.nome)}</option>`
+    ).join('');
+
+    const modalList = document.getElementById('study-modal-list');
+    modalList.innerHTML = STUDIES.map(
+      (s) => `
+        <button class="study-option-btn ${s.id === state.studyId ? 'active' : ''}" data-study="${s.id}">
+          <strong>${s.icone} ${escapeHtml(s.nome)}</strong>
+          <small>${escapeHtml(s.subtitulo)}</small>
+        </button>
+      `
+    ).join('');
+
+    modalList.querySelectorAll('.study-option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchStudy(btn.dataset.study);
+        document.getElementById('study-modal').classList.add('hidden');
+      });
+    });
+  }
+
+  function switchStudy(studyId) {
+    stopJourney();
+    state.studyId = studyId;
+    state.filter = 'todos';
+    state.search = '';
+    state.selectedId = null;
+    state.view = 'mapa';
+    state.mobTab = 'mapa';
+    document.getElementById('search-input').value = '';
+    closeDetail();
+
+    const s = getStudy(studyId);
+    document.getElementById('study-subtitle').textContent = s.subtitulo;
+    document.getElementById('tab-secondary').textContent = s.secondaryLabel;
+    document.getElementById('mob-secondary').querySelector('small').textContent = s.mobSecondaryLabel;
+    renderStudySelectors();
+    updateViewButtons();
+    renderAll(true);
+  }
+
+  // ===== FILTROS (mantendo exatamente a estrutura original do Dida) =====
+  function getChipsForStudy() {
+    if (state.studyId === 'igreja') {
+      return [
+        { id: 'jesus', label: 'Jesus Cristo' },
+        { id: '0-familiares', label: 'Família' },
+        { id: '1-apostolos', label: 'Apóstolos' },
+        { id: '2-padres-apostolicos', label: 'Pais da Igreja' },
+        { id: 'papas', label: 'Papas' },
+        { id: '1b-70-discipulos', label: '70 Pós-Apóstolos' },
+        { id: 'concilios', label: 'Concílios' },
+        { id: 'influenciaram-biblia', label: 'Influenciaram a Bíblia' },
+        { id: 'governantes', label: 'Governantes' },
+        { id: '5-historiadores', label: 'Historiadores' },
+        { id: 'eventos', label: 'Evento' },
+        { id: 'cidades', label: 'Cidades' },
+        { id: 'com-trajeto', label: '🛤️ Com Trajeto' },
+        { id: 'todos', label: 'Todos' }
+      ];
+    }
+    if (state.studyId === 'biblia') {
+      return [
+        { id: 'todos', label: 'Todos' },
+        ...window.ESTUDO_BIBLIA.CAMADAS.map((c) => ({ id: c, label: c.replace(/^\d+\.\s*/, '') }))
+      ];
+    }
+    return [{ id: 'todos', label: 'Todos' }];
+  }
+
+  function renderFilterChips() {
+    const container = document.getElementById('filter-chips');
+    const chips = getChipsForStudy();
+    container.innerHTML = chips
+      .map(
+        (c) => `<button class="chip ${state.filter === c.id ? 'active' : ''}" data-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+      )
+      .join('');
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        renderFilterChips();
+        renderAll(false);
+      });
+    });
+  }
+
+  function getCartasAsEventos() {
+    const db = window.CARTAS_E_TEXTOS;
+    if (!db) return [];
+    const paulinas = (db.cartasPaulinas || []).map((c) => ({
+      id: c.id,
+      nome: c.nome,
+      titulo: `${c.abrev} · ${c.grupo} (${c.dataAprox})`,
+      elo: 'eventos',
+      categoria: 'Carta Paulina',
+      isCarta: true,
+      isPaulina: true,
+      ordemCarta: c.ordem || 99,
+      anoInicio: c.dataAprox,
+      anoFim: '',
+      cidade: c.destinatario,
+      lat: c.lat,
+      lng: c.lng,
+      resumoLeigo: c.resumo,
+      cartaData: c
+    }));
+    const outros = (db.outrosTextos || []).map((c, idx) => ({
+      id: c.id,
+      nome: c.nome,
+      titulo: `${c.autor || c.grupo} (${c.dataAprox})`,
+      elo: 'eventos',
+      categoria: 'Texto da Igreja',
+      isCarta: true,
+      isPaulina: false,
+      ordemCarta: 100 + idx,
+      anoInicio: c.dataAprox,
+      anoFim: '',
+      cidade: c.localEscrita,
+      lat: c.lat,
+      lng: c.lng,
+      resumoLeigo: c.resumo,
+      cartaData: c
+    }));
+    return [...paulinas, ...outros];
+  }
+
+  function getIgrejaList() {
+    const base = window.ESTUDO_IGREJA.PERSONAGENS || [];
+    const extras = window.FAMILIA_EXTRA_PERSONAGENS || [];
+    const bispos = window.BISPOS_EXTRA_PERSONAGENS || [];
+    const cartas = getCartasAsEventos();
+    return [...base, ...extras, ...bispos, ...cartas];
+  }
+
+  function getFilteredItems() {
+    const q = state.search.trim().toLowerCase();
+    const s = getStudy();
+
+    if (s.id === 'igreja') {
+      if (state.filter === 'cidades') {
+        const cidadesObj = window.ESTUDO_IGREJA.CIDADES || {};
+        return Object.keys(cidadesObj)
+          .filter((nome) => !q || nome.toLowerCase().includes(q))
+          .map((nome) => {
+            const cidadeBase = nome.split(' (')[0].toLowerCase();
+            const rel = getIgrejaList().filter(
+              (p) =>
+                (p.cidade && p.cidade.toLowerCase().includes(cidadeBase)) ||
+                (p.cidadeOrigem && p.cidadeOrigem.toLowerCase().includes(cidadeBase))
+            );
+            return {
+              id: `cidade_${nome}`,
+              isCidade: true,
+              nome,
+              cidade: `${rel.length} registro(s) ligado(s)`,
+              elo: 'cidades',
+              lat: cidadesObj[nome].lat,
+              lng: cidadesObj[nome].lng,
+              relacionados: rel
+            };
+          });
+      }
+      return getIgrejaList()
+        .filter((p) => {
+          if (state.filter === 'com-trajeto') {
+            if (!(window.TRAJETOS_VIDA && window.TRAJETOS_VIDA[p.id])) return false;
+          } else if (state.filter !== 'todos') {
+            const matchElo = p.elo === state.filter || (p.elosExtras && p.elosExtras.includes(state.filter));
+            if (!matchElo) return false;
+          }
+          if (!q) return true;
+          return [p.nome, p.titulo, p.cidade, p.cidadeOrigem, p.resumoLeigo, p.anoInicio, p.anoFim]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        })
+        .sort((a, b) => {
+          if (state.filter === '0-familiares') return (a.ordemFamilia || 999) - (b.ordemFamilia || 999);
+          if (state.filter === '1-apostolos') {
+            const pA = a.ordemApostolo || 999;
+            const pB = b.ordemApostolo || 999;
+            if (pA !== pB) return pA - pB;
+          }
+          if (state.filter === 'eventos') {
+            // Cartas Paulinas sempre por cima, depois Outros Textos, depois eventos gerais
+            const cA = a.isCarta ? a.ordemCarta : 999;
+            const cB = b.isCarta ? b.ordemCarta : 999;
+            if (cA !== cB) return cA - cB;
+          }
+          const ordA = a.anoOrdem !== undefined ? a.anoOrdem : (Number(a.anoInicio) || 9999);
+          const ordB = b.anoOrdem !== undefined ? b.anoOrdem : (Number(b.anoInicio) || 9999);
+          if (ordA !== ordB) return ordA - ordB;
+          return (Number(a.anoFim) || 9999) - (Number(b.anoFim) || 9999);
+        });
+    }
+
+    if (s.id === 'biblia') {
+      return window.ESTUDO_BIBLIA.MARCOS.filter((m) => {
+        if (state.filter !== 'todos' && m.camada !== state.filter) return false;
+        if (!q) return true;
+        return [m.marco_documento_personagem, m.local, m.data_aproximada, m.resumo_debate, m.camada]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+      });
+    }
+
+    return (s.personagens || []).filter((p) => {
+      if (!q) return true;
+      return [p.nome, p.titulo, p.cidade, p.cidadeOrigem, p.resumoLeigo]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(q);
+    });
+  }
+
+  // ===== RENDERIZAÇÃO =====
+  function renderAll(fitBounds = false) {
+    const items = getFilteredItems();
+    renderFilterChips();
+    renderSidebar(items);
+    renderMarkers(items, fitBounds);
+    if (state.view === 'bastao') renderAltView(items);
+
+    const counter = document.getElementById('study-counter');
+    counter.textContent = `${items.length} registro(s)`;
+    document.getElementById('sidebar-count').textContent = items.length;
+  }
+
+  function renderSidebar(items) {
+    const list = document.getElementById('sidebar-list');
+    const s = getStudy();
+    document.getElementById('sidebar-title').textContent =
+      s.id === 'biblia' ? 'Marcos da Bíblia' : 'Personagens & Eventos';
+
+    if (!items.length) {
+      list.innerHTML = `<div style="padding:18px;text-align:center;color:#5F5D57;font-size:0.88rem;">
+        ${s.tipo === 'futuro' && !s.personagens.length
+          ? 'Tema pronto para receber seus primeiros estudos!'
+          : 'Nenhum registro encontrado.'}
+      </div>`;
+      return;
+    }
+
+    if (s.id === 'biblia') {
+      list.innerHTML = items
+        .map(
+          (m) => `
+          <button class="list-item ${state.selectedId === m.id ? 'selected' : ''}" data-id="${escapeHtml(m.id)}">
+            <div class="list-item-top">
+              <span class="list-item-name">${escapeHtml(m.marco_documento_personagem)}</span>
+              <span class="list-item-year">${escapeHtml(m.data_aproximada)}</span>
+            </div>
+            <div class="list-item-sub">${escapeHtml(m.local || '')}</div>
+          </button>`
+        )
+        .join('');
+    } else {
+      list.innerHTML = items
+        .map((p) => {
+          const hasRich = (p.trajetoVida && p.trajetoVida.length) || (window.TRAJETOS_VIDA && window.TRAJETOS_VIDA[p.id]);
+          const yr = p.anoInicio ? `${formatYear(p.anoInicio)}${p.anoFim ? ' – ' + formatYear(p.anoFim) : ''}` : '';
+          return `
+            <button class="list-item ${state.selectedId === p.id ? 'selected' : ''}" style="border-left-color:${getEloColor(p.elo)}" data-id="${escapeHtml(p.id)}">
+              <div class="list-item-row">
+                ${renderAvatarHtml(p, 'avatar-sm')}
+                <div class="list-item-body">
+                  <div class="list-item-top">
+                    <span class="list-item-name">${escapeHtml(p.nome)}</span>
+                    ${yr ? `<span class="list-item-year">${escapeHtml(yr)}</span>` : ''}
+                  </div>
+                  <div class="list-item-sub">${escapeHtml(p.cidade || p.titulo || '')}</div>
+                  ${hasRich ? `<span class="badge-trajeto">🛤️ Trajeto</span>` : ''}
+                </div>
+              </div>
+            </button>`;
+        })
+        .join('');
+    }
+
+    list.querySelectorAll('.list-item').forEach((btn) => {
+      btn.addEventListener('click', () => selectItem(btn.dataset.id));
+    });
+  }
+
+  function renderMarkers(items, fitBounds) {
+    markersLayer.clearLayers();
+    if (state.journey.active) return; // enquanto está no trajeto, destaca só o trajeto
+
+    const s = getStudy();
+    const bounds = [];
+
+    items.forEach((item) => {
+      const lat = item.lat;
+      const lng = item.lng;
+      if (lat == null || lng == null) return;
+
+      const color = s.id === 'biblia'
+        ? (window.ESTUDO_BIBLIA.STATUS_COLORS[item.status_do_texto] || '#58574B')
+        : getEloColor(item.elo);
+
+      const marker = L.circleMarker([lat, lng], {
+        radius: 8,
+        fillColor: color,
+        color: '#FFFFFF',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).addTo(markersLayer);
+
+      const label = s.id === 'biblia' ? item.marco_documento_personagem : item.nome;
+      marker.bindTooltip(label, { direction: 'top', offset: [0, -6] });
+      marker.on('click', () => selectItem(item.id));
+      bounds.push([lat, lng]);
+    });
+
+    if (fitBounds && bounds.length) {
+      map.fitBounds(bounds, { padding: [45, 45], maxZoom: s.id === 'ciencia' ? 5 : 6 });
+    }
+  }
+
+  // ===== CADEIA DE PASSAGEM DE BASTÃO =====
+  function buildAncestryChain(personId) {
+    const all = getIgrejaList();
+    const byId = Object.fromEntries(all.map((p) => [p.id, p]));
+    const chain = [];
+    const seen = new Set();
+    let curr = byId[personId];
+    while (curr && !seen.has(curr.id)) {
+      seen.add(curr.id);
+      chain.unshift(curr);
+      curr = curr.mestreId ? byId[curr.mestreId] : null;
+    }
+    return chain;
+  }
+
+  // ===== SELECIONAR ITEM E ABRIR FICHA =====
+  function selectItem(id) {
+    // Se havia um trajeto de OUTRA pessoa aberto no mapa, fecha e limpa na hora!
+    if (state.journey.active && state.journey.personId !== id) {
+      stopJourney();
+    }
+    state.selectedId = id;
+    const s = getStudy();
+    const panel = document.getElementById('detail-panel');
+    const content = document.getElementById('detail-content');
+
+    // No celular, se estava na aba Lista/Bastão, volta para o Mapa para ver o pino
+    if (window.innerWidth <= 768 && state.mobTab === 'lista') {
+      setMobileTab('mapa');
+    }
+
+    if (s.id === 'biblia') {
+      const m = window.ESTUDO_BIBLIA.MARCOS.find((x) => x.id === id);
+      if (!m) return;
+      if (m.lat != null && m.lng != null) map.setView([m.lat, m.lng], Math.max(map.getZoom(), 6));
+      const note = localStorage.getItem(getNoteKey(s.id, m.id)) || '';
+      content.innerHTML = `
+        <span class="detail-kicker">${escapeHtml(m.camada)}</span>
+        <h2 class="detail-title">${escapeHtml(m.marco_documento_personagem)}</h2>
+        <p class="detail-subtitle">${escapeHtml(m.status_do_texto || '')}</p>
+        <div class="detail-meta-grid">
+          <div class="meta-box"><small>Data</small><strong>${escapeHtml(m.data_aproximada)}</strong></div>
+          <div class="meta-box"><small>Local</small><strong>${escapeHtml(m.local)}</strong></div>
+        </div>
+        <div class="detail-block">
+          <h4>Resumo do Estudo</h4>
+          <p class="detail-text">${escapeHtml(m.resumo_debate)}</p>
+        </div>
+        ${m.fonte_caderno ? `<div class="detail-block"><h4>Fonte / Referência</h4><p class="detail-text" style="font-size:0.86rem;">${escapeHtml(m.fonte_caderno)}</p></div>` : ''}
+        <div class="detail-block">
+          <h4>Suas Anotações</h4>
+          <textarea class="note-textarea" id="note-box" placeholder="Escreva uma nota pessoal...">${escapeHtml(note)}</textarea>
+          <button class="btn-save-note" id="save-note-btn">Salvar anotação</button>
+        </div>
+      `;
+    } else {
+      if (id.startsWith('cidade_')) {
+        const nomeCidade = id.replace('cidade_', '');
+        const coords = window.ESTUDO_IGREJA.CIDADES[nomeCidade];
+        if (!coords) return;
+        if (coords.lat != null && coords.lng != null) map.flyTo([coords.lat, coords.lng], 7, { duration: 0.8 });
+        const cidadeBase = nomeCidade.split(' (')[0].toLowerCase();
+        const rel = window.ESTUDO_IGREJA.PERSONAGENS.filter(
+          (p) =>
+            (p.cidade && p.cidade.toLowerCase().includes(cidadeBase)) ||
+            (p.cidadeOrigem && p.cidadeOrigem.toLowerCase().includes(cidadeBase))
+        );
+        content.innerHTML = `
+          <span class="detail-kicker">Cidade Histórica</span>
+          <h2 class="detail-title">${escapeHtml(nomeCidade)}</h2>
+          <p class="detail-subtitle">${rel.length} registro(s) ligado(s)</p>
+          <div class="detail-block">
+            <h4>Quem passou, viveu ou atuou aqui</h4>
+            <div class="link-chips">
+              ${rel.map((r) => `<button class="link-chip" data-jump="${escapeHtml(r.id)}">${escapeHtml(r.nome)}</button>`).join('') || '<span style="color:#666;font-size:0.86rem;">Nenhum registro ligado ainda.</span>'}
+            </div>
+          </div>
+        `;
+        content.querySelectorAll('[data-jump]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.filter = 'todos';
+            selectItem(b.dataset.jump);
+          });
+        });
+        panel.classList.remove('hidden');
+        renderSidebar(getFilteredItems());
+        return;
+      }
+
+      const list = s.id === 'igreja' ? getIgrejaList() : (s.personagens || []);
+      const p = list.find((x) => x.id === id);
+      if (!p) return;
+      if (p.lat != null && p.lng != null && !state.journey.active) {
+        map.setView([p.lat, p.lng], Math.max(map.getZoom(), s.id === 'ciencia' ? 5 : 6));
+      }
+
+      // Ficha especial para Cartas e Textos (dentro de Home -> Evento)
+      if (p.isCarta && p.cartaData) {
+        const c = p.cartaData;
+        const db = window.CARTAS_E_TEXTOS || {};
+        const note = localStorage.getItem(getNoteKey(s.id, p.id)) || '';
+        content.innerHTML = `
+          <span class="detail-kicker">${escapeHtml(c.grupo)}</span>
+          <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(c.nome)}</h2>
+          ${c.grego || c.latim ? `<p class="carta-orig">${escapeHtml(c.grego || '')}${c.grego && c.latim ? ' · ' : ''}${escapeHtml(c.latim || '')}</p>` : ''}
+          <div class="detail-meta-grid">
+            <div class="meta-box"><small>${p.isPaulina ? 'Enviada para' : 'Autor'}</small><strong>${escapeHtml(p.isPaulina ? c.destinatario : (c.autor || '—'))}</strong></div>
+            <div class="meta-box"><small>Data aproximada</small><strong>${escapeHtml(c.dataAprox || '—')}</strong></div>
+            <div class="meta-box" style="grid-column:1/-1;"><small>Local de escrita</small><strong>${escapeHtml(c.localEscrita || '—')}</strong></div>
+          </div>
+          <div class="detail-block">
+            <h4>Sobre este texto</h4>
+            <p class="detail-text">${escapeHtml(c.resumo)}</p>
+          </div>
+          ${c.autoria ? `
+            <div class="detail-block">
+              <h4>Autoria</h4>
+              <p class="detail-text">${escapeHtml(c.autoria)}</p>
+            </div>` : ''}
+          ${p.isPaulina && db.cartasPerdidas && db.cartasPerdidas.length ? `
+            <div class="carta-perdidas">
+              <h4>Cartas Paulinas mencionadas / perdidas</h4>
+              <ul>
+                ${db.cartasPerdidas.map((txt) => `<li>${escapeHtml(txt)}</li>`).join('')}
+              </ul>
+            </div>` : ''}
+          <div class="detail-block">
+            <h4>Estudo Dida (Notas)</h4>
+            <textarea class="note-textarea" id="note-box" placeholder="Escreva aqui suas notas de estudo...">${escapeHtml(note)}</textarea>
+            <button class="btn-save-note" id="save-note-btn">Salvar anotação</button>
+          </div>
+        `;
+        const saveBtn = document.getElementById('save-note-btn');
+        if (saveBtn) {
+          saveBtn.addEventListener('click', () => {
+            localStorage.setItem(getNoteKey(s.id, id), document.getElementById('note-box').value);
+            saveBtn.textContent = 'Salvo ✓';
+            setTimeout(() => (saveBtn.textContent = 'Salvar anotação'), 1400);
+          });
+        }
+        panel.classList.remove('hidden');
+        renderSidebar(getFilteredItems());
+        return;
+      }
+
+      const stops = getLifeStops(p);
+      const especiais = (window.TRAJETOS_ESPECIAIS && window.TRAJETOS_ESPECIAIS[p.id]) || [];
+      const pdfInfo = (window.APOSTOLOS_PDF && window.APOSTOLOS_PDF[p.id]) || (window.FAMILIA_PDF && window.FAMILIA_PDF[p.id]) || null;
+      const chain = s.id === 'igreja' ? buildAncestryChain(p.id) : [];
+      const discipulos = s.id === 'igreja' && p.discipulosIds
+        ? p.discipulosIds.map((did) => list.find((x) => x.id === did)).filter(Boolean)
+        : [];
+      const note = localStorage.getItem(getNoteKey(s.id, p.id)) || '';
+
+      // Ordem pedida por Dida (sem a palavra "Resumão"):
+      // 1. Pessoa -> 2. Fatos / História -> 3. Trajeto(s) no mapa -> 4. Morte -> 5. Passagem de Bastão -> 6. Estudo Dida
+      content.innerHTML = `
+        <span class="detail-kicker">${escapeHtml(p.categoria || s.nome)}</span>
+        <div class="detail-header-row">
+          ${renderAvatarHtml(p, 'avatar-lg')}
+          <div>
+            <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(p.nome)}</h2>
+            <p class="detail-subtitle">${escapeHtml(p.titulo || '')}</p>
+          </div>
+        </div>
+
+        <div class="detail-meta-grid">
+          <div class="meta-box"><small>Período</small><strong>${escapeHtml(p.anoInicio ? `${formatYear(p.anoInicio)}${p.anoFim ? ' – ' + formatYear(p.anoFim) : ''}` : 'A definir')}</strong></div>
+          <div class="meta-box"><small>Local principal</small><strong>${escapeHtml(p.cidade || '—')}</strong></div>
+        </div>
+
+        <div class="detail-block">
+          ${pdfInfo ? `
+            <div class="pdf-resumo-list">
+              <div class="pdf-resumo-item">
+                <strong>Período aproximado de vida / ministério</strong>
+                <p>${escapeHtml(pdfInfo.periodoAproximado)}</p>
+              </div>
+              <div class="pdf-resumo-item">
+                <strong>Onde estava na crucificação</strong>
+                <p>${escapeHtml(pdfInfo.ondeEstavaCrucificacao)}</p>
+              </div>
+              <div class="pdf-resumo-item">
+                <strong>Para onde foi em missão e morte</strong>
+                <p>${escapeHtml(pdfInfo.missaoEMorteResumo)}</p>
+              </div>
+              <div class="pdf-resumo-item">
+                <strong>História</strong>
+                <p>${escapeHtml(pdfInfo.resumoHistoria)}</p>
+              </div>
+            </div>
+          ` : `
+            <p class="detail-text">${escapeHtml(p.resumoLeigo || 'Ainda em construção.')}</p>
+          `}
+        </div>
+
+        ${(stops.length || especiais.length) ? `
+          <div class="detail-block">
+            <h4>Trajeto de Vida no Mapa</h4>
+            ${stops.length ? `
+              <button class="btn-life-map" id="btn-start-journey">
+                🛤️ ${p.id === 'jesus' ? 'Mapa da Vida de Jesus' : 'Ver vida no mapa'} (${stops.length} ${stops.length === 1 ? 'parada' : 'paradas'})
+              </button>` : ''}
+            ${especiais.map((esp, i) => `
+              <button class="btn-life-map btn-life-map-secondary" data-special-idx="${i}">
+                ${escapeHtml(esp.label)} (${esp.stops.length} paradas)
+              </button>`).join('')}
+          </div>` : ''}
+
+        ${pdfInfo && (pdfInfo.morteOnde || pdfInfo.morteComo) ? `
+          <div class="detail-block">
+            <h4>✝️ Morte</h4>
+            <div class="morte-box">
+              <div>
+                <strong>Onde morreu</strong>
+                <p>${escapeHtml(pdfInfo.morteOnde)}</p>
+              </div>
+              <div>
+                <strong>Como morreu</strong>
+                <p>${escapeHtml(pdfInfo.morteComo)}</p>
+              </div>
+            </div>
+          </div>` : ''}
+
+        ${chain.length > 1 ? `
+          <div class="detail-block">
+            <h4>🤝 Passagem de Bastão (de Jesus até aqui)</h4>
+            <div class="bastao-chain">
+              ${chain.map((c, idx) => `
+                ${idx > 0 ? '<div class="chain-arrow">↓ passou o bastão para</div>' : ''}
+                <button class="chain-step ${c.id === p.id ? 'current' : ''}" data-jump="${escapeHtml(c.id)}">
+                  <span>${escapeHtml(c.nome)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>` : ''}
+
+        ${discipulos.length ? `
+          <div class="detail-block">
+            <h4>➡️ Passou o bastão para</h4>
+            <div class="link-chips">
+              ${discipulos.map((d) => `<button class="link-chip" data-jump="${escapeHtml(d.id)}">${escapeHtml(d.nome)}</button>`).join('')}
+            </div>
+          </div>` : ''}
+
+        <div class="detail-block">
+          <h4>Estudo Dida (Notas)</h4>
+          <textarea class="note-textarea" id="note-box" placeholder="Escreva aqui suas notas de estudo / NotebookLM...">${escapeHtml(note)}</textarea>
+          <button class="btn-save-note" id="save-note-btn">Salvar anotação</button>
+        </div>
+      `;
+
+      const startBtn = document.getElementById('btn-start-journey');
+      if (startBtn) startBtn.addEventListener('click', () => startJourney(p, stops, p.id === 'jesus' ? 'Vida de Jesus' : p.nome));
+      content.querySelectorAll('[data-special-idx]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const esp = especiais[Number(b.dataset.specialIdx)];
+          if (esp) startJourney(p, esp.stops, `${p.nome} — ${esp.label.replace(/^[^\s]+\s*/, '')}`);
+        });
+      });
+      content.querySelectorAll('[data-jump]').forEach((b) => {
+        b.addEventListener('click', () => {
+          stopJourney();
+          selectItem(b.dataset.jump);
+        });
+      });
+    }
+
+    const saveBtn = document.getElementById('save-note-btn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const val = document.getElementById('note-box').value;
+        localStorage.setItem(getNoteKey(s.id, id), val);
+        saveBtn.textContent = 'Salvo ✓';
+        setTimeout(() => (saveBtn.textContent = 'Salvar anotação'), 1400);
+      });
+    }
+
+    panel.classList.remove('hidden');
+    renderSidebar(getFilteredItems());
+  }
+
+  function closeDetail() {
+    document.getElementById('detail-panel').classList.add('hidden');
+    state.selectedId = null;
+  }
+
+  // ===== TRAJETO DE VIDA NO MAPA =====
+  function startJourney(person, stops, customTitle) {
+    stopJourney();
+    state.journey.active = true;
+    state.journey.personId = person.id;
+    state.journey.personName = customTitle || person.nome;
+    state.journey.stops = stops;
+    state.journey.index = 0;
+
+    // No celular, fecha a ficha para mostrar o mapa + player limpo
+    if (window.innerWidth <= 768) {
+      document.getElementById('detail-panel').classList.add('hidden');
+      setMobileTab('mapa');
+    } else if (state.view !== 'mapa') {
+      switchView('mapa');
+    }
+
+    markersLayer.clearLayers();
+    document.getElementById('jp-person-name').textContent = state.journey.personName;
+    document.getElementById('journey-player').classList.remove('hidden');
+    drawJourney();
+  }
+
+  function drawJourney() {
+    journeyLayer.clearLayers();
+    const { stops, index } = state.journey;
+    if (!stops.length) return;
+
+    // Passo a passo: mostra SOMENTE até a parada atual (1 -> 1-2 -> 1-2-3...)
+    const visibleStops = stops.slice(0, index + 1);
+    const coords = visibleStops.map((st) => [st.lat, st.lng]);
+
+    if (coords.length > 1) {
+      // Trechos anteriores (mais suaves)
+      if (coords.length > 2) {
+        L.polyline(coords.slice(0, -1), {
+          color: '#8B2635',
+          weight: 3,
+          dashArray: '6, 6',
+          opacity: 0.45
+        }).addTo(journeyLayer);
+      }
+      // Último trecho (destaque do passo atual)
+      L.polyline(coords.slice(-2), {
+        color: '#8B2635',
+        weight: 4.5,
+        dashArray: '8, 6',
+        opacity: 0.95
+      }).addTo(journeyLayer);
+    }
+
+    visibleStops.forEach((st, idx) => {
+      const isActive = idx === index;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="journey-pin ${isActive ? 'active-stop' : ''}">${idx + 1}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const mk = L.marker([st.lat, st.lng], {
+        icon,
+        zIndexOffset: isActive ? 1000 : idx * 10
+      }).addTo(journeyLayer);
+      mk.bindTooltip(`${idx + 1}. ${st.local} (${st.ano})`, { direction: 'top', offset: [0, -10] });
+      mk.on('click', () => {
+        state.journey.index = idx;
+        drawJourney();
+      });
+    });
+
+    const cur = stops[index];
+    document.getElementById('jp-step-num').textContent = `${index + 1}/${stops.length}`;
+    document.getElementById('jp-step-year').textContent = cur.ano || '';
+    document.getElementById('jp-step-local').textContent = cur.local || '';
+    document.getElementById('jp-step-resumo').textContent = cur.resumo || '';
+
+    // Zoom inteligente conforme a distância do passo atual
+    if (index === 0) {
+      // Se todas as paradas estão bem próximas (ex.: dentro de Jerusalém), já começa em zoom 16!
+      const isCityScale = stops.length > 1 && map.distance([stops[0].lat, stops[0].lng], [stops[stops.length - 1].lat, stops[stops.length - 1].lng]) < 5000;
+      map.flyTo([cur.lat, cur.lng], isCityScale ? 16 : 9, { duration: 0.85 });
+    } else {
+      const prev = stops[index - 1];
+      const distKm = map.distance([prev.lat, prev.lng], [cur.lat, cur.lng]) / 1000;
+      if (distKm > 400) {
+        // Viagem longa (ex.: Belém -> Egito, Alemanha -> EUA): enquadra o trecho inteiro
+        map.flyToBounds([[prev.lat, prev.lng], [cur.lat, cur.lng]], {
+          paddingTopLeft: [60, 60],
+          paddingBottomRight: [60, 210],
+          maxZoom: 7,
+          duration: 0.9
+        });
+      } else if (distKm > 80) {
+        // Viagem regional (ex.: Nazaré -> Jerusalém): zoom médio
+        map.flyToBounds([[prev.lat, prev.lng], [cur.lat, cur.lng]], {
+          paddingTopLeft: [70, 70],
+          paddingBottomRight: [70, 220],
+          maxZoom: 9,
+          duration: 0.85
+        });
+      } else if (distKm < 2.5) {
+        // Dentro da mesma cidade (ex.: Últimas 24h em Jerusalém): aproxima nos prédios/ruas!
+        map.flyTo([cur.lat, cur.lng], 16, { duration: 0.8 });
+      } else {
+        // Mesmo entorno (ex.: Galileia / Jerusalém): aproxima bem!
+        map.flyTo([cur.lat, cur.lng], 10, { duration: 0.85 });
+      }
+    }
+  }
+
+  function stopJourney() {
+    if (state.journey.timer) {
+      clearInterval(state.journey.timer);
+      state.journey.timer = null;
+    }
+    state.journey.active = false;
+    document.getElementById('jp-play').textContent = '▶ Play';
+    document.getElementById('journey-player').classList.add('hidden');
+    if (journeyLayer) journeyLayer.clearLayers();
+    if (markersLayer) renderMarkers(getFilteredItems(), false);
+  }
+
+  function togglePlayJourney() {
+    const btn = document.getElementById('jp-play');
+    if (state.journey.timer) {
+      clearInterval(state.journey.timer);
+      state.journey.timer = null;
+      btn.textContent = '▶ Play';
+      return;
+    }
+    btn.textContent = '⏸ Pausar';
+    state.journey.timer = setInterval(() => {
+      if (state.journey.index < state.journey.stops.length - 1) {
+        state.journey.index++;
+        drawJourney();
+      } else {
+        clearInterval(state.journey.timer);
+        state.journey.timer = null;
+        btn.textContent = '▶ Play';
+      }
+    }, 3200);
+  }
+
+  // ===== VISÃO ALTERNATIVA (PASSAGEM DE BASTÃO / LINHA DO TEMPO) =====
+  function renderAltView(items) {
+    const alt = document.getElementById('alt-view');
+    const s = getStudy();
+
+    if (s.id === 'igreja') {
+      const grupos = [
+        { elo: 'jesus', titulo: 'Jesus Cristo — A Cabeça' },
+        { elo: '0-familiares', titulo: 'Elo 0 — Família de Jesus e Precursor' },
+        { elo: '1-apostolos', titulo: 'Elo 1 — Apóstolos (testemunhas diretas)' },
+        { elo: '1b-70-discipulos', titulo: '70 Pós-Apóstolos / Discípulos' },
+        { elo: '2-padres-apostolicos', titulo: 'Elo 2 — Pais da Igreja / Padres Apostólicos' },
+        { elo: 'papas', titulo: 'Papas' },
+        { elo: 'concilios', titulo: 'Concílios' },
+        { elo: 'influenciaram-biblia', titulo: 'Influenciaram a Bíblia' },
+        { elo: 'governantes', titulo: 'Governantes / Imperadores' },
+        { elo: '5-historiadores', titulo: 'Historiadores' },
+        { elo: 'eventos', titulo: 'Eventos' }
+      ];
+      const baseList = getIgrejaList();
+      alt.innerHTML = `
+        <div class="alt-intro">
+          <h2>🤝 Passagem de Bastão — De Jesus às gerações seguintes</h2>
+          <p>Toque em qualquer pessoa para abrir a trilha completa até Jesus e ver seu caminho no mapa.</p>
+        </div>
+        ${grupos.map((g) => {
+          const members = baseList.filter((p) => p.elo === g.elo);
+          if (!members.length) return '';
+          return `
+            <div class="elo-group">
+              <div class="elo-group-title">${g.titulo} (${members.length})</div>
+              <div class="elo-cards">
+                ${members.map((p) => `
+                  <button class="elo-card" style="border-left-color:${getEloColor(p.elo)}" data-open="${escapeHtml(p.id)}">
+                    <strong>${escapeHtml(p.nome)}</strong>
+                    <small>${escapeHtml(p.cidade || p.titulo || '')}</small>
+                  </button>`).join('')}
+              </div>
+            </div>`;
+        }).join('')}
+      `;
+    } else if (s.id === 'biblia') {
+      alt.innerHTML = `
+        <div class="alt-intro">
+          <h2>📜 Linha do Tempo da Formação da Bíblia</h2>
+          <p>Toque em qualquer marco para ver detalhes no mapa e o resumo do estudo.</p>
+        </div>
+        <div class="timeline-list">
+          ${items.map((m) => `
+            <button class="tl-card" data-open="${escapeHtml(m.id)}">
+              <div class="tl-year">${escapeHtml(m.data_aproximada)} · ${escapeHtml(m.camada)}</div>
+              <div class="tl-title">${escapeHtml(m.marco_documento_personagem)}</div>
+              <div class="tl-sub">${escapeHtml(m.resumo_debate)}</div>
+            </button>`).join('')}
+        </div>
+      `;
+    } else {
+      alt.innerHTML = `
+        <div class="empty-state">
+          <h3>${s.icone} ${escapeHtml(s.nome)}</h3>
+          <p>${items.length
+            ? 'Toque no Mapa para explorar os personagens já cadastrados neste tema.'
+            : 'Este estudo já está reservado na Enciclopédia. Quando você trouxer os resumos do NotebookLM, vamos preenchendo aqui!'}</p>
+        </div>
+      `;
+    }
+
+    alt.querySelectorAll('[data-open]').forEach((b) => {
+      b.addEventListener('click', () => {
+        switchView('mapa');
+        selectItem(b.dataset.open);
+      });
+    });
+  }
+
+  // ===== TROCA DE MODOS =====
+  function switchView(mode) {
+    state.view = mode;
+    const mapSec = document.getElementById('map-section');
+    const sidebar = document.getElementById('sidebar');
+    const alt = document.getElementById('alt-view');
+    const mapasView = document.getElementById('mapas-view');
+    const filterBar = document.querySelector('.filter-bar');
+
+    mapSec.classList.add('hidden');
+    sidebar.classList.add('hidden');
+    alt.classList.add('hidden');
+    mapasView.classList.add('hidden');
+    filterBar.classList.remove('hidden');
+
+    if (mode === 'bastao') {
+      closeDetail();
+      alt.classList.remove('hidden');
+      renderAltView(getFilteredItems());
+    } else if (mode === 'mapas') {
+      stopJourney();
+      closeDetail();
+      filterBar.classList.add('hidden');
+      mapasView.classList.remove('hidden');
+      renderMapasView();
+    } else {
+      mapSec.classList.remove('hidden');
+      sidebar.classList.remove('hidden');
+      setTimeout(() => map.invalidateSize(), 100);
+    }
+    updateViewButtons();
+  }
+
+  function setMobileTab(tab) {
+    state.mobTab = tab;
+    const ws = document.getElementById('workspace');
+    ws.classList.remove('mob-lista');
+
+    if (tab === 'estudo') {
+      document.getElementById('study-modal').classList.remove('hidden');
+      return;
+    }
+    if (tab === 'lista') {
+      switchView('mapa');
+      ws.classList.add('mob-lista');
+    } else if (tab === 'bastao') {
+      switchView('bastao');
+    } else if (tab === 'mapas') {
+      switchView('mapas');
+    } else {
+      switchView('mapa');
+    }
+    updateViewButtons();
+  }
+
+  function updateViewButtons() {
+    document.querySelectorAll('.btn-mode').forEach((b) => {
+      b.classList.toggle('active', b.dataset.view === state.view);
+    });
+    document.querySelectorAll('.mob-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mob === state.mobTab);
+    });
+  }
+
+  // ===== EVENTOS =====
+  function bindEvents() {
+    document.getElementById('study-selector').addEventListener('change', (e) => switchStudy(e.target.value));
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderAll(false);
+    });
+    document.querySelectorAll('.btn-mode').forEach((b) => {
+      b.addEventListener('click', () => switchView(b.dataset.view));
+    });
+    document.querySelectorAll('.mob-btn').forEach((b) => {
+      b.addEventListener('click', () => setMobileTab(b.dataset.mob));
+    });
+    document.getElementById('detail-close').addEventListener('click', closeDetail);
+    document.getElementById('study-modal-close').addEventListener('click', () => {
+      document.getElementById('study-modal').classList.add('hidden');
+      state.mobTab = state.view;
+      updateViewButtons();
+    });
+
+    // Journey player
+    document.getElementById('jp-close').addEventListener('click', stopJourney);
+    document.getElementById('jp-prev').addEventListener('click', () => {
+      if (state.journey.index > 0) {
+        state.journey.index--;
+        drawJourney();
+      }
+    });
+    document.getElementById('jp-next').addEventListener('click', () => {
+      if (state.journey.index < state.journey.stops.length - 1) {
+        state.journey.index++;
+        drawJourney();
+      }
+    });
+    document.getElementById('jp-play').addEventListener('click', togglePlayJourney);
+
+    // Controles de zoom e arraste dos Mapas Históricos
+    document.getElementById('mz-in').addEventListener('click', () => {
+      mapasState.scale = Math.min(4, +(mapasState.scale + 0.35).toFixed(2));
+      applyMapaTransform();
+    });
+    document.getElementById('mz-out').addEventListener('click', () => {
+      mapasState.scale = Math.max(0.75, +(mapasState.scale - 0.35).toFixed(2));
+      applyMapaTransform();
+    });
+    document.getElementById('mz-reset').addEventListener('click', resetMapaZoom);
+
+    const canvas = document.getElementById('mapas-canvas');
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.2 : -0.2;
+      mapasState.scale = Math.min(4.5, Math.max(0.75, +(mapasState.scale + delta).toFixed(2)));
+      applyMapaTransform();
+    }, { passive: false });
+
+    canvas.addEventListener('pointerdown', (e) => {
+      mapasState.dragging = true;
+      mapasState.startX = e.clientX - mapasState.x;
+      mapasState.startY = e.clientY - mapasState.y;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!mapasState.dragging) return;
+      mapasState.x = e.clientX - mapasState.startX;
+      mapasState.y = e.clientY - mapasState.startY;
+      applyMapaTransform();
+    });
+    const endDrag = () => { mapasState.dragging = false; };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+  }
+
+  // ===== INICIALIZAÇÃO =====
+  initMap();
+  renderStudySelectors();
+  bindEvents();
+  renderAll(true);
+
+  // Registro PWA (funciona quando hospedado em HTTPS ou localhost)
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+})();

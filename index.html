@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#58574B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trama Estudos" />
+  <title>Enciclopédia Trama — Mapas, Linhagens e Trajetos de Vida</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- CABEÇALHO -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-title-row">
+        <h1>Enciclopédia Trama</h1>
+        <select id="study-selector" class="study-selector" aria-label="Escolher estudo"></select>
+      </div>
+      <p id="study-subtitle">De Jesus à Primeira Bíblia — Apóstolos, Padres e Concílios</p>
+    </div>
+
+    <nav class="desktop-tabs" aria-label="Modos de visualização">
+      <button class="btn-mode active" data-view="mapa">Home</button>
+      <button class="btn-mode" data-view="bastao" id="tab-secondary">Passagem de Bastão</button>
+      <button class="btn-mode" data-view="mapas" id="tab-mapas">Mapas</button>
+    </nav>
+  </header>
+
+  <!-- BARRA DE BUSCA E FILTROS -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <input type="search" id="search-input" placeholder="Buscar pessoa, local, ano ou evento..." autocomplete="off" />
+    </div>
+    <div class="filter-chips" id="filter-chips"></div>
+    <div class="study-counter" id="study-counter"></div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="workspace" id="workspace">
+    <!-- LISTA LATERAL (Desktop) / ABA LISTA (Mobile) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <span id="sidebar-title">Personagens & Marcos</span>
+        <span class="sidebar-count" id="sidebar-count">0</span>
+      </div>
+      <div class="sidebar-list" id="sidebar-list"></div>
+    </aside>
+
+    <!-- ÁREA DO MAPA -->
+    <section class="map-section" id="map-section">
+      <div id="map"></div>
+
+      <!-- PLAYER DE TRAJETO DE VIDA -->
+      <div class="journey-player hidden" id="journey-player">
+        <div class="jp-top">
+          <div>
+            <span class="jp-badge">Trajeto de Vida</span>
+            <h3 id="jp-person-name"></h3>
+          </div>
+          <button class="jp-close" id="jp-close" title="Fechar trajeto" aria-label="Fechar trajeto">✕</button>
+        </div>
+        <div class="jp-step-info">
+          <div class="jp-step-meta">
+            <span class="jp-step-num" id="jp-step-num">1/5</span>
+            <span class="jp-step-year" id="jp-step-year"></span>
+            <span class="jp-step-local" id="jp-step-local"></span>
+          </div>
+          <p class="jp-step-resumo" id="jp-step-resumo"></p>
+        </div>
+        <div class="jp-controls">
+          <button class="jp-btn" id="jp-prev">← Anterior</button>
+          <button class="jp-btn jp-btn-play" id="jp-play">▶ Play</button>
+          <button class="jp-btn" id="jp-next">Próximo →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISÃO ALTERNATIVA: PASSAGEM DE BASTÃO / LINHA DO TEMPO -->
+    <section class="alt-view hidden" id="alt-view"></section>
+
+    <!-- VISÃO MAPAS HISTÓRICOS (Esquerda: lista | Centro: imagem HD zoomável | Direita: Índice) -->
+    <section class="mapas-view hidden" id="mapas-view">
+      <aside class="mapas-left" id="mapas-left"></aside>
+      <div class="mapas-stage" id="mapas-stage">
+        <div class="mapas-toolbar">
+          <strong id="mapas-current-title">Mapas Históricos</strong>
+          <div class="mapas-zoom-btns">
+            <button type="button" id="mz-out" title="Diminuir zoom">−</button>
+            <span id="mz-level">100%</span>
+            <button type="button" id="mz-in" title="Aumentar zoom">+</button>
+            <button type="button" id="mz-reset" title="Ajustar à tela">Ajustar</button>
+          </div>
+        </div>
+        <div class="mapas-canvas" id="mapas-canvas">
+          <img id="mapas-img" src="" alt="Mapa histórico" draggable="false" />
+        </div>
+      </div>
+      <aside class="mapas-right" id="mapas-right"></aside>
+    </section>
+
+    <!-- FICHA DETALHADA (Coluna Direita no Desktop / Gaveta Deslizante no Celular) -->
+    <aside class="detail-panel hidden" id="detail-panel" aria-live="polite">
+      <div class="sheet-handle" id="sheet-handle"></div>
+      <button class="detail-close" id="detail-close" aria-label="Fechar ficha">✕</button>
+      <div class="detail-content" id="detail-content"></div>
+    </aside>
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR (CELULAR) -->
+  <nav class="mobile-nav" aria-label="Navegação no celular">
+    <button class="mob-btn active" data-mob="mapa">
+      <span>🏠</span>
+      <small>Home</small>
+    </button>
+    <button class="mob-btn" data-mob="lista">
+      <span>📋</span>
+      <small>Lista</small>
+    </button>
+    <button class="mob-btn" data-mob="bastao" id="mob-secondary">
+      <span>🤝</span>
+      <small>Bastão</small>
+    </button>
+    <button class="mob-btn" data-mob="mapas">
+      <span>🧭</span>
+      <small>Mapas</small>
+    </button>
+    <button class="mob-btn" data-mob="estudo">
+      <span>📚</span>
+      <small>Estudo</small>
+    </button>
+  </nav>
+
+  <!-- MODAL RÁPIDO DE ESCOLHA DE ESTUDO (CELULAR) -->
+  <div class="study-modal hidden" id="study-modal">
+    <div class="study-modal-card">
+      <div class="study-modal-head">
+        <h3>Escolher Estudo</h3>
+        <button id="study-modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div class="study-modal-list" id="study-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet + Dados Modulares -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="./data/estudo_igreja.js"></script>
+  <script src="./data/estudo_biblia.js"></script>
+  <script src="./data/apostolos_resumos.js"></script>
+  <script src="./data/familia_resumos.js"></script>
+  <script src="./data/bispos_extras.js"></script>
+  <script src="./data/wiki_fotos_todos.js"></script>
+  <script src="./data/trajetos_vida.js"></script>
+  <script src="./data/mapas_historicos.js"></script>
+  <script src="./data/cartas_e_textos.js"></script>
+  <script src="./data/estudos_futuros.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

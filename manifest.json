@@ -1,0 +1,11 @@
+{
+  "name": "Enciclopédia Trama",
+  "short_name": "Trama Estudos",
+  "description": "Enciclopédia interativa de estudos históricos com mapas e trajetos de vida.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F0",
+  "theme_color": "#58574B",
+  "orientation": "portrait-primary",
+  "icons": []
+}
