@@ -48,7 +48,6 @@ window.WIKI_FOTOS_URL = {
   "tito": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Saint_Titus_%28Kosovo%2C_14th_c._Pech_Patriarch.%2C_S._Nicholas_church%29.jpg/330px-Saint_Titus_%28Kosovo%2C_14th_c._Pech_Patriarch.%2C_S._Nicholas_church%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "justo_eleuteropolis": "https://upload.wikimedia.org/wikipedia/commons/9/96/Saint_James_the_Just.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
   "parmenas": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Angelico%2C_niccolina_17.jpg/330px-Angelico%2C_niccolina_17.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "timao": "https://thumb.wikimedia.org/wikipedia/pt/thumb/b/b4/Corinthians_simbolo.png/330px-Corinthians_simbolo.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "simeao_cleofas": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Joseph_von_F%C3%BChrich_001.jpg/330px-Joseph_von_F%C3%BChrich_001.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "crescencio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Silvanus-Crescens-Silas.jpg/330px-Silvanus-Crescens-Silas.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "crispo": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Crispus.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
