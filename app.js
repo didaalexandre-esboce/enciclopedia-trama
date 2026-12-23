@@ -713,7 +713,7 @@
           </div>
           <div class="detail-block">
             <h4>Sobre este texto</h4>
-            <p class="detail-text">${escapeHtml(c.resumo)}</p>
+            <p class="detail-text" style="white-space:pre-line;">${escapeHtml(c.resumo)}</p>
           </div>
           ${c.autoria ? `
             <div class="detail-block">

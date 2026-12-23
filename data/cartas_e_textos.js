@@ -229,6 +229,18 @@ window.CARTAS_E_TEXTOS = {
   ],
   outrosTextos: [
     {
+      id: "texto_primazia_roma",
+      nome: "Primazia de Roma — Fontes dos Primeiros Séculos",
+      abrev: "PR",
+      grupo: "Doutrina e História",
+      autor: "Clemente, Inácio, Irineu, Cipriano, Sárdica, Jerônimo e Leão Magno",
+      dataAprox: "96 – 461 d.C.",
+      localEscrita: "Roma / Antioquia / Lyon / Cartago",
+      lat: 41.9022,
+      lng: 12.4539,
+      resumo: "Reunião dos principais testemunhos antigos que citam a autoridade e o papel de referência da Igreja de Roma nos primeiros séculos:\n\n• São Clemente de Roma (~96 d.C.) — 1ª Carta aos Coríntios: de Roma, intervém diretamente para restaurar a paz em Corinto, mesmo com o apóstolo João ainda vivo em Éfeso. [Já temos em PDF]\n\n• Santo Inácio de Antioquia (~107–110 d.C.) — Carta aos Romanos (saudação e cap. 3): chama Roma de 'a que preside no amor' e afirma 'vós ensinastes a outros'. [Já temos em PDF]\n\n• Santo Irineu de Lyon (~180 d.C.) — Contra as Heresias, III, 3, 2: afirma que com a Igreja de Roma (fundada por Pedro e Paulo) toda Igreja deve estar de acordo por sua origem mais excelente.\n\n• Papa Vítor I (189–198 d.C.) — Controvérsia da Páscoa: atua buscando unidade universal em torno da prática romana. [Já temos artigo em Apologistas]\n\n• São Cipriano de Cartago (~251 d.C.) — Carta 59 e Sobre a Unidade da Igreja: chama Roma de 'Cátedra de Pedro' e 'Igreja principal, de onde nasce a unidade sacerdotal' (contraponto: depois divergiu do Papa Estêvão sobre o rebatismo). [Já temos em Apologistas]\n\n• Concílio de Sárdica (~343–344 d.C.) — Cânones 3, 4 e 5: reconhece o direito de bispos depostos apelarem ao Bispo de Roma. [Já temos em Apologistas]\n\n• São Jerônimo (~376 d.C.) — Carta 15 ao Papa Dâmaso: 'Não sigo outro primado senão o de Cristo; por isso estou unido em comunhão com a Cátedra de Pedro.'\n\n• Papa São Leão Magno (~440–461 d.C.) — Sermões e Tomo a Flaviano: sistematiza a autoridade do Bispo de Roma como sucessor de Pedro (aclamado em Calcedônia, 451)."
+    },
+    {
       id: "texto_irineu_evangelhos",
       nome: "Irineu de Lyon — Os 4 Evangelhos e os 4 Símbolos",
       abrev: "Ir",
