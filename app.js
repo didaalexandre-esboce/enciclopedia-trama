@@ -402,9 +402,10 @@
     const base = window.ESTUDO_IGREJA.PERSONAGENS || [];
     const extras = window.FAMILIA_EXTRA_PERSONAGENS || [];
     const bispos = window.BISPOS_EXTRA_PERSONAGENS || [];
-    const igrejas = window.IGREJAS_EXTRA || [];
+    const hist = window.HISTORIADORES_EXTRA || [];
+    const igrejas = (window.IGREJAS_EXTRA || []).filter((i) => i.elo !== 'igrejas_hide');
     const cartas = getCartasAsEventos();
-    return [...base, ...extras, ...bispos, ...igrejas, ...cartas];
+    return [...base, ...extras, ...bispos, ...hist, ...igrejas, ...cartas];
   }
 
   function getFilteredItems() {
@@ -456,6 +457,9 @@
             const pA = a.ordemApostolo || 999;
             const pB = b.ordemApostolo || 999;
             if (pA !== pB) return pA - pB;
+          }
+          if (state.filter === 'igrejas') {
+            return (a.ordemIgreja || 999) - (b.ordemIgreja || 999);
           }
           if (state.filter === 'eventos') {
             // Cartas Paulinas sempre por cima, depois Outros Textos, depois eventos gerais

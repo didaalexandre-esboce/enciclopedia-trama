@@ -8,6 +8,13 @@ window.MAPAS_HISTORICOS = [
     indice: []
   },
   {
+    id: "patriarcados_pentarquia",
+    titulo: "Os Patriarcados Orientais (Pentarquia, 1800)",
+    subtitulo: "Mapa histórico das grandes sés apostólicas (Constantinopla, Alexandria, Antioquia e Jerusalém)",
+    imagem: "./assets/mapas/patriarcados_pentarquia.jpg",
+    indice: []
+  },
+  {
     id: "paulo_viagens",
     titulo: "Viagens Missionárias do Apóstolo Paulo",
     subtitulo: "Pontos 1 a 26 — Primeira, segunda, terceira viagem e viagem a Roma",

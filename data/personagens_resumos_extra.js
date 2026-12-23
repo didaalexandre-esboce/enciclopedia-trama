@@ -215,5 +215,13 @@ window.PERSONAGENS_RESUMOS_EXTRA = {
     resumoHistoria: "Sem Eusébio, perderíamos grande parte do que sabemos sobre os três primeiros séculos do cristianismo.",
     morteOnde: "Em Cesareia Marítima (Israel).",
     morteComo: "Morte natural por volta de 339 d.C."
+  },
+  hegesipo: {
+    periodoAproximado: "Nascido por volta de 110 d.C. (provável judeu-cristão). Viajou a Roma sob o Papa Aniceto (~150–168 d.C.) e faleceu por volta de 180 d.C.",
+    ondeEstavaCrucificacao: "Século II; fonte mais antiga conhecida sobre a sucessão de bispos de Jerusalém e Roma.",
+    missaoEMorteResumo: "Viajou por Corinto até Roma coletando e conferindo o ensinamento das comunidades locais para combater o gnosticismo e o marcionismo.",
+    resumoHistoria: "Escreveu os cinco livros das 'Memórias' (Hypomnemata). Quase toda a obra se perdeu, mas Eusébio preservou 8 trechos fundamentais (incluindo o relato da morte de Tiago, o Justo).",
+    morteOnde: "Provavelmente na Palestina ou em Roma (~180 d.C.).",
+    morteComo: "Morte natural em idade avançada."
   }
 };
