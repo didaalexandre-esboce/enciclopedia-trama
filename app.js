@@ -86,6 +86,7 @@
     if (elo === 'influenciaram-biblia') return '#2B4C7E';
     if (elo === 'governantes') return '#475569';
     if (elo === 'eventos') return '#15803D';
+    if (elo === 'igrejas') return '#0F766E';
     if (elo === '5-historiadores') return '#5E4B8B';
     return '#58574B';
   }
@@ -147,7 +148,7 @@
   }
 
   function isPersonComFoto(person) {
-    if (!person || person.elo === 'eventos' || person.elo === 'concilios' || person.isCidade) return false;
+    if (!person || person.elo === 'eventos' || person.elo === 'concilios' || person.elo === 'igrejas' || person.isCidade) return false;
     return true;
   }
 
@@ -318,6 +319,7 @@
         { id: '0-familiares', label: 'Família' },
         { id: '1-apostolos', label: 'Apóstolos' },
         { id: '2-padres-apostolicos', label: 'Pais da Igreja' },
+        { id: 'igrejas', label: 'Igrejas' },
         { id: 'papas', label: 'Papas' },
         { id: '1b-70-discipulos', label: '70 Pós-Apóstolos' },
         { id: 'concilios', label: 'Concílios' },
@@ -400,8 +402,9 @@
     const base = window.ESTUDO_IGREJA.PERSONAGENS || [];
     const extras = window.FAMILIA_EXTRA_PERSONAGENS || [];
     const bispos = window.BISPOS_EXTRA_PERSONAGENS || [];
+    const igrejas = window.IGREJAS_EXTRA || [];
     const cartas = getCartasAsEventos();
-    return [...base, ...extras, ...bispos, ...cartas];
+    return [...base, ...extras, ...bispos, ...igrejas, ...cartas];
   }
 
   function getFilteredItems() {
@@ -741,7 +744,7 @@
 
       const stops = getLifeStops(p);
       const especiais = (window.TRAJETOS_ESPECIAIS && window.TRAJETOS_ESPECIAIS[p.id]) || [];
-      const pdfInfo = (window.APOSTOLOS_PDF && window.APOSTOLOS_PDF[p.id]) || (window.FAMILIA_PDF && window.FAMILIA_PDF[p.id]) || null;
+      const pdfInfo = (window.APOSTOLOS_PDF && window.APOSTOLOS_PDF[p.id]) || (window.FAMILIA_PDF && window.FAMILIA_PDF[p.id]) || (window.PERSONAGENS_RESUMOS_EXTRA && window.PERSONAGENS_RESUMOS_EXTRA[p.id]) || null;
       const chain = s.id === 'igreja' ? buildAncestryChain(p.id) : [];
       const discipulos = s.id === 'igreja' && p.discipulosIds
         ? p.discipulosIds.map((did) => list.find((x) => x.id === did)).filter(Boolean)
@@ -1036,6 +1039,7 @@
         { elo: '1-apostolos', titulo: 'Elo 1 — Apóstolos' },
         { elo: '1b-70-discipulos', titulo: 'Elo 2 — 70 Pós-Apóstolos / Discípulos' },
         { elo: '2-padres-apostolicos', titulo: 'Elo 3 — Pais da Igreja e Bispos' },
+        { elo: 'igrejas', titulo: 'Primeiras Igrejas / Centros Cristãos' },
         { elo: 'papas', titulo: 'Papas' },
         { elo: 'concilios', titulo: 'Concílios' },
         { elo: 'influenciaram-biblia', titulo: 'Influenciaram a Bíblia' },
