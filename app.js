@@ -821,6 +821,28 @@
             </div>
           </div>` : ''}
 
+        ${p.sucessaoBispos && p.sucessaoBispos.length ? `
+          <div class="detail-block">
+            <h4>🏛️ Sucessão de Bispos e Patriarcas (${p.sucessaoBispos.length})</h4>
+            <div class="bispo-list">
+              ${p.sucessaoBispos.map((b) => b.id ? `
+                <button class="bispo-row linked" data-jump="${escapeHtml(b.id)}">
+                  <span class="bispo-num">${escapeHtml(b.num)}</span>
+                  <div class="bispo-info">
+                    <strong>${escapeHtml(b.nome)} ↗</strong>
+                    <small>${escapeHtml(b.periodo)}</small>
+                  </div>
+                </button>` : `
+                <div class="bispo-row">
+                  <span class="bispo-num">${escapeHtml(b.num)}</span>
+                  <div class="bispo-info">
+                    <strong>${escapeHtml(b.nome)}</strong>
+                    <small>${escapeHtml(b.periodo)}</small>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>` : ''}
+
         ${chain.length > 1 ? `
           <div class="detail-block">
             <h4>🤝 Passagem de Bastão (de Jesus até aqui)</h4>

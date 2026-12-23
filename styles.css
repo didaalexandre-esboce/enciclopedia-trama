@@ -562,6 +562,58 @@ body {
 
 .link-chip:hover { background: var(--gold-soft); border-color: var(--gold-accent); }
 
+/* LISTA DE BISPOS / PATRIARCAS NAS IGREJAS */
+.bispo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.bispo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-paper);
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  text-align: left;
+  width: 100%;
+}
+
+.bispo-row.linked {
+  background: #FBF6DF;
+  border-color: var(--gold-accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bispo-row.linked:hover {
+  background: var(--gold-soft);
+}
+
+.bispo-num {
+  min-width: 24px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--olive-main);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.bispo-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.bispo-info strong { display: block; font-size: 0.8rem; line-height: 1.25; }
+.bispo-info small { display: block; font-size: 0.7rem; color: var(--text-muted); margin-top: 1px; }
+
 /* NOTAS PESSOAIS */
 .note-textarea {
   width: 100%;
