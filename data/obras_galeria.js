@@ -1,5 +1,13 @@
 // Galeria de Obras, Pinturas e Imagens Históricas por personagem, carta ou cidade
 window.OBRAS_GALERIA = {
+  tiago_maior: [
+    {
+      src: "./assets/obras/rembrandt_santiago_oracao.jpg",
+      titulo: "Santiago em Oração",
+      artista: "Rembrandt van Rijn (1661)",
+      local: "Óleo sobre tela · 92,1 × 74,9 cm · Leiloado em 2007 por US$ 25,8 milhões"
+    }
+  ],
   jose_nazare: [
     {
       src: "./assets/obras/murillo_sagrada_familia.jpg",
