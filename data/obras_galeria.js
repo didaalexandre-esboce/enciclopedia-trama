@@ -68,6 +68,13 @@ window.OBRAS_GALERIA = {
 
 // Notas verificadas de curadoria (exibidas para TODOS os visitantes)
 window.NOTAS_CURADORIA = {
+  igreja_roma: [
+    {
+      autor: "Curadoria Trama (verificada)",
+      data: "Da Igreja Primitiva ao Estado do Vaticano",
+      texto: "Como a Igreja de Roma se tornou o Vaticano?\n\n• Séc. I (~33–67 d.C.) — Fundação e Martírio: Antes mesmo da chegada de Paulo (~58 d.C.), já havia cristãos em Roma. Com a perseguição de Nero (~64–67 d.C.), São Pedro foi crucificado e sepultado na Colina do Vaticano (uma colina então fora dos muros da cidade), e São Paulo na Via Ostiense.\n\n• Séc. II–III — Casas e Catacumbas: Sem templos públicos, os cristãos se reuniam em casas (tituli) e enterravam seus mártires em catacumbas (como a de São Calisto). Mesmo perseguida, Roma já era reconhecida como referência de unidade (Clemente, Inácio, Irineu, Cipriano).\n\n• Séc. IV (313–349 d.C.) — Constantino e a 1ª Basílica: Com o Édito de Milão (313 d.C.), o cristianismo ganha liberdade. Constantino doa o Palácio de Latrão aos papas (residência papal por quase mil anos) e constrói a primeira Basílica de São Pedro exatamente sobre o túmulo do apóstolo no Vaticano.\n\n• Séc. VIII (756 d.C.) — Estados Pontifícios: Com a queda do Império do Ocidente, o papa assume também a defesa civil da região; pela Doação de Pepino nascem os Estados Pontifícios no centro da Itália.\n\n• Séc. XIV–XVI — Do Exílio de Avinhão à Nova Basílica: Após o período em Avinhão (1309–1377), os papas passam a residir definitivamente no Vaticano. Entre 1506 e 1626 é erguida a atual Basílica de São Pedro (obras de Bramante, Michelangelo e Bernini).\n\n• 1870–1929 — Nasce o Estado do Vaticano: Em 1870, a Itália unificada anexa os Estados Pontifícios. Em 11 de fevereiro de 1929, o Tratado de Latrão cria o Estado da Cidade do Vaticano (0,44 km²) — garantindo independência territorial para que o Papa não fique subordinado a nenhum governo."
+    }
+  ],
   tiago_maior: [
     {
       autor: "Dida Trama (verificada)",
@@ -121,6 +128,10 @@ window.LINKS_REFERENCIA = {
   ],
   igreja_braga: [
     { tipo: "wiki", label: "📖 Wikipédia — Arquidiocese de Braga (Bispos)", url: "https://pt.wikipedia.org/wiki/Arquidiocese_de_Braga#Ordin%C3%A1rios" }
+  ],
+  igreja_roma: [
+    { tipo: "wiki", label: "📖 Wikipédia — Lista de Papas", url: "https://pt.wikipedia.org/wiki/Lista_de_papas" },
+    { tipo: "wiki", label: "📖 Wikipédia — Cidade do Vaticano", url: "https://pt.wikipedia.org/wiki/Vaticano" }
   ]
 };
 
