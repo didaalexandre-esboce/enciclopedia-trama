@@ -40,6 +40,13 @@ window.OBRAS_GALERIA = {
 
 // Notas verificadas de curadoria (exibidas para TODOS os visitantes)
 window.NOTAS_CURADORIA = {
+  tiago_maior: [
+    {
+      autor: "Dida Trama (verificada)",
+      data: "Tradição Católica · Compostela",
+      texto: "Nossa Senhora do Pilar e o Caminho de Santiago:\n\nSegundo a tradição católica, enquanto São Tiago Maior evangelizava a Hispânia e passava por Zaragoza (Espanha), sentiu forte desânimo diante da missão. Nesse momento, Nossa Senhora — ainda em vida, enquanto vivia com São João em Éfeso — apareceu a ele sobre um pilar, encorajando-o a não desistir e fazendo dois pedidos: construir a igreja de Nossa Senhora do Pilar e retornar depois a Jerusalém.\n\nTiago seguiu até a Galícia e, obedecendo ao pedido, voltou a Jerusalém, onde foi martirizado à espada em ~44 d.C. por ordem de Herodes Agripa I (o primeiro apóstolo mártir).\n\nTempos depois, diante das ameaças e perseguições em Jerusalém, cristãos ligados à tradição hispânica levaram suas relíquias para a Galícia, guardando-as em uma tumba escondida. Séculos mais tarde, segundo a narrativa tradicional, um eremita teria sido iluminado para localizar a sepultura; o bispo local comunicou o rei, as relíquias foram reconhecidas e ali nasceu a peregrinação de Santiago de Compostela."
+    }
+  ],
   tertuliano: [
     {
       autor: "Dida Trama (verificada)",
@@ -58,6 +65,10 @@ window.NOTAS_CURADORIA = {
 
 // Links verificados (YouTube / Wikipédia) exibidos na coluna direita (estilo Google Maps)
 window.LINKS_REFERENCIA = {
+  tiago_maior: [
+    { tipo: "youtube", label: "▶ Vídeo sobre São Tiago Maior e Santiago de Compostela", url: "https://www.youtube.com/watch?v=TuHJ6CUFfKw" },
+    { tipo: "wiki", label: "📖 Wikipédia — Santiago Maior", url: "https://pt.wikipedia.org/wiki/Santiago_Maior" }
+  ],
   tertuliano: [
     { tipo: "youtube", label: "▶ Documentário sobre os primeiros Padres e o Pastor de Hermas", url: "https://www.youtube.com/watch?v=Qa3LdiyiaHo" },
     { tipo: "wiki", label: "📖 Wikipédia — Tertuliano", url: "https://pt.wikipedia.org/wiki/Tertuliano" }
