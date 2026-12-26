@@ -141,11 +141,22 @@
   }
 
   function renderNotesBlockHtml(studyId, itemId) {
+    const curated = (window.NOTAS_CURADORIA && window.NOTAS_CURADORIA[itemId]) || [];
     const notes = getNotesList(studyId, itemId);
+    const total = curated.length + notes.length;
     return `
       <div class="detail-block" id="notes-section">
-        <h4>Notas do Dida ${notes.length ? `(${notes.length})` : ''}</h4>
+        <h4>Notas do Dida ${total ? `(${total})` : ''}</h4>
         <div class="saved-notes-list">
+          ${curated.map((n) => `
+            <div class="saved-note-card curated">
+              <div class="saved-note-head">
+                <strong>✓ ${escapeHtml(n.autor || 'Dida Trama')}</strong>
+                <span>${escapeHtml(n.data || '')}</span>
+              </div>
+              <div class="saved-note-text">${escapeHtml(n.texto)}</div>
+            </div>
+          `).join('')}
           ${notes.map((n, idx) => `
             <div class="saved-note-card" data-note-idx="${idx}">
               <div class="saved-note-head">
@@ -211,6 +222,23 @@
         bindNotesEvents(container, studyId, itemId);
       });
     });
+  }
+
+  function renderLinksBlockHtml(itemId) {
+    const links = (window.LINKS_REFERENCIA && window.LINKS_REFERENCIA[itemId]) || [];
+    if (!links.length) return '';
+    return `
+      <div class="detail-block">
+        <h4>🔗 Links &amp; Vídeos</h4>
+        <div class="links-ref-list">
+          ${links.map((l) => `
+            <a class="ref-link-btn ${escapeHtml(l.tipo || '')}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(l.label)} ↗
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    `;
   }
 
   function renderObrasBlockHtml(itemId) {
@@ -1028,6 +1056,8 @@
           </div>` : ''}
 
         ${renderObrasBlockHtml(p.id)}
+
+        ${renderLinksBlockHtml(p.id)}
 
         ${renderNotesBlockHtml(s.id, p.id)}
       `;

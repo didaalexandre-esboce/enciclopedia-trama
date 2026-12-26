@@ -1548,6 +1548,34 @@ body {
 
 .note-action-btn.danger { color: var(--crimson); }
 
+/* NOTA VERIFICADA / CURADORIA & LINKS EXTERNOS */
+.saved-note-card.curated {
+  background: #F6F4EA;
+  border-left-color: var(--gold-accent);
+}
+
+.links-ref-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ref-link-btn {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-soft);
+  border-left: 3px solid var(--royal-blue);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--olive-dark);
+}
+
+.ref-link-btn.youtube { border-left-color: #B91C1C; }
+.ref-link-btn:hover { background: var(--gold-soft); border-color: var(--gold-accent); }
+
 .hidden { display: none !important; }
 
 /* ===== RESPONSIVO CELULAR ===== */

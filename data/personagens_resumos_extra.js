@@ -223,5 +223,13 @@ window.PERSONAGENS_RESUMOS_EXTRA = {
     resumoHistoria: "Escreveu os cinco livros das 'Memórias' (Hypomnemata). Quase toda a obra se perdeu, mas Eusébio preservou 8 trechos fundamentais (incluindo o relato da morte de Tiago, o Justo).",
     morteOnde: "Provavelmente na Palestina ou em Roma (~180 d.C.).",
     morteComo: "Morte natural em idade avançada."
+  },
+  tertuliano: {
+    periodoAproximado: "Nascido por volta de 155 d.C. em Cartago (Tunísia). Faleceu por volta de 220 d.C.",
+    ondeEstavaCrucificacao: "Séculos II–III; foi o primeiro grande autor cristão a escrever extensivamente em latim.",
+    missaoEMorteResumo: "Escreveu apologias, tratados contra heresias e textos sobre oração e disciplina cristã em Cartago. Influenciou profundamente São Cipriano.",
+    resumoHistoria: "Definiu o vocabulário teológico latino (como a palavra 'Trindade'). Na juventude católica, chegou a criticar cristãos que imitavam gestos do livro 'O Pastor de Hermas' (como sentar após a oração) como se fossem obrigatórios.",
+    morteOnde: "Em Cartago (atual Tunísia).",
+    morteComo: "Morte natural por volta de 220 d.C."
   }
 };

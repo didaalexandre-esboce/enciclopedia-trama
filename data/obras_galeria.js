@@ -38,6 +38,42 @@ window.OBRAS_GALERIA = {
   ]
 };
 
+// Notas verificadas de curadoria (exibidas para TODOS os visitantes)
+window.NOTAS_CURADORIA = {
+  tertuliano: [
+    {
+      autor: "Dida Trama (verificada)",
+      data: "Documentário — YouTube",
+      texto: "Sobre 'O Pastor de Hermas': Tertuliano (enquanto ainda era católico) reclamou que alguns cristãos passaram a se sentar após a oração só porque Hermas faz isso no livro — questionando: 'Devemos observar isso como ato de reverência? Claro que não!'. Um retrato curioso de como, já no séc. II, havia quem copiasse gestos de autores populares como regra (bem parecido com o que acontece hoje na internet)."
+    }
+  ],
+  hermas: [
+    {
+      autor: "Dida Trama (verificada)",
+      data: "Documentário — YouTube",
+      texto: "O livro 'O Pastor de Hermas' chegou a aparecer no final do Códice Sinaítico (séc. IV) ao lado da Epístola de Barnabé. O historiador Eusébio resumiu bem: foi contestado por alguns (e não entrou no cânon bíblico), mas era considerado útil e lido publicamente em várias igrejas para instrução inicial na fé."
+    }
+  ]
+};
+
+// Links verificados (YouTube / Wikipédia) exibidos na coluna direita (estilo Google Maps)
+window.LINKS_REFERENCIA = {
+  tertuliano: [
+    { tipo: "youtube", label: "▶ Documentário sobre os primeiros Padres e o Pastor de Hermas", url: "https://www.youtube.com/watch?v=Qa3LdiyiaHo" },
+    { tipo: "wiki", label: "📖 Wikipédia — Tertuliano", url: "https://pt.wikipedia.org/wiki/Tertuliano" }
+  ],
+  hermas: [
+    { tipo: "youtube", label: "▶ Documentário sobre os primeiros Padres e o Pastor de Hermas", url: "https://www.youtube.com/watch?v=Qa3LdiyiaHo" },
+    { tipo: "wiki", label: "📖 Wikipédia — Pastor de Hermas", url: "https://pt.wikipedia.org/wiki/Pastor_de_Hermas" }
+  ],
+  flavio_josefo: [
+    { tipo: "wiki", label: "📖 Wikipédia — Flávio Josefo", url: "https://pt.wikipedia.org/wiki/Fl%C3%A1vio_Josefo" }
+  ],
+  eusebio: [
+    { tipo: "wiki", label: "📖 Wikipédia — Eusébio de Cesareia", url: "https://pt.wikipedia.org/wiki/Eus%C3%A9bio_de_Cesareia" }
+  ]
+};
+
 // Frases / Ditados exibidos discretamente na faixa superior do app
 window.DITOS_TOPO = [
   { texto: "Só é possível termos hoje uma Bíblia porque temos uma Igreja com autoridade.", autor: "Dida Trama" },

@@ -243,5 +243,22 @@ window.BISPOS_EXTRA_PERSONAGENS = [
     mestreId: null,
     discipulosIds: [],
     resumoLeigo: "Historiador da Igreja de Constantinopla autor de uma grande 'História Eclesiástica' que preserva tradições antigas sobre apóstolos e mártires (como São Matias)."
+  },
+  {
+    id: "tertuliano",
+    nome: "Tertuliano (~155–220 d.C.)",
+    titulo: "Escritor e Apologista de Cartago",
+    elo: "2-padres-apostolicos",
+    elosExtras: ["5-historiadores"],
+    categoria: "Padre / Escritor",
+    status: "base",
+    anoInicio: 155,
+    anoFim: 220,
+    cidade: "Cartago (Tunísia)",
+    lat: 36.8528,
+    lng: 10.3233,
+    mestreId: null,
+    discipulosIds: ["cipriano_cartago"],
+    resumoLeigo: "Um dos primeiros grandes escritores cristãos em latim (em Cartago). Cunhou termos teológicos decisivos como 'Trindade' e escreveu obras fundamentais sobre a oração, o batismo e a defesa da fé."
   }
 ];
