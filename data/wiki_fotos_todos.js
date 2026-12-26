@@ -173,5 +173,6 @@ window.WIKI_FOTOS_URL = {
   "imp_graciano": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Gratian_Solidus.jpg/330px-Gratian_Solidus.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "imp_teodosio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bust_of_Theodosius_I.jpg/330px-Bust_of_Theodosius_I.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "imp_arcadio": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Arcadius.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "imp_honorio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Diptych_of_Honorius_%28head%29_%282%29.jpg/330px-Diptych_of_Honorius_%28head%29_%282%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  "imp_honorio": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Diptych_of_Honorius_%28head%29_%282%29.jpg/330px-Diptych_of_Honorius_%28head%29_%282%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "pedro_rates": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Galeria_dos_Arcebispos_de_Braga-S._P.%C2%BA_de_Rates_%28cropped%29.jpg/330px-Galeria_dos_Arcebispos_de_Braga-S._P.%C2%BA_de_Rates_%28cropped%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 };

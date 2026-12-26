@@ -231,5 +231,13 @@ window.PERSONAGENS_RESUMOS_EXTRA = {
     resumoHistoria: "Definiu o vocabulário teológico latino (como a palavra 'Trindade'). Na juventude católica, chegou a criticar cristãos que imitavam gestos do livro 'O Pastor de Hermas' (como sentar após a oração) como se fossem obrigatórios.",
     morteOnde: "Em Cartago (atual Tunísia).",
     morteComo: "Morte natural por volta de 220 d.C."
+  },
+  pedro_rates: {
+    periodoAproximado: "Tradição: bispo de Braga entre 45 d.C. e 60 d.C. (reinado de Nero, 54–68 d.C.).",
+    ondeEstavaCrucificacao: "Século I, na região de Bracara Augusta (atual Braga, norte de Portugal).",
+    missaoEMorteResumo: "Segundo a tradição cristã ibérica, foi ordenado pelo apóstolo São Tiago Maior em sua passagem pela Península Ibérica e encarregado de liderar os cristãos de Braga. Martirizado em Rates (~60 d.C.).",
+    resumoHistoria: "Figura central da tradição da Arquidiocese de Braga e venerado tanto pela Igreja Católica Romana quanto pela Ortodoxa. Seus restos foram reencontrados séculos depois por São Félix (o eremita), em Rates. Nota histórica: os 18 primeiros bispos de Braga levam asterisco (*) nas listas oficiais por não haver documentação contemporânea antes de São Paterno II (400–405 d.C.).",
+    morteOnde: "Em São Pedro de Rates, perto de Braga (norte de Portugal).",
+    morteComo: "Segundo a hagiografia tradicional, após curar milagrosamente uma jovem patrícia pagã que se converteu e fez voto de castidade, o pai dela mandou perseguir e decapitar o bispo em Rates."
   }
 };

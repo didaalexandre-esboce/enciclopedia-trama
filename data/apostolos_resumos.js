@@ -23,7 +23,7 @@ window.APOSTOLOS_PDF = {
     ondeEstavaCrucificacao: "Estava em Jerusalém, dispersando-se e fugindo no momento do aprisionamento e julgamento do Mestre.",
     missaoEMorteResumo: "Conforme relatos tradicionais, teria chegado a pregar na Península Ibérica (Espanha) antes de retornar à Judeia. Foi o primeiro apóstolo a ser martirizado, sendo decapitado à espada em Jerusalém (atual Israel) por ordem do rei Herodes Agripa I.",
     resumoHistoria: "Pescador e sócio de Pedro, integrava com João e Pedro o círculo íntimo de Jesus. Apelidado de \"filho do trovão\" devido ao seu temperamento impulsivo, fogoso e ambicioso, converteu seu fervor na disposição inabalável de ser o primeiro a dar a vida pela fé.",
-    morteOnde: "Em algum lugar próximo à Galileia, região governada por Herodes Agripa I. Segundo a tradição cristã, após sua morte, seu corpo teria sido levado milagrosamente para a Espanha, onde seus ossos são atribuídos à Catedral de Santiago de Compostela.",
+    morteOnde: "Em Jerusalém (Atos 12,1–3), sob ordem do rei Herodes Agripa I (que naquele período, 41–44 d.C., governava tanto a Judeia quanto a Galileia). Segundo a tradição cristã hispânica, após sua morte, seu corpo foi levado para a Galícia (Espanha), onde é venerado na Catedral de Santiago de Compostela.",
     morteComo: "Foi o primeiro apóstolo a ser martirizado por sua fé, sendo morto à espada por ordem do rei Herodes Agripa I."
   },
   joao: {

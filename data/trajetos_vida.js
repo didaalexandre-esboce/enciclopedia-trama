@@ -35,6 +35,15 @@ window.TRAJETOS_VIDA = {
     { ano: "~95 d.C.", local: "Ilha de Patmos (Grécia)", lat: 37.3100, lng: 26.5400, resumo: "Exílio sob Domiciano, onde a tradição situa a escrita do Apocalipse." },
     { ano: "~100 d.C.", local: "Éfeso (Turquia)", lat: 37.9497, lng: 27.3639, resumo: "Retorno após o exílio e morte em idade avançada." }
   ],
+  tiago_maior: [
+    { ano: "~1 – 28 d.C.", local: "Betsaida / Galileia (Israel)", lat: 32.9102, lng: 35.6305, resumo: "Nascimento na Galileia, filho de Zebedeu e irmão de João Evangelista; pescador e sócio de Pedro e André." },
+    { ano: "~28 – 30 d.C.", local: "Cafarnaum / Mar da Galileia", lat: 32.8806, lng: 35.5750, resumo: "Chamado por Jesus junto ao lago; integra o círculo íntimo (Pedro, Tiago e João) na Transfiguração e em momentos decisivos." },
+    { ano: "~30 – 33 d.C.", local: "Jerusalém", lat: 31.7767, lng: 35.2345, resumo: "Última Ceia, Getsêmani e testemunha da Ressurreição e de Pentecostes." },
+    { ano: "~36 – 40 d.C.", local: "Saragoça (Espanha — Tradição)", lat: 41.6488, lng: -0.8891, resumo: "Segundo a tradição católica, enquanto pregava na Hispânia, Nossa Senhora (ainda em vida em Éfeso) apareceu sobre um pilar encorajando-o a seguir a missão e retornar depois a Jerusalém." },
+    { ano: "~40 – 44 d.C.", local: "Braga / Rates (Portugal — Tradição)", lat: 41.5454, lng: -8.4265, resumo: "Segundo a tradição luso-galaica, evangelizou o noroeste da Península Ibérica (Bracara Augusta / Rates) e ordenou São Pedro de Rates como primeiro bispo de Braga (~45 d.C.)." },
+    { ano: "~44 d.C.", local: "Jerusalém (Martírio)", lat: 31.7683, lng: 35.2137, resumo: "Retorna à Judeia e torna-se o primeiro apóstolo mártir: decapitado à espada por ordem do rei Herodes Agripa I (Atos 12,1–3)." },
+    { ano: "~44 – 813 d.C.", local: "Santiago de Compostela (Espanha — Tradição)", lat: 42.8806, lng: -8.5444, resumo: "Tradição da trasladação do corpo para a Galícia, descoberta do túmulo pelo eremita Paio e o bispo Teodomiro (~813) — origem do Caminho de Santiago." }
+  ],
   clemente: [
     { ano: "~35 d.C.", local: "Roma (Itália)", lat: 41.9028, lng: 12.4964, resumo: "Ligado à primeira geração da Igreja de Roma; conheceu a tradição de Pedro e Paulo." },
     { ano: "~88 – 99 d.C.", local: "Roma — Epistola a Corinto", lat: 41.8894, lng: 12.4975, resumo: "Como bispo de Roma, escreve a famosa carta aos Coríntios (1 Clemente) preservando a paz e a sucessão apostólica." },

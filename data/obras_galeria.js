@@ -55,6 +55,14 @@ window.OBRAS_GALERIA = {
       artista: "Iluminura do Menológio de Basílio II (c. 985–1000)",
       local: "Biblioteca Apostólica Vaticana"
     }
+  ],
+  igreja_braga: [
+    {
+      src: "./assets/obras/se_de_braga.jpg",
+      titulo: "Sé de Braga (Catedral Primaz de Braga)",
+      artista: "Wikimedia Commons · Braga, Portugal",
+      local: "Sede histórica da Arquidiocese de Braga — tradição ligada a São Tiago Maior e São Pedro de Rates (~45 d.C.)"
+    }
   ]
 };
 
@@ -107,6 +115,12 @@ window.LINKS_REFERENCIA = {
   ],
   eusebio: [
     { tipo: "wiki", label: "📖 Wikipédia — Eusébio de Cesareia", url: "https://pt.wikipedia.org/wiki/Eus%C3%A9bio_de_Cesareia" }
+  ],
+  pedro_rates: [
+    { tipo: "wiki", label: "📖 Wikipédia — São Pedro de Rates", url: "https://pt.wikipedia.org/wiki/Pedro_de_Rates" }
+  ],
+  igreja_braga: [
+    { tipo: "wiki", label: "📖 Wikipédia — Arquidiocese de Braga (Bispos)", url: "https://pt.wikipedia.org/wiki/Arquidiocese_de_Braga#Ordin%C3%A1rios" }
   ]
 };
 

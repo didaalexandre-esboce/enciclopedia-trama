@@ -260,5 +260,21 @@ window.BISPOS_EXTRA_PERSONAGENS = [
     mestreId: null,
     discipulosIds: ["cipriano_cartago"],
     resumoLeigo: "Um dos primeiros grandes escritores cristãos em latim (em Cartago). Cunhou termos teológicos decisivos como 'Trindade' e escreveu obras fundamentais sobre a oração, o batismo e a defesa da fé."
+  },
+  {
+    id: "pedro_rates",
+    nome: "São Pedro de Rates (~45–60 d.C.)*",
+    titulo: "1º Bispo de Braga e Mártir (Tradição Apostólica)",
+    elo: "2-padres-apostolicos",
+    categoria: "Bispo de Braga (Tradição)",
+    status: "base",
+    anoInicio: 45,
+    anoFim: 60,
+    cidade: "Braga / Rates (Portugal)",
+    lat: 41.5454,
+    lng: -8.4265,
+    mestreId: "tiago_maior",
+    discipulosIds: [],
+    resumoLeigo: "Segundo a tradição cristã ibérica, foi um jovem judeu ordenado em Bracara Augusta (Braga) pelo próprio apóstolo São Tiago Maior por volta de 45 d.C., tornando-se o primeiro bispo de Braga. Martirizado por volta de 60 d.C. em Rates (durante o reinado de Nero). (*Na historiografia moderna, os 18 primeiros bispos de Braga constam como tradição sem documentação contemporânea; o 1º historicamente referenciado é São Paterno II, em 400 d.C.)"
   }
 ];
