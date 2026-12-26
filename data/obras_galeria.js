@@ -6,6 +6,12 @@ window.OBRAS_GALERIA = {
       titulo: "Santiago em Oração",
       artista: "Rembrandt van Rijn (1661)",
       local: "Óleo sobre tela · 92,1 × 74,9 cm · Leiloado em 2007 por US$ 25,8 milhões"
+    },
+    {
+      src: "./assets/obras/dida_camino_santiago_leon.jpg",
+      titulo: "Camino de Santiago — León (Espanha)",
+      artista: "Foto pessoal · Dida Trama",
+      local: "“Tenho uma pergunta… De carro tbem vale???”"
     }
   ],
   jose_nazare: [
