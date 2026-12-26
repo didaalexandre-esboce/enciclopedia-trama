@@ -116,6 +116,161 @@
     return stops;
   }
 
+  function getNotesArrayKey(studyId, itemId) {
+    return `trama_notes_v2_${studyId}_${itemId}`;
+  }
+
+  function getNotesList(studyId, itemId) {
+    const arrKey = getNotesArrayKey(studyId, itemId);
+    try {
+      const saved = JSON.parse(localStorage.getItem(arrKey) || 'null');
+      if (Array.isArray(saved)) return saved;
+    } catch (_) {}
+    // Migra automaticamente nota antiga única (se existir)
+    const legacy = localStorage.getItem(getNoteKey(studyId, itemId));
+    if (legacy && legacy.trim()) {
+      const migrated = [{ id: Date.now(), autor: 'Dida', data: 'Nota salva', texto: legacy.trim() }];
+      try { localStorage.setItem(arrKey, JSON.stringify(migrated)); } catch (_) {}
+      return migrated;
+    }
+    return [];
+  }
+
+  function saveNotesList(studyId, itemId, list) {
+    try { localStorage.setItem(getNotesArrayKey(studyId, itemId), JSON.stringify(list)); } catch (_) {}
+  }
+
+  function renderNotesBlockHtml(studyId, itemId) {
+    const notes = getNotesList(studyId, itemId);
+    return `
+      <div class="detail-block" id="notes-section">
+        <h4>Notas do Dida ${notes.length ? `(${notes.length})` : ''}</h4>
+        <div class="saved-notes-list">
+          ${notes.map((n, idx) => `
+            <div class="saved-note-card" data-note-idx="${idx}">
+              <div class="saved-note-head">
+                <strong>${escapeHtml(n.autor || 'Dida')}</strong>
+                <span>${escapeHtml(n.data || '')}</span>
+              </div>
+              <div class="saved-note-text">${escapeHtml(n.texto)}</div>
+              <div class="note-actions">
+                <button type="button" class="note-action-btn" data-edit-note="${idx}">Editar</button>
+                <button type="button" class="note-action-btn danger" data-del-note="${idx}">Excluir</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <textarea class="note-textarea" id="note-box" placeholder="Escreva uma nova nota de estudo..."></textarea>
+        <button type="button" class="btn-save-note" id="save-note-btn">Salvar nota</button>
+      </div>
+    `;
+  }
+
+  function bindNotesEvents(container, studyId, itemId) {
+    const sec = container.querySelector('#notes-section');
+    if (!sec) return;
+
+    const saveBtn = sec.querySelector('#save-note-btn');
+    const box = sec.querySelector('#note-box');
+    saveBtn.addEventListener('click', () => {
+      const val = box.value.trim();
+      if (!val) return;
+      const list = getNotesList(studyId, itemId);
+      const now = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const editIdx = saveBtn.dataset.editingIdx;
+      if (editIdx !== undefined && editIdx !== '') {
+        list[Number(editIdx)].texto = val;
+        list[Number(editIdx)].data = `${now} (editada)`;
+      } else {
+        list.push({ id: Date.now(), autor: 'Dida', data: now, texto: val });
+      }
+      saveNotesList(studyId, itemId, list);
+      sec.outerHTML = renderNotesBlockHtml(studyId, itemId);
+      bindNotesEvents(container, studyId, itemId);
+    });
+
+    sec.querySelectorAll('[data-edit-note]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const idx = Number(b.dataset.editNote);
+        const list = getNotesList(studyId, itemId);
+        if (!list[idx]) return;
+        box.value = list[idx].texto;
+        box.focus();
+        saveBtn.dataset.editingIdx = String(idx);
+        saveBtn.textContent = 'Salvar edição';
+      });
+    });
+
+    sec.querySelectorAll('[data-del-note]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const idx = Number(b.dataset.delNote);
+        const list = getNotesList(studyId, itemId);
+        list.splice(idx, 1);
+        saveNotesList(studyId, itemId, list);
+        sec.outerHTML = renderNotesBlockHtml(studyId, itemId);
+        bindNotesEvents(container, studyId, itemId);
+      });
+    });
+  }
+
+  function renderObrasBlockHtml(itemId) {
+    const obras = (window.OBRAS_GALERIA && window.OBRAS_GALERIA[itemId]) || [];
+    if (!obras.length) return '';
+    return `
+      <div class="detail-block">
+        <h4>🖼️ Obras &amp; Imagens (${obras.length})</h4>
+        <div class="obras-grid">
+          ${obras.map((o, i) => `
+            <button type="button" class="obra-card" data-obra-id="${escapeHtml(itemId)}" data-obra-idx="${i}">
+              <img src="${escapeHtml(o.src)}" alt="${escapeHtml(o.titulo)}" loading="lazy" />
+              <div class="obra-card-info">
+                <strong>${escapeHtml(o.titulo)}</strong>
+                <small>${escapeHtml(o.artista || '')}</small>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindObrasEvents(container) {
+    container.querySelectorAll('[data-obra-id]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const obras = (window.OBRAS_GALERIA && window.OBRAS_GALERIA[b.dataset.obraId]) || [];
+        const o = obras[Number(b.dataset.obraIdx)];
+        if (!o) return;
+        document.getElementById('lightbox-img').src = o.src;
+        document.getElementById('lightbox-img').alt = o.titulo;
+        document.getElementById('lightbox-title').textContent = o.titulo;
+        document.getElementById('lightbox-artist').textContent = o.artista || '';
+        document.getElementById('lightbox-local').textContent = o.local || '';
+        document.getElementById('obra-lightbox').classList.remove('hidden');
+      });
+    });
+  }
+
+  function initDitosBar() {
+    const list = window.DITOS_TOPO || [];
+    const el = document.getElementById('dito-text');
+    const bar = document.getElementById('dito-bar');
+    if (!list.length || !el || !bar) return;
+    let idx = 0;
+    const render = () => {
+      const d = list[idx];
+      el.textContent = `“${d.texto}” — ${d.autor}`;
+    };
+    render();
+    bar.addEventListener('click', () => {
+      idx = (idx + 1) % list.length;
+      render();
+    });
+    setInterval(() => {
+      idx = (idx + 1) % list.length;
+      render();
+    }, 14000);
+  }
+
   function getNoteKey(studyId, itemId) {
     return `trama_note_${studyId}_${itemId}`;
   }
@@ -139,12 +294,16 @@
 
   function getInitials(nome) {
     return String(nome || '?')
-      .replace(/^(São|Santo|Santa|Virgem)\s+/i, '')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/^(São|Santo|Santa|Virgem|Imperador|Papa|Patriarca)\s+/i, '')
+      .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ\s]/g, ' ')
+      .trim()
       .split(/\s+/)
+      .filter(Boolean)
       .slice(0, 2)
       .map((w) => w[0] || '')
       .join('')
-      .toUpperCase();
+      .toUpperCase() || '?';
   }
 
   function isPersonComFoto(person) {
@@ -868,11 +1027,9 @@
             </div>
           </div>` : ''}
 
-        <div class="detail-block">
-          <h4>Estudo Dida (Notas)</h4>
-          <textarea class="note-textarea" id="note-box" placeholder="Escreva aqui suas notas de estudo / NotebookLM...">${escapeHtml(note)}</textarea>
-          <button class="btn-save-note" id="save-note-btn">Salvar anotação</button>
-        </div>
+        ${renderObrasBlockHtml(p.id)}
+
+        ${renderNotesBlockHtml(s.id, p.id)}
       `;
 
       const startBtn = document.getElementById('btn-start-journey');
@@ -891,15 +1048,8 @@
       });
     }
 
-    const saveBtn = document.getElementById('save-note-btn');
-    if (saveBtn) {
-      saveBtn.addEventListener('click', () => {
-        const val = document.getElementById('note-box').value;
-        localStorage.setItem(getNoteKey(s.id, id), val);
-        saveBtn.textContent = 'Salvo ✓';
-        setTimeout(() => (saveBtn.textContent = 'Salvar anotação'), 1400);
-      });
-    }
+    bindNotesEvents(content, s.id, id);
+    bindObrasEvents(content);
 
     panel.classList.remove('hidden');
     renderSidebar(getFilteredItems());
@@ -1227,6 +1377,12 @@
       b.addEventListener('click', () => setMobileTab(b.dataset.mob));
     });
     document.getElementById('detail-close').addEventListener('click', closeDetail);
+    const lbClose = document.getElementById('lightbox-close');
+    const lb = document.getElementById('obra-lightbox');
+    if (lbClose && lb) {
+      lbClose.addEventListener('click', () => lb.classList.add('hidden'));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.add('hidden'); });
+    }
     document.getElementById('study-modal-close').addEventListener('click', () => {
       document.getElementById('study-modal').classList.add('hidden');
       state.mobTab = state.view;
@@ -1286,6 +1442,7 @@
   }
 
   // ===== INICIALIZAÇÃO =====
+  initDitosBar();
   initMap();
   renderStudySelectors();
   bindEvents();

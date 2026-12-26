@@ -36,6 +36,11 @@
     </nav>
   </header>
 
+  <!-- FAIXA DISCRETA DE FRASES / DITOS -->
+  <div class="dito-bar" id="dito-bar" title="Toque para ver a próxima frase">
+    <span class="dito-text" id="dito-text"></span>
+  </div>
+
   <!-- BARRA DE BUSCA E FILTROS -->
   <div class="filter-bar">
     <div class="search-wrap">
@@ -147,6 +152,19 @@
     </div>
   </div>
 
+  <!-- LIGHTBOX DE OBRAS E IMAGENS -->
+  <div class="obra-lightbox hidden" id="obra-lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar imagem">✕</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-caption">
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-artist"></span>
+        <small id="lightbox-local"></small>
+      </div>
+    </div>
+  </div>
+
   <!-- Leaflet + Dados Modulares -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="./data/estudo_igreja.js"></script>
@@ -156,6 +174,7 @@
   <script src="./data/bispos_extras.js"></script>
   <script src="./data/igrejas_primitivas.js"></script>
   <script src="./data/personagens_resumos_extra.js"></script>
+  <script src="./data/obras_galeria.js"></script>
   <script src="./data/wiki_fotos_todos.js"></script>
   <script src="./data/trajetos_vida.js"></script>
   <script src="./data/mapas_historicos.js"></script>

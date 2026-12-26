@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trama-enciclopedia-v17';
+const CACHE_NAME = 'trama-enciclopedia-v18';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,7 @@ const ASSETS = [
   './data/bispos_extras.js',
   './data/igrejas_primitivas.js',
   './data/personagens_resumos_extra.js',
+  './data/obras_galeria.js',
   './data/wiki_fotos_todos.js',
   './data/trajetos_vida.js',
   './data/mapas_historicos.js',
