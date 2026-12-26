@@ -12,6 +12,12 @@ window.OBRAS_GALERIA = {
       titulo: "Camino de Santiago — León (Espanha)",
       artista: "Foto pessoal · Dida Trama",
       local: "“Tenho uma pergunta… De carro tbem vale???”"
+    },
+    {
+      src: "./assets/obras/catedral_de_leon_dida.jpg",
+      titulo: "Catedral de León (Santa María de Regla)",
+      artista: "Foto pessoal · Dida Trama (23/08/2024)",
+      local: "Parada gótica histórica no Caminho Francês rumo a Santiago de Compostela"
     }
   ],
   jose_nazare: [
