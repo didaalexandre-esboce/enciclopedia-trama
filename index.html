@@ -32,7 +32,8 @@
     <nav class="desktop-tabs" aria-label="Modos de visualização">
       <button class="btn-mode active" data-view="mapa">Home</button>
       <button class="btn-mode" data-view="bastao" id="tab-secondary">Sucessão</button>
-      <button class="btn-mode" data-view="mapas" id="tab-mapas">Mapas</button>
+      <button class="btn-mode" data-view="mapas" id="tab-mapas">Documentos</button>
+      <button class="btn-mode" data-view="historia" id="tab-historia">Mapas</button>
     </nav>
   </header>
 
@@ -93,12 +94,12 @@
     <!-- VISÃO ALTERNATIVA: PASSAGEM DE BASTÃO / LINHA DO TEMPO -->
     <section class="alt-view hidden" id="alt-view"></section>
 
-    <!-- VISÃO MAPAS HISTÓRICOS (Esquerda: lista | Centro: imagem HD zoomável | Direita: Índice) -->
+    <!-- VISÃO DOCUMENTOS HISTÓRICOS (Esquerda: lista | Centro: imagem HD zoomável | Direita: Índice) -->
     <section class="mapas-view hidden" id="mapas-view">
       <aside class="mapas-left" id="mapas-left"></aside>
       <div class="mapas-stage" id="mapas-stage">
         <div class="mapas-toolbar">
-          <strong id="mapas-current-title">Mapas Históricos</strong>
+          <strong id="mapas-current-title">Documentos Históricos</strong>
           <div class="mapas-zoom-btns">
             <button type="button" id="mz-out" title="Diminuir zoom">−</button>
             <span id="mz-level">100%</span>
@@ -107,10 +108,62 @@
           </div>
         </div>
         <div class="mapas-canvas" id="mapas-canvas">
-          <img id="mapas-img" src="" alt="Mapa histórico" draggable="false" />
+          <img id="mapas-img" src="" alt="Documento histórico" draggable="false" />
         </div>
       </div>
       <aside class="mapas-right" id="mapas-right"></aside>
+    </section>
+
+    <!-- VISÃO MAPAS: HISTÓRIA POR DATA OU POR LOCAL -->
+    <section class="historia-view hidden" id="historia-view">
+      <div class="hist-toolbar">
+        <div class="hist-mode-toggle" role="tablist" aria-label="Modo do mapa histórico">
+          <button type="button" class="hist-mode-btn active" data-hmode="data">📅 Por Data</button>
+          <button type="button" class="hist-mode-btn" data-hmode="local">📍 Por Local</button>
+        </div>
+
+        <div class="hist-controls-data" id="hist-controls-data">
+          <div class="hist-presets" id="hist-presets">
+            <button type="button" class="hist-preset" data-de="-5" data-ate="33">0–33</button>
+            <button type="button" class="hist-preset" data-de="33" data-ate="70">33–70</button>
+            <button type="button" class="hist-preset active" data-de="60" data-ate="100">60–100</button>
+            <button type="button" class="hist-preset" data-de="100" data-ate="200">100–200</button>
+            <button type="button" class="hist-preset" data-de="200" data-ate="325">200–325</button>
+            <button type="button" class="hist-preset" data-de="325" data-ate="465">325–465</button>
+          </div>
+          <div class="hist-range-row">
+            <label class="hist-year-lbl">De
+              <input type="number" id="hist-de" value="60" min="-10" max="1400" step="5" />
+            </label>
+            <label class="hist-year-lbl">até
+              <input type="number" id="hist-ate" value="100" min="-10" max="1400" step="5" />
+            </label>
+            <input type="range" id="hist-slider" min="-5" max="500" value="60" step="5" aria-label="Ano inicial" />
+            <button type="button" class="hist-play-btn" id="hist-play">▶ Play</button>
+          </div>
+        </div>
+
+        <div class="hist-controls-local hidden" id="hist-controls-local">
+          <label class="hist-local-lbl">Cidade / Local:
+            <select id="hist-city-select"></select>
+          </label>
+        </div>
+
+        <div class="hist-meta-row">
+          <span class="hist-count" id="hist-count">0 pessoas</span>
+          <span class="hist-approx">~ datas aproximadas (margem ~4–6 a.C. no nascimento de Jesus)</span>
+        </div>
+      </div>
+
+      <div class="hist-body">
+        <div class="hist-map-wrap">
+          <div id="historia-map"></div>
+        </div>
+        <aside class="hist-side" id="hist-side">
+          <div class="hist-side-head" id="hist-side-head">Ativos neste período</div>
+          <div class="hist-side-list" id="hist-side-list"></div>
+        </aside>
+      </div>
     </section>
 
     <!-- FICHA DETALHADA (Coluna Direita no Desktop / Gaveta Deslizante no Celular) -->
@@ -127,16 +180,16 @@
       <span>📋</span>
       <small>Lista</small>
     </button>
-    <button class="mob-btn" data-mob="mapa">
-      <span>🗺️</span>
-      <small>Mapa</small>
-    </button>
     <button class="mob-btn" data-mob="bastao" id="mob-secondary">
       <span>🤝</span>
       <small>Sucessão</small>
     </button>
     <button class="mob-btn" data-mob="mapas">
-      <span>🧭</span>
+      <span>📜</span>
+      <small>Documentos</small>
+    </button>
+    <button class="mob-btn" data-mob="historia">
+      <span>🗺️</span>
       <small>Mapas</small>
     </button>
   </nav>

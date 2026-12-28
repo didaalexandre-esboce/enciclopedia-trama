@@ -1329,6 +1329,299 @@
     });
   }
 
+  // ===== ESTADO DA VISÃO MAPAS (HISTÓRIA POR DATA OU LOCAL) =====
+  let historiaMap = null;
+  let historiaLayer = null;
+  const historiaState = {
+    mode: 'data', // 'data' | 'local'
+    de: 60,
+    ate: 100,
+    city: 'Jerusalém',
+    playing: false,
+    timer: null
+  };
+
+  function initHistoriaMap() {
+    if (historiaMap) return;
+    const el = document.getElementById('historia-map');
+    if (!el) return;
+    historiaMap = L.map('historia-map', { zoomControl: true }).setView([36.8, 22.0], 4);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18,
+      attribution: 'Tiles © Esri'
+    }).addTo(historiaMap);
+    historiaLayer = L.layerGroup().addTo(historiaMap);
+  }
+
+  function normCityName(raw) {
+    if (!raw) return '';
+    return String(raw)
+      .split('/')[0]
+      .split('(')[0]
+      .split('—')[0]
+      .replace(/[,;].*$/, '')
+      .trim();
+  }
+
+  function parseStopYears(anoStr, fallbackStart, fallbackEnd) {
+    const s = String(anoStr || '');
+    const nums = [];
+    const re = /(\d{1,4})\s*(a\.C\.|d\.C\.)?/gi;
+    let m;
+    while ((m = re.exec(s)) !== null) {
+      let n = parseInt(m[1], 10);
+      if (isNaN(n)) continue;
+      const isAC = m[2] && /a\.c/i.test(m[2]);
+      if (!m[2] && /a\.c/i.test(s) && !/d\.c/i.test(s)) n = -n;
+      else if (isAC) n = -n;
+      nums.push(n);
+    }
+    if (nums.length >= 2) {
+      return [Math.min(nums[0], nums[1]), Math.max(nums[0], nums[1])];
+    }
+    if (nums.length === 1) return [nums[0], nums[0]];
+    return [fallbackStart, fallbackEnd];
+  }
+
+  function fmtYearShort(y) {
+    if (y === undefined || y === null || isNaN(y)) return '?';
+    return y < 0 ? `${Math.abs(y)} a.C.` : `${y} d.C.`;
+  }
+
+  function getHistoriaEntries() {
+    const people = getIgrejaList().filter((p) => {
+      if (!p || !isPersonComFoto(p)) return false;
+      if (p.elo === 'igrejas' || p.elo === 'igrejas_hide' || p.elo === 'eventos' || p.elo === 'concilios') return false;
+      return true;
+    });
+    const entries = [];
+    people.forEach((p) => {
+      const a0 = (typeof p.anoInicio === 'number') ? p.anoInicio : 0;
+      const a1 = (typeof p.anoFim === 'number') ? p.anoFim : a0 + 30;
+      const stops = (window.TRAJETOS_VIDA && window.TRAJETOS_VIDA[p.id]) || null;
+      if (stops && stops.length) {
+        stops.forEach((st) => {
+          if (typeof st.lat !== 'number' || typeof st.lng !== 'number') return;
+          const [s0, s1] = parseStopYears(st.ano, a0, a1);
+          entries.push({
+            person: p,
+            anoInicio: s0,
+            anoFim: s1,
+            anoLabel: st.ano || `${fmtYearShort(s0)} – ${fmtYearShort(s1)}`,
+            local: st.local || p.cidade || '',
+            cityKey: normCityName(st.local || p.cidade || ''),
+            lat: st.lat,
+            lng: st.lng,
+            resumo: st.resumo || p.resumoLeigo || '',
+            tradicao: /tradi[çc][ãa]o/i.test(st.local || '') || /tradi[çc][ãa]o/i.test(st.resumo || '')
+          });
+        });
+      } else if (typeof p.lat === 'number' && typeof p.lng === 'number') {
+        entries.push({
+          person: p,
+          anoInicio: a0,
+          anoFim: a1,
+          anoLabel: `${fmtYearShort(a0)} – ${fmtYearShort(a1)}`,
+          local: p.cidade || '',
+          cityKey: normCityName(p.cidade || ''),
+          lat: p.lat,
+          lng: p.lng,
+          resumo: p.resumoLeigo || '',
+          tradicao: /tradi[çc][ãa]o/i.test(p.nome || '') || /tradi[çc][ãa]o/i.test(p.titulo || '')
+        });
+      }
+    });
+    return entries;
+  }
+
+  function populateHistoriaCities(entries) {
+    const sel = document.getElementById('hist-city-select');
+    if (!sel) return;
+    const counts = new Map();
+    entries.forEach((e) => {
+      if (!e.cityKey || e.cityKey.length < 3) return;
+      counts.set(e.cityKey, (counts.get(e.cityKey) || 0) + 1);
+    });
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    if (!sorted.some(([c]) => c === historiaState.city) && sorted.length) {
+      historiaState.city = sorted[0][0];
+    }
+    sel.innerHTML = sorted.map(([c, n]) =>
+      `<option value="${escapeHtml(c)}" ${c === historiaState.city ? 'selected' : ''}>${escapeHtml(c)} (${n})</option>`
+    ).join('');
+  }
+
+  function makeHistoriaAvatarIcon(person) {
+    const color = getEloColor(person.elo) || '#6b4e2e';
+    const pre = (window.WIKI_FOTOS_URL && window.WIKI_FOTOS_URL[person.id]) || wikiAvatars[person.id] || '';
+    const inner = pre
+      ? `<img src="${escapeHtml(pre)}" alt="${escapeHtml(person.nome)}" loading="lazy" />`
+      : escapeHtml(getInitials(person.nome));
+    return L.divIcon({
+      className: 'hist-avatar-marker',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17],
+      popupAnchor: [0, -18],
+      html: `<div class="hist-avatar-pin" style="border-color:${escapeHtml(color)};background:${escapeHtml(color)}">${inner}</div>`
+    });
+  }
+
+  function stopHistoriaPlay() {
+    if (historiaState.timer) {
+      clearInterval(historiaState.timer);
+      historiaState.timer = null;
+    }
+    historiaState.playing = false;
+    const btn = document.getElementById('hist-play');
+    if (btn) {
+      btn.textContent = '▶ Play';
+      btn.classList.remove('playing');
+    }
+  }
+
+  function toggleHistoriaPlay() {
+    if (historiaState.playing) {
+      stopHistoriaPlay();
+      return;
+    }
+    historiaState.playing = true;
+    const btn = document.getElementById('hist-play');
+    if (btn) {
+      btn.textContent = '⏸ Pausar';
+      btn.classList.add('playing');
+    }
+    historiaState.timer = setInterval(() => {
+      const span = Math.max(10, historiaState.ate - historiaState.de);
+      let nextDe = historiaState.de + 10;
+      if (nextDe > 450) nextDe = -5;
+      historiaState.de = nextDe;
+      historiaState.ate = nextDe + span;
+      document.getElementById('hist-de').value = historiaState.de;
+      document.getElementById('hist-ate').value = historiaState.ate;
+      document.getElementById('hist-slider').value = Math.min(500, Math.max(-5, historiaState.de));
+      document.querySelectorAll('.hist-preset').forEach((p) => p.classList.remove('active'));
+      renderHistoriaView();
+    }, 1800);
+  }
+
+  function renderHistoriaView() {
+    initHistoriaMap();
+    if (!historiaMap || !historiaLayer) return;
+
+    const allEntries = getHistoriaEntries();
+    populateHistoriaCities(allEntries);
+
+    const isData = historiaState.mode === 'data';
+    document.getElementById('hist-controls-data').classList.toggle('hidden', !isData);
+    document.getElementById('hist-controls-local').classList.toggle('hidden', isData);
+    document.querySelectorAll('.hist-mode-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.hmode === historiaState.mode);
+    });
+
+    let filtered = [];
+    if (isData) {
+      const de = Math.min(historiaState.de, historiaState.ate);
+      const ate = Math.max(historiaState.de, historiaState.ate);
+      const seen = new Set();
+      filtered = allEntries
+        .filter((e) => e.anoFim >= de && e.anoInicio <= ate)
+        .sort((a, b) => a.anoInicio - b.anoInicio)
+        .filter((e) => {
+          const key = `${e.person.id}::${e.cityKey}`;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        });
+      document.getElementById('hist-side-head').textContent = `Ativos entre ${fmtYearShort(de)} e ${fmtYearShort(ate)}`;
+    } else {
+      filtered = allEntries
+        .filter((e) => e.cityKey === historiaState.city)
+        .sort((a, b) => a.anoInicio - b.anoInicio);
+      document.getElementById('hist-side-head').textContent = `Linha do tempo em ${historiaState.city}`;
+    }
+
+    document.getElementById('hist-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'registro' : 'registros'}`;
+
+    historiaLayer.clearLayers();
+    const coordCount = new Map();
+    const bounds = [];
+
+    filtered.forEach((e) => {
+      const cKey = `${e.lat.toFixed(2)}_${e.lng.toFixed(2)}`;
+      const idx = coordCount.get(cKey) || 0;
+      coordCount.set(cKey, idx + 1);
+      let lat = e.lat;
+      let lng = e.lng;
+      if (idx > 0) {
+        const ring = Math.ceil(idx / 8);
+        const angle = (idx * 2.39996); // golden angle spiral
+        const radius = 0.28 * ring;
+        lat += Math.sin(angle) * radius;
+        lng += Math.cos(angle) * radius * 1.15;
+      }
+      bounds.push([lat, lng]);
+      const marker = L.marker([lat, lng], { icon: makeHistoriaAvatarIcon(e.person) });
+      const tradBadge = e.tradicao ? `<span class="hist-tag-trad">Tradição</span>` : '';
+      const shortResumo = e.resumo.length > 150 ? `${e.resumo.slice(0, 148)}…` : e.resumo;
+      const popupHtml = `
+        <div class="hist-popup">
+          <div class="hist-popup-head">
+            ${renderAvatarHtml(e.person, 'list-avatar')}
+            <div>
+              <strong>${escapeHtml(e.person.nome)}</strong>
+              <small>${escapeHtml(e.anoLabel)}${tradBadge}</small>
+            </div>
+          </div>
+          <p><strong>${escapeHtml(e.local)}</strong><br/>${escapeHtml(shortResumo)}</p>
+          <button type="button" class="hist-popup-btn" data-hist-open="${escapeHtml(e.person.id)}">Abrir ficha completa →</button>
+        </div>
+      `;
+      marker.bindPopup(popupHtml);
+      marker.on('popupopen', (ev) => {
+        const btn = ev.popup.getElement().querySelector('[data-hist-open]');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            stopHistoriaPlay();
+            switchView('mapa');
+            selectItem(btn.dataset.histOpen);
+          });
+        }
+      });
+      marker.addTo(historiaLayer);
+    });
+
+    const listEl = document.getElementById('hist-side-list');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div style="padding:14px;color:var(--text-muted);font-size:0.8rem;">Nenhum personagem encontrado para este filtro.</div>`;
+    } else {
+      listEl.innerHTML = filtered.slice(0, 120).map((e) => `
+        <button type="button" class="hist-item" data-hlat="${e.lat}" data-hlng="${e.lng}" data-hid="${escapeHtml(e.person.id)}">
+          ${renderAvatarHtml(e.person, 'list-avatar')}
+          <div class="hist-item-info">
+            <strong>${escapeHtml(e.person.nome)}${e.tradicao ? '<span class="hist-tag-trad">Tradição</span>' : ''}</strong>
+            <small>${escapeHtml(e.anoLabel)} · ${escapeHtml(e.cityKey || e.local)}</small>
+          </div>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('.hist-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stopHistoriaPlay();
+          switchView('mapa');
+          selectItem(btn.dataset.hid);
+        });
+      });
+    }
+
+    if (bounds.length && !historiaState.playing) {
+      if (!isData) {
+        historiaMap.setView(bounds[0], 6);
+      } else {
+        historiaMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 6 });
+      }
+    }
+    setTimeout(() => historiaMap.invalidateSize(), 120);
+  }
+
   // ===== TROCA DE MODOS =====
   function switchView(mode) {
     state.view = mode;
@@ -1336,13 +1629,17 @@
     const sidebar = document.getElementById('sidebar');
     const alt = document.getElementById('alt-view');
     const mapasView = document.getElementById('mapas-view');
+    const historiaView = document.getElementById('historia-view');
     const filterBar = document.querySelector('.filter-bar');
 
     mapSec.classList.add('hidden');
     sidebar.classList.add('hidden');
     alt.classList.add('hidden');
     mapasView.classList.add('hidden');
+    if (historiaView) historiaView.classList.add('hidden');
     filterBar.classList.remove('hidden');
+
+    if (mode !== 'historia') stopHistoriaPlay();
 
     if (mode === 'bastao') {
       closeDetail();
@@ -1354,6 +1651,12 @@
       filterBar.classList.add('hidden');
       mapasView.classList.remove('hidden');
       renderMapasView();
+    } else if (mode === 'historia') {
+      stopJourney();
+      closeDetail();
+      filterBar.classList.add('hidden');
+      if (historiaView) historiaView.classList.remove('hidden');
+      renderHistoriaView();
     } else {
       mapSec.classList.remove('hidden');
       sidebar.classList.remove('hidden');
@@ -1378,6 +1681,8 @@
       switchView('bastao');
     } else if (tab === 'mapas') {
       switchView('mapas');
+    } else if (tab === 'historia') {
+      switchView('historia');
     } else {
       switchView('mapa');
     }
@@ -1469,6 +1774,60 @@
     const endDrag = () => { mapasState.dragging = false; };
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
+
+    // Visão Mapas (História por Data ou por Local)
+    document.querySelectorAll('.hist-mode-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        stopHistoriaPlay();
+        historiaState.mode = b.dataset.hmode;
+        renderHistoriaView();
+      });
+    });
+    document.querySelectorAll('.hist-preset').forEach((b) => {
+      b.addEventListener('click', () => {
+        stopHistoriaPlay();
+        historiaState.de = parseInt(b.dataset.de, 10);
+        historiaState.ate = parseInt(b.dataset.ate, 10);
+        document.getElementById('hist-de').value = historiaState.de;
+        document.getElementById('hist-ate').value = historiaState.ate;
+        document.getElementById('hist-slider').value = Math.min(500, Math.max(-5, historiaState.de));
+        document.querySelectorAll('.hist-preset').forEach((p) => p.classList.toggle('active', p === b));
+        renderHistoriaView();
+      });
+    });
+    const histDe = document.getElementById('hist-de');
+    const histAte = document.getElementById('hist-ate');
+    const histSlider = document.getElementById('hist-slider');
+    const histCity = document.getElementById('hist-city-select');
+    const histPlay = document.getElementById('hist-play');
+    if (histDe) histDe.addEventListener('change', () => {
+      stopHistoriaPlay();
+      historiaState.de = parseInt(histDe.value, 10) || 0;
+      if (histSlider) histSlider.value = Math.min(500, Math.max(-5, historiaState.de));
+      document.querySelectorAll('.hist-preset').forEach((p) => p.classList.remove('active'));
+      renderHistoriaView();
+    });
+    if (histAte) histAte.addEventListener('change', () => {
+      stopHistoriaPlay();
+      historiaState.ate = parseInt(histAte.value, 10) || 100;
+      document.querySelectorAll('.hist-preset').forEach((p) => p.classList.remove('active'));
+      renderHistoriaView();
+    });
+    if (histSlider) histSlider.addEventListener('input', () => {
+      stopHistoriaPlay();
+      const span = Math.max(10, historiaState.ate - historiaState.de);
+      historiaState.de = parseInt(histSlider.value, 10);
+      historiaState.ate = historiaState.de + span;
+      if (histDe) histDe.value = historiaState.de;
+      if (histAte) histAte.value = historiaState.ate;
+      document.querySelectorAll('.hist-preset').forEach((p) => p.classList.remove('active'));
+      renderHistoriaView();
+    });
+    if (histCity) histCity.addEventListener('change', () => {
+      historiaState.city = histCity.value;
+      renderHistoriaView();
+    });
+    if (histPlay) histPlay.addEventListener('click', toggleHistoriaPlay);
   }
 
   // ===== INICIALIZAÇÃO =====

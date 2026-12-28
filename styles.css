@@ -1677,4 +1677,326 @@ body {
     border-top: 1px solid var(--border-soft);
     padding: 8px 12px 14px;
   }
+
+  .hist-toolbar { padding: 8px 10px; gap: 6px; }
+  .hist-range-row { width: 100%; }
+  #hist-slider { flex: 1 1 80px; min-width: 70px; }
+  .hist-body { flex-direction: column; }
+  .hist-map-wrap { flex: 1 1 56%; min-height: 44vh; }
+  .hist-side {
+    width: 100%;
+    flex: 0 0 27vh;
+    max-height: 27vh;
+    border-left: none;
+    border-top: 1px solid var(--border-soft);
+  }
+}
+
+/* ===== VISÃO MAPAS: HISTÓRIA POR DATA OU POR LOCAL ===== */
+.historia-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--bg-paper);
+}
+.historia-view.hidden { display: none !important; }
+
+.hist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+.hist-mode-toggle {
+  display: inline-flex;
+  background: #eeeae0;
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.hist-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.hist-mode-btn.active {
+  background: var(--olive-dark);
+  color: #fff;
+}
+.hist-controls-data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 420px;
+}
+.hist-presets {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.hist-preset {
+  border: 1px solid var(--border-soft);
+  background: #fff;
+  color: var(--text-dark);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hist-preset.active {
+  background: var(--gold-accent);
+  border-color: var(--gold-accent);
+  color: #fff;
+}
+.hist-range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+.hist-year-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.hist-year-lbl input {
+  width: 60px;
+  padding: 4px 6px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+#hist-slider {
+  width: 130px;
+  accent-color: var(--olive-dark);
+}
+.hist-play-btn {
+  border: none;
+  background: var(--olive-dark);
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hist-play-btn.playing {
+  background: #9f3a2a;
+}
+.hist-controls-local {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+}
+.hist-local-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+#hist-city-select {
+  padding: 6px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  background: #fff;
+  color: var(--text-dark);
+  max-width: 260px;
+}
+.hist-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+}
+.hist-count {
+  background: #ede7d8;
+  color: var(--text-dark);
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.hist-approx {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.hist-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+.hist-map-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+}
+#historia-map {
+  width: 100%;
+  height: 100%;
+  background: #dcd8ca;
+}
+.hist-side {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border-soft);
+  min-height: 0;
+}
+.hist-side-head {
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  border-bottom: 1px solid var(--border-soft);
+  background: #f5f1e8;
+}
+.hist-side-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hist-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.hist-item:hover {
+  border-color: var(--gold-accent);
+  background: #fcfaf4;
+}
+.hist-item-info {
+  min-width: 0;
+  flex: 1;
+}
+.hist-item-info strong {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hist-item-info small {
+  display: block;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+}
+.hist-tag-trad {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #f6e7c1;
+  color: #7c5800;
+  margin-left: 4px;
+}
+
+.hist-avatar-marker {
+  background: transparent;
+  border: none;
+}
+.hist-avatar-pin {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid #6b4e2e;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+  transition: transform 0.15s ease;
+}
+.hist-avatar-pin:hover {
+  transform: scale(1.18);
+  z-index: 9999;
+}
+.hist-avatar-pin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hist-popup {
+  min-width: 190px;
+  max-width: 240px;
+  font-family: 'Inter', sans-serif;
+}
+.hist-popup-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.hist-popup-head strong {
+  display: block;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+.hist-popup-head small {
+  display: block;
+  font-size: 0.72rem;
+  color: #666;
+}
+.hist-popup p {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: #333;
+}
+.hist-popup-btn {
+  width: 100%;
+  border: none;
+  background: #58574b;
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
 }
