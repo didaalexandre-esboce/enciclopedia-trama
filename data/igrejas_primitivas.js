@@ -374,15 +374,15 @@ window.IGREJAS_EXTRA = [
   {
     id: "igreja_marselha",
     nome: "Igreja de Marselha (Provença)",
-    titulo: "Tradição de Lázaro, Marta e Maria no sul da França",
+    titulo: "Cristianismo antigo no sul da França (em revisão)",
     elo: "igrejas",
     categoria: "Igreja / Europa Ocidental",
-    anoInicio: 45,
+    anoInicio: 150,
     anoFim: 325,
     cidade: "Marselha (França)",
     lat: 43.2965,
     lng: 5.3698,
-    resumoLeigo: "A cidade mais antiga da França, ligada na tradição ocidental à chegada de São Lázaro, Marta e Maria após a dispersão da Judeia."
+    resumoLeigo: "A cidade mais antiga da França e importante comunidade cristã da Gália. (Nota em revisão: a ligação com Lázaro, Marta e Maria Madalena veio de lendas medievais muito posteriores aos primeiros séculos.)"
   },
   {
     id: "igreja_milao",

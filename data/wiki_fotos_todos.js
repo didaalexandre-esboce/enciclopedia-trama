@@ -58,7 +58,7 @@ window.WIKI_FOTOS_URL = {
   "narciso": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Michelangelo_Caravaggio_065.jpg/330px-Michelangelo_Caravaggio_065.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "onesimo_70": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Redondo_onesimo.jpg/330px-Redondo_onesimo.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "apeles": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Formella_18%2C_apelle_o_la_pittura%2C_nino_pisano%2C_1334-1336_dettaglio_01.JPG/330px-Formella_18%2C_apelle_o_la_pittura%2C_nino_pisano%2C_1334-1336_dettaglio_01.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-  "silas": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Paulo_Silas.jpg/330px-Paulo_Silas.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "silvano": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Silvanus-Crescens-Silas.jpg/330px-Silvanus-Crescens-Silas.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "agabo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Agabus.JPG/330px-Agabus.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "asincrito": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Asyncritus_of_Hyrcania.jpg/330px-Asyncritus_of_Hyrcania.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "hermes_70": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Hermes_Logios_Altemps_Inv8624_n2bb.jpg/330px-Hermes_Logios_Altemps_Inv8624_n2bb.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",

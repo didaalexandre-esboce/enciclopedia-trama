@@ -87,9 +87,8 @@ window.TRAJETOS_VIDA = {
     { ano: "~28 – 29 d.C.", local: "Maqueronte (Jordânia)", lat: 31.5667, lng: 35.6333, resumo: "Prisão e martírio por ordem de Herodes Antipas." }
   ],
   lazaro: [
-    { ano: "~1º séc. d.C.", local: "Betânia (próx. a Jerusalém)", lat: 31.7712, lng: 35.2611, resumo: "Casa de Marta, Maria e Lázaro; local onde Jesus o ressuscitou." },
-    { ano: "~40 – 70 d.C.", local: "Kition / Larnaca (Chipre)", lat: 34.9167, lng: 33.6333, resumo: "Tradição oriental: torna-se bispo da ilha de Chipre." },
-    { ano: "~45 – 70 d.C.", local: "Marselha (França)", lat: 43.2965, lng: 5.3698, resumo: "Tradição ocidental: chega à Provença com Marta e Maria para pregar." }
+    { ano: "~1º séc. d.C.", local: "Betânia (próx. a Jerusalém)", lat: 31.7712, lng: 35.2611, resumo: "Casa de Marta, Maria e Lázaro; local onde Jesus o ressuscitou (João 11)." },
+    { ano: "~40 – 70 d.C.", local: "Kition / Larnaca (Chipre — Tradição oriental)", lat: 34.9167, lng: 33.6333, resumo: "Segundo a tradição oriental antiga, tornou-se bispo da ilha de Chipre." }
   ]
 };
 

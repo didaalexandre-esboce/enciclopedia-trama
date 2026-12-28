@@ -87,12 +87,12 @@ window.FAMILIA_PDF = {
     morteComo: "Preso por denunciar o casamento ilegítimo de Herodes Antipas com Herodíades, foi decapitado na prisão durante um banquete do tetrarca."
   },
   lazaro: {
-    periodoAproximado: "Contemporâneo de Jesus no século I d.C., natural de Betânia (próximo a Jerusalém). Viveu várias décadas após a ressurreição de Jesus.",
-    ondeEstavaCrucificacao: "Estava em Betânia/Jerusalém; após Jesus tê-lo ressuscitado, líderes religiosos chegaram a planejar matá-lo também por causa do testemunho vivo.",
-    missaoEMorteResumo: "Segundo a tradição oriental, tornou-se bispo em Kition (Chipre); segundo a tradição ocidental provençal, foi expulso da Judeia com Marta e Maria e chegou a Marselha (França).",
+    periodoAproximado: "Contemporâneo de Jesus no século I d.C., natural de Betânia (próximo a Jerusalém). Viveu após a ressurreição de Jesus.",
+    ondeEstavaCrucificacao: "Estava em Betânia/Jerusalém; após Jesus tê-lo ressuscitado, líderes religiosos chegaram a planejar matá-lo também por causa do testemunho vivo (João 12,10).",
+    missaoEMorteResumo: "A história bíblica o situa em Betânia. Segundo a tradição oriental antiga, após a perseguição na Judeia teria seguido para Chipre (Kition/Larnaca). (Em revisão — o relato medieval de Marselha foi removido até estudo definitivo.)",
     resumoHistoria: "Irmão de Marta e Maria de Betânia e grande amigo pessoal de Jesus. Sua ressurreição foi um dos sinais decisivos que precipitaram a perseguição final contra Jesus.",
-    morteOnde: "Duas tradições antigas: Chipre (Kition/Larnaca) ou Marselha (França).",
-    morteComo: "Segundo as tradições, morreu de causas naturais (no Chipre) ou como bispo/mártir (na tradição da Provença)."
+    morteOnde: "Betânia (relato bíblico) ou Chipre — Kition/Larnaca (tradição oriental).",
+    morteComo: "Morte natural segundo a tradição oriental."
   },
   santa_ana: {
     periodoAproximado: "Século I a.C. (geração dos pais de Maria). Informações históricas diretas são escassas; os detalhes vêm principalmente do Protoevangelho de Tiago (séc. II).",

@@ -1576,7 +1576,12 @@
           <button type="button" class="hist-popup-btn" data-hist-open="${escapeHtml(e.person.id)}">Abrir ficha completa →</button>
         </div>
       `;
-      marker.bindPopup(popupHtml);
+      marker.bindTooltip(escapeHtml(e.person.nome), {
+        direction: 'top',
+        offset: [0, -18],
+        opacity: 0.96
+      });
+      marker.bindPopup(popupHtml, { maxWidth: 260 });
       marker.on('popupopen', (ev) => {
         const btn = ev.popup.getElement().querySelector('[data-hist-open]');
         if (btn) {

@@ -11,9 +11,9 @@ window.PERSONAGENS_RESUMOS_EXTRA = {
   maria_madalena: {
     periodoAproximado: "Contemporânea de Jesus no século I d.C., natural de Magdala (Galileia). Viveu após a ressurreição nas décadas seguintes.",
     ondeEstavaCrucificacao: "Esteve em Jerusalém aos pés da cruz junto a Maria e João, e foi a primeira testemunha do túmulo vazio e de Jesus ressuscitado na manhã de Páscoa.",
-    missaoEMorteResumo: "Chamada pela Igreja de 'Apóstola dos Apóstolos' por anunciar a ressurreição aos Doze. A tradição oriental a liga a Éfeso (com João); a tradição ocidental, à Provença (França).",
+    missaoEMorteResumo: "Chamada pela Igreja de 'Apóstola dos Apóstolos' por anunciar a ressurreição aos Doze. A tradição oriental antiga a liga a Éfeso (com São João). (Em revisão — o relato medieval sobre a Provença/Marselha foi removido até estudo definitivo.)",
     resumoHistoria: "Discípula fiel e corajosa que sustentava o grupo de Jesus com seus recursos e nunca o abandonou na hora da cruz.",
-    morteOnde: "Duas tradições antigas: Éfeso (Turquia) ou sul da França (Provença).",
+    morteOnde: "Tradição oriental antiga: Éfeso (Turquia). (Sem documentação histórica dos primeiros séculos sobre a Provença/Marselha.)",
     morteComo: "Morte natural em idade avançada."
   },
   inacio: {

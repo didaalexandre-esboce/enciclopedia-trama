@@ -1904,6 +1904,21 @@ body {
   border-color: var(--gold-accent);
   background: #fcfaf4;
 }
+.hist-item .list-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  max-width: 38px;
+  max-height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-soft);
+}
 .hist-item-info {
   min-width: 0;
   flex: 1;
@@ -1972,6 +1987,20 @@ body {
   align-items: center;
   gap: 8px;
   margin-bottom: 6px;
+}
+.hist-popup-head .list-avatar {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  max-width: 38px;
+  max-height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .hist-popup-head strong {
   display: block;
