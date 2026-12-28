@@ -68,6 +68,13 @@ window.OBRAS_GALERIA = {
 
 // Notas verificadas de curadoria (exibidas para TODOS os visitantes)
 window.NOTAS_CURADORIA = {
+  jesus: [
+    {
+      autor: "Curadoria Trama (Tradição Católica)",
+      data: "Bíblia · Marcos 6:3 / Mateus 13:55",
+      texto: "Quem eram os 'irmãos e irmãs de Jesus' (Tiago, José/Josés, Judas e Simão)?\n\nExistem 3 interpretações históricas principais:\n• 1) Visão Católica (São Jerônimo — adotada como base nesta seção): eram PRIMOS de Jesus (filhos de Maria de Cléofas, esposa do tio Cléofas, irmão de São José). Em aramaico e hebraico não existia palavra específica para 'primo', usando-se 'irmão' (e o grego dos Evangelhos traduziu como adelphoi). Preserva a virgindade perpétua de Maria.\n\n• 2) Visão Ortodoxa (Santo Epifânio): eram meio-irmãos de Jesus, filhos de um primeiro casamento de São José antes de ele ficar viúvo e desposar Maria.\n\n• 3) Visão Protestante / maioria acadêmica secular: lê o texto literalmente como irmãos biológicos nascidos de Maria e José após Jesus."
+    }
+  ],
   igreja_roma: [
     {
       autor: "Curadoria Trama (verificada)",

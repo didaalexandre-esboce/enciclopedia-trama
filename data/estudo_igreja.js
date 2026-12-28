@@ -96,7 +96,7 @@
         nome: "São Lázaro de Betânia",
         titulo: "Amigo de Jesus (irmão de Marta e Maria)",
         elo: "0-familiares",
-        ordemFamilia: 4,
+        ordemFamilia: 13,
         categoria: "Familiar / Amigo de Jesus",
         status: "base",
         anoInicio: 1,

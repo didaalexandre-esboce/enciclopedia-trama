@@ -37,7 +37,7 @@ window.FAMILIA_EXTRA_PERSONAGENS = [
   {
     id: "santa_isabel",
     nome: "Santa Isabel",
-    titulo: "Prima de Maria e Mãe de João Batista",
+    titulo: "Parente de Maria (syggenis) e Mãe de João Batista",
     elo: "0-familiares",
     ordemFamilia: 6,
     categoria: "Familiar",
@@ -49,7 +49,126 @@ window.FAMILIA_EXTRA_PERSONAGENS = [
     lng: 35.1628,
     mestreId: null,
     discipulosIds: ["joao_batista"],
-    resumoLeigo: "Esposa do sacerdote Zacarias e parente de Maria. No Evangelho de Lucas, reconhece Jesus no ventre de Maria durante a Visitação e dá à luz São João Batista em idade avançada."
+    resumoLeigo: "Esposa do sacerdote São Zacarias e parente de Maria (em grego, 'syggenis' — pode significar prima ou tia, já que era idosa quando Maria era adolescente). Em Lucas 1, reconhece Jesus no ventre de Maria na Visitação e dá à luz João Batista."
+  },
+  {
+    id: "sao_zacarias",
+    nome: "São Zacarias",
+    titulo: "Esposo de Santa Isabel e Pai de João Batista",
+    elo: "0-familiares",
+    ordemFamilia: 7,
+    categoria: "Familiar",
+    status: "estudado",
+    anoInicio: -35,
+    anoFim: 10,
+    cidade: "Ein Karem / Jerusalém (Israel)",
+    lat: 31.7685,
+    lng: 35.1620,
+    mestreId: null,
+    discipulosIds: ["joao_batista"],
+    resumoLeigo: "Sacerdote do Templo de Jerusalém, esposo de Santa Isabel e pai de São João Batista (Lucas 1). Ficou mudo até o nascimento do filho e, ao recuperar a voz, proclamou o cântico do Benedictus."
+  },
+  {
+    id: "jaco_eli",
+    nome: "Jacó / Eli",
+    titulo: "Pai de São José (avô paterno/legal de Jesus)",
+    elo: "0-familiares",
+    ordemFamilia: 8,
+    categoria: "Familiar",
+    status: "estudado",
+    anoInicio: -45,
+    anoFim: 1,
+    cidade: "Belém / Nazaré (Israel)",
+    lat: 31.7054,
+    lng: 35.2024,
+    mestreId: null,
+    discipulosIds: ["jose_nazare"],
+    resumoLeigo: "Pai de São José, da linhagem de Davi. Mateus 1:16 o chama de Jacó; Lucas 3:23 o chama de Eli — diferença explicada tradicionalmente por adoção legal ou casamento levirato."
+  },
+  {
+    id: "cleofas_tio",
+    nome: "Cléofas (ou Clopas)",
+    titulo: "Irmão de São José (tio de Jesus)",
+    elo: "0-familiares",
+    ordemFamilia: 9,
+    categoria: "Familiar",
+    status: "estudado",
+    anoInicio: -20,
+    anoFim: 40,
+    cidade: "Nazaré / Jerusalém (Israel)",
+    lat: 32.7010,
+    lng: 35.3020,
+    mestreId: null,
+    discipulosIds: ["simeao_cleofas"],
+    resumoLeigo: "Segundo o cronista Hegésipo (século II, citado por Eusébio de Cesareia), Cléofas era irmão de São José — portanto tio de Jesus. Sua esposa, Maria de Cléofas, estava ao pé da cruz (João 19:25), e seu filho Simeão tornou-se o 2º bispo de Jerusalém."
+  },
+  {
+    id: "maria_cleofas",
+    nome: "Maria de Cléofas",
+    titulo: "Esposa de Cléofas (tia/cunhada de Maria)",
+    elo: "0-familiares",
+    ordemFamilia: 10,
+    categoria: "Familiar",
+    status: "estudado",
+    anoInicio: -15,
+    anoFim: 50,
+    cidade: "Galileia / Jerusalém (Israel)",
+    lat: 31.7780,
+    lng: 35.2290,
+    mestreId: null,
+    discipulosIds: ["simeao_cleofas"],
+    resumoLeigo: "Esposa de Cléofas (irmão de São José) e uma das mulheres fiéis que permaneceram ao pé da cruz em João 19:25. Na tradição católica (São Jerônimo), é mãe dos 'irmãos' (primos) de Jesus mencionados nos Evangelhos."
+  },
+  {
+    id: "salome_tia",
+    nome: "Salomé (possível irmã de Maria)",
+    titulo: "Possível tia de Jesus · Mãe de Tiago Maior e João",
+    elo: "0-familiares",
+    ordemFamilia: 12,
+    categoria: "Familiar",
+    status: "estudado",
+    anoInicio: -15,
+    anoFim: 50,
+    cidade: "Betsaida / Galileia (Israel)",
+    lat: 32.9110,
+    lng: 35.6315,
+    mestreId: null,
+    discipulosIds: ["tiago_maior", "joao"],
+    resumoLeigo: "Esposa de Zebedeu e mãe dos apóstolos Tiago Maior e São João. Comparando João 19:25 com Marcos 15:40, parte da tradição entende que ela poderia ser irmã de Maria — o que faria Tiago e João primos de 1º grau de Jesus."
+  },
+  {
+    id: "santa_marta",
+    nome: "Santa Marta de Betânia",
+    titulo: "Amiga de Jesus · Irmã de Lázaro e Maria",
+    elo: "0-familiares",
+    ordemFamilia: 14,
+    categoria: "Amiga de Jesus",
+    status: "estudado",
+    anoInicio: 1,
+    anoFim: 70,
+    cidade: "Betânia (próx. a Jerusalém)",
+    lat: 31.7720,
+    lng: 35.2620,
+    mestreId: "jesus",
+    discipulosIds: [],
+    resumoLeigo: "Irmã de São Lázaro e de Maria de Betânia, anfitriã generosa que acolhia Jesus em sua casa perto de Jerusalém (Lucas 10:38–42). Em João 11:27, faz uma das maiores profissões de fé dos Evangelhos: 'Sim, Senhor, eu creio que tu és o Cristo, o Filho de Deus'."
+  },
+  {
+    id: "maria_betania",
+    nome: "Maria de Betânia",
+    titulo: "Amiga de Jesus · Irmã de Lázaro e Marta",
+    elo: "0-familiares",
+    ordemFamilia: 15,
+    categoria: "Amiga de Jesus",
+    status: "estudado",
+    anoInicio: 1,
+    anoFim: 70,
+    cidade: "Betânia (próx. a Jerusalém)",
+    lat: 31.7705,
+    lng: 35.2602,
+    mestreId: "jesus",
+    discipulosIds: [],
+    resumoLeigo: "Irmã de São Lázaro e de Santa Marta. Sentou-se aos pés de Jesus para ouvir seus ensinamentos ('escolheu a melhor parte', Lucas 10:39–42) e ungiu-lhe os pés com perfume precioso pouco antes da Paixão (João 12:1–8). (Historicamente distinta de Maria Madalena.)"
   }
 ];
 
@@ -111,11 +230,67 @@ window.FAMILIA_PDF = {
     morteComo: "Morte natural em idade avançada."
   },
   santa_isabel: {
-    periodoAproximado: "Século I a.C. – início do século I d.C. Parente próxima de Maria e esposa do sacerdote Zacarias.",
+    periodoAproximado: "Século I a.C. – início do século I d.C. Parente próxima de Maria e esposa do sacerdote São Zacarias.",
     ondeEstavaCrucificacao: "Não é citada na época da crucificação; a tradição indica que já havia falecido anos antes, em idade avançada.",
     missaoEMorteResumo: "Viveu nas montanhas da Judeia (Ein Karem), onde recebeu Maria durante a Visitação e criou São João Batista.",
-    resumoHistoria: "Descendente da linhagem sacerdotal de Aarão. Em Lucas 1, é a primeira pessoa a proclamar Maria \"bendita entre as mulheres\" e a reconhecer Jesus como seu Senhor.",
+    resumoHistoria: "O texto grego de Lucas 1 a chama de 'syggenis' (parente — pode ser prima ou tia, pois era idosa quando Maria era adolescente). É a primeira pessoa a proclamar Maria 'bendita entre as mulheres' e reconhecer Jesus como Senhor.",
     morteOnde: "Na região montanhosa da Judeia (Ein Karem), segundo a tradição.",
     morteComo: "Morte natural em idade avançada."
+  },
+  sao_zacarias: {
+    periodoAproximado: "Século I a.C. – início do século I d.C. Sacerdote da classe de Abias no Templo de Jerusalém.",
+    ondeEstavaCrucificacao: "Já havia falecido antes da vida pública de Jesus.",
+    missaoEMorteResumo: "Recebeu do anjo Gabriel o anúncio do nascimento de São João Batista enquanto ofertava incenso no Templo (Lucas 1).",
+    resumoHistoria: "Esposo de Santa Isabel e pai de João Batista. Sua oração profética (Benedictus) celebra o cumprimento das promessas de Deus à casa de Israel.",
+    morteOnde: "Judeia / Jerusalém.",
+    morteComo: "Tradições antigas divergem entre morte natural em idade avançada ou martírio no Templo."
+  },
+  jaco_eli: {
+    periodoAproximado: "Século I a.C., geração anterior a São José (avô paterno/legal de Jesus).",
+    ondeEstavaCrucificacao: "Anterior ao ministério público de Jesus.",
+    missaoEMorteResumo: "Citado nas genealogias de Jesus como pai de São José.",
+    resumoHistoria: "Mateus 1:16 chama o pai de José de Jacó; Lucas 3:23 o chama de Eli. A explicação tradicional é adoção legal ou casamento levirato (quando um irmão assumia a linhagem do irmão falecido sem filhos).",
+    morteOnde: "Belém ou Nazaré (Israel).",
+    morteComo: "Morte natural."
+  },
+  cleofas_tio: {
+    periodoAproximado: "Século I a.C. – século I d.C. Irmão de São José (segundo o cronista Hegésipo, século II).",
+    ondeEstavaCrucificacao: "Não é citado nominalmente junto à cruz; sua esposa Maria de Cléofas esteve presente (João 19:25).",
+    missaoEMorteResumo: "Tio de Jesus e pai de São Simeão (2º bispo de Jerusalém, que sucedeu Tiago, o Justo, em 62 d.C.).",
+    resumoHistoria: "Hegésipo (citado por Eusébio de Cesareia) afirma categoricamente que Cléofas/Clopas era irmão de São José. Sua família foi pilar da primeira comunidade cristã de Jerusalém.",
+    morteOnde: "Judeia / Jerusalém.",
+    morteComo: "Morte natural no século I d.C."
+  },
+  maria_cleofas: {
+    periodoAproximado: "Século I a.C. – século I d.C. Esposa de Cléofas (irmão de São José).",
+    ondeEstavaCrucificacao: "Presente ao pé da cruz em Jerusalém (João 19:25), ao lado da Virgem Maria e de Maria Madalena.",
+    missaoEMorteResumo: "Permaneceu unida à comunidade de Jerusalém; mãe de São Simeão (2º bispo de Jerusalém) e, na visão católica de São Jerônimo, mãe dos 'irmãos' (primos) de Jesus.",
+    resumoHistoria: "Em aramaico/hebraico não há palavra específica para primo — por isso os parentes próximos eram chamados de 'irmãos'. A tradição católica vê em Maria de Cléofas a mãe de Tiago, José, Judas e Simão citados em Marcos 6:3.",
+    morteOnde: "Jerusalém / Judeia.",
+    morteComo: "Morte natural no século I d.C."
+  },
+  salome_tia: {
+    periodoAproximado: "Século I a.C. – século I d.C., natural da Galileia.",
+    ondeEstavaCrucificacao: "Observou a crucificação em Jerusalém (Marcos 15:40) e esteve entre as mulheres que foram ao sepulcro na manhã de Páscoa.",
+    missaoEMorteResumo: "Esposa de Zebedeu e mãe dos apóstolos São Tiago Maior e São João Evangelista.",
+    resumoHistoria: "Comparando João 19:25 com Marcos 15:40, se a lista de João citar 4 mulheres, a 'irmã de sua mãe' seria Salomé — tornando Tiago Maior e São João primos de 1º grau de Jesus. (Outros estudiosos leem como 3 mulheres, identificando a cunhada como Maria de Cléofas.)",
+    morteOnde: "Galileia / Jerusalém.",
+    morteComo: "Morte natural no século I d.C."
+  },
+  santa_marta: {
+    periodoAproximado: "Século I d.C., natural de Betânia (próximo a Jerusalém).",
+    ondeEstavaCrucificacao: "Ligada ao círculo íntimo de Jerusalém/Betânia durante a Semana Santa.",
+    missaoEMorteResumo: "Anfitriã e amiga dedicada de Jesus (Lucas 10:38–42). Após a ressurreição do irmão Lázaro, permaneceu como testemunha viva da fé.",
+    resumoHistoria: "Irmã de Lázaro e de Maria de Betânia. Conhecida pelo serviço prático e pela coragem de professar Jesus como 'o Cristo, o Filho de Deus que veio ao mundo' (João 11:27).",
+    morteOnde: "Em revisão histórica (removida a lenda medieval tardia da Provença/França).",
+    morteComo: "Morte natural."
+  },
+  maria_betania: {
+    periodoAproximado: "Século I d.C., natural de Betânia (próximo a Jerusalém).",
+    ondeEstavaCrucificacao: "Pouco antes da Paixão, ungiu os pés de Jesus com perfume de nardo puro em Betânia (João 12:1–8).",
+    missaoEMorteResumo: "Amiga próxima de Jesus, símbolo da escuta contemplativa ('sentada aos pés do Senhor', Lucas 10:39).",
+    resumoHistoria: "Irmã de Lázaro e de Santa Marta. Nos Evangelhos, é uma figura distinta de Maria Madalena (e distinta da pecadora anônima de Lucas 7), embora tradições ocidentais tardias tenham às vezes fundido as três.",
+    morteOnde: "Em revisão histórica (removida a lenda medieval tardia da Provença/França).",
+    morteComo: "Morte natural."
   }
 };
