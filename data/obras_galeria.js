@@ -202,5 +202,41 @@ window.DITOS_TOPO = [
   { texto: "Ensino e sabedoria é aquilo que comunga a prática e a teoria.", autor: "São Tomás de Aquino" },
   { texto: "Quando aparecer virou ser, a autossatisfação dispensa justificativa.", autor: "Guy Debord" },
   { texto: "Os doidos pilotam, o resto fica no box esperando pra trocar pneu.", autor: "Nelson Piquet" },
-  { texto: "Você é livre para fazer suas escolhas, mas prisioneiro das suas consequências.", autor: "Dito Popular" }
+  { texto: "Você é livre para fazer suas escolhas, mas prisioneiro das suas consequências.", autor: "Dito Popular" },
+
+  // Filosofia Antiga e Sabedoria Clássica (10 frases)
+  { texto: "Só sei que nada sei.", autor: "Sócrates (469–399 a.C.)" },
+  { texto: "Conhece-te a ti mesmo.", autor: "Inscrição no Templo de Apolo, Delfos" },
+  { texto: "A vida não examinada não vale a pena ser vivida.", autor: "Sócrates (em Apologia de Sócrates, de Platão)" },
+  { texto: "A dúvida é o princípio da sabedoria.", autor: "Aristóteles (384–322 a.C.)" },
+  { texto: "Não é o que acontece com você, mas como você reage que importa.", autor: "Epicteto (Manual, séc. I–II)" },
+  { texto: "Sofremos mais na imaginação do que na realidade.", autor: "Sêneca (Cartas a Lucílio, séc. I)" },
+  { texto: "A sorte é o que acontece quando a preparação encontra a oportunidade.", autor: "Sêneca (atribuída)" },
+  { texto: "A felicidade da sua vida depende da qualidade dos seus pensamentos.", autor: "Marco Aurélio (Meditações, séc. II)" },
+  { texto: "A medida de um homem é o que ele faz com o poder.", autor: "Platão (428–348 a.C.)" },
+  { texto: "Ninguém se banha duas vezes no mesmo rio.", autor: "Heráclito de Éfeso (séc. VI–V a.C.)" },
+
+  // História, Estratégia e Decisões (10 frases)
+  { texto: "Vim, vi, venci.", autor: "Júlio César (47 a.C.)" },
+  { texto: "A sorte está lançada.", autor: "Júlio César (ao cruzar o rio Rubicão, 49 a.C.)" },
+  { texto: "A história é a mestra da vida.", autor: "Cícero (De Oratore, 55 a.C.)" },
+  { texto: "Aqueles que não conseguem lembrar o passado estão condenados a repeti-lo.", autor: "George Santayana (1905)" },
+  { texto: "Se queres a paz, prepara-te para a guerra.", autor: "Vegécio (Epitoma Rei Militaris, séc. IV)" },
+  { texto: "A primeira vítima da guerra é a verdade.", autor: "Atribuída a Ésquilo / Hiram Johnson" },
+  { texto: "Os homens esquecem mais depressa a morte do pai do que a perda do patrimônio.", autor: "Nicolau Maquiavel (O Príncipe, 1513)" },
+  { texto: "A democracia é a pior forma de governo, exceto todas as outras que já foram tentadas.", autor: "Winston Churchill (1947)" },
+  { texto: "Nunca, no campo do conflito humano, tantos deveram tanto a tão poucos.", autor: "Winston Churchill (1940)" },
+  { texto: "O preço da liberdade é a eterna vigilância.", autor: "Atribuída a Thomas Jefferson / Wendell Phillips" },
+
+  // Ciência, Tempo e Natureza Humana (10 frases)
+  { texto: "A imaginação é mais importante que o conhecimento.", autor: "Albert Einstein (1929)" },
+  { texto: "Deus não joga dados com o universo.", autor: "Albert Einstein (1926)" },
+  { texto: "Se vi mais longe, foi por estar sobre os ombros de gigantes.", autor: "Isaac Newton (1675)" },
+  { texto: "Penso, logo existo.", autor: "René Descartes (Discurso do Método, 1637)" },
+  { texto: "O homem nasce livre, e por toda parte encontra-se a ferros.", autor: "Jean-Jacques Rousseau (O Contrato Social, 1762)" },
+  { texto: "O que fazemos na vida ecoa na eternidade.", autor: "Gladiador (inspirado em Marco Aurélio)" },
+  { texto: "A simplicidade é o último grau de sofisticação.", autor: "Atribuída a Leonardo da Vinci" },
+  { texto: "A persistência realiza o impossível.", autor: "Provérbio chinês" },
+  { texto: "O silêncio é um amigo que nunca trai.", autor: "Confúcio (551–479 a.C.)" },
+  { texto: "Quem tem um porquê para viver suporta quase qualquer como.", autor: "Friedrich Nietzsche (Crepúsculo dos Ídolos, 1888)" }
 ];
