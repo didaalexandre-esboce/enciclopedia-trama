@@ -287,24 +287,41 @@
   }
 
   function initDitosBar() {
-    const list = window.DITOS_TOPO || [];
+    const rawList = window.DITOS_TOPO || [];
     const el = document.getElementById('dito-text');
     const bar = document.getElementById('dito-bar');
-    if (!list.length || !el || !bar) return;
+    if (!rawList.length || !el || !bar) return;
+
+    // Embaralhamento Fisher-Yates para sempre começar e avançar em ordem aleatória sem repetir até ver todos
+    const shuffle = (arr) => {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    let deck = shuffle(rawList);
     let idx = 0;
+
     const render = () => {
-      const d = list[idx];
+      const d = deck[idx];
       el.textContent = `“${d.texto}” — ${d.autor}`;
     };
+
+    const nextRandom = () => {
+      idx++;
+      if (idx >= deck.length) {
+        deck = shuffle(rawList);
+        idx = 0;
+      }
+      render();
+    };
+
     render();
-    bar.addEventListener('click', () => {
-      idx = (idx + 1) % list.length;
-      render();
-    });
-    setInterval(() => {
-      idx = (idx + 1) % list.length;
-      render();
-    }, 14000);
+    bar.addEventListener('click', nextRandom);
+    setInterval(nextRandom, 14000);
   }
 
   function getNoteKey(studyId, itemId) {

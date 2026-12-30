@@ -142,10 +142,65 @@ window.LINKS_REFERENCIA = {
   ]
 };
 
-// Frases / Ditados exibidos discretamente na faixa superior do app
+// Frases / Ditados exibidos aleatoriamente na faixa superior do app (54 únicos)
 window.DITOS_TOPO = [
+  // Originais + Apologética & Igreja Primitiva (33 únicos)
   { texto: "Só é possível termos hoje uma Bíblia porque temos uma Igreja com autoridade.", autor: "Dida Trama" },
   { texto: "Onde aparece o bispo, aí esteja a multidão, do mesmo modo que onde está Jesus Cristo, aí está a Igreja Católica.", autor: "Santo Inácio de Antioquia" },
-  { texto: "Não sigo outro primado senão o de Cristo; por isso estou unido em comunhão com a Cátedra de Pedro.", autor: "São Jerônimo, Carta 15" },
-  { texto: "Não pode ter Deus como Pai quem não tem a Igreja como Mãe.", autor: "São Cipriano de Cartago" }
+  { texto: "Não sigo outro primado senão o de Cristo; por isso estou unido em comunhão com a Cátedra de Pedro.", autor: "São Jerônimo (Carta 15)" },
+  { texto: "Portanto, irmãos, ficai firmes e conservai as tradições que aprendestes, seja por palavra, seja por carta.", autor: "São Paulo (2 Tessalonicenses 2,15)" },
+  { texto: "Tu és Pedro, e sobre esta pedra edificarei a minha Igreja, e eu te darei as chaves do Reino dos Céus.", autor: "Jesus a Pedro (Mateus 16,18-19)" },
+  { texto: "A Igreja do Deus vivo é a coluna e o fundamento da verdade.", autor: "São Paulo (1 Timóteo 3,15)" },
+  { texto: "Nenhuma profecia da Escritura é de interpretação particular.", autor: "São Pedro (2 Pedro 1,20)" },
+  { texto: "Eu não creria no Evangelho se não me movesse a autoridade da Igreja Católica.", autor: "Santo Agostinho (Contra a Epístola de Mani, ~397)" },
+  { texto: "A Bíblia não caiu do céu encadernada: o cânon foi definido pela Igreja.", autor: "Concílio de Hipona (393) e Cartago (397)" },
+  { texto: "Ignorar as Escrituras é ignorar a Cristo.", autor: "São Jerônimo (Comentário a Isaías, ~408)" },
+  { texto: "A fé que não tem obras está morta em si mesma.", autor: "São Tiago (Tiago 2,17)" },
+  { texto: "Onde está Jesus Cristo, aí está a Igreja Católica.", autor: "Santo Inácio de Antioquia (Carta aos Esmirnenses, ~110)" },
+  { texto: "Os apóstolos constituíram bispos e deram ordem para que, após sua morte, outros homens provados assumissem seu ministério.", autor: "São Clemente Romano (Carta aos Coríntios, ~96)" },
+  { texto: "Com a Igreja de Roma, pela sua preeminência superior, toda Igreja deve necessariamente estar de acordo.", autor: "Santo Irineu de Lyon (Contra as Heresias, ~180)" },
+  { texto: "Não somos filhos de escravos, mas temos a linhagem dos apóstolos preservada pela sucessão dos bispos.", autor: "Santo Irineu de Lyon (Contra as Heresias, ~180)" },
+  { texto: "O sangue dos mártires é semente de novos cristãos.", autor: "Tertuliano (Apologético, ~197)" },
+  { texto: "Fora da Igreja não há salvação.", autor: "São Cipriano de Cartago (Carta 73, ~256)" },
+  { texto: "Não pode ter Deus por Pai quem não tem a Igreja por Mãe.", autor: "São Cipriano de Cartago (Sobre a Unidade da Igreja, ~251)" },
+  { texto: "Roma falou, a causa está encerrada.", autor: "Santo Agostinho (Sermão 131, ~417)" },
+  { texto: "Este alimento se chama Eucaristia: não o tomamos como pão comum, mas como a carne e o sangue de Jesus encarnado.", autor: "São Justino Mártir (Primeira Apologia, ~155)" },
+  { texto: "No dia do Sol, reunimo-nos todos no mesmo lugar, lemos os apóstolos e celebramos o pão e o vinho.", autor: "São Justino Mártir (Primeira Apologia, ~155)" },
+  { texto: "A Eucaristia é a carne do nosso Salvador Jesus Cristo, que padeceu por nossos pecados.", autor: "Santo Inácio de Antioquia (Carta aos Esmirnenses, ~110)" },
+  { texto: "O que é consagrado não é apenas símbolo, é o próprio Corpo e Sangue sob as aparências de pão e vinho.", autor: "São Cirilo de Jerusalém (Catequeses Mistagógicas, ~350)" },
+  { texto: "Reunidos no dia do Senhor, parti o pão e dai graças, confessando antes os vossos pecados.", autor: "Didaqué (~70–100)" },
+  { texto: "O nó da desobediência de Eva foi desatado pela obediência de Maria.", autor: "Santo Irineu de Lyon (Contra as Heresias, ~180)" },
+  { texto: "A Igreja jamais impediu o batismo às crianças; essa prática veio dos próprios apóstolos.", autor: "Orígenes (Comentário aos Romanos, ~244)" },
+  { texto: "A quem perdoardes os pecados, lhes serão perdoados; a quem retiverdes, lhes serão retidos.", autor: "Jesus aos apóstolos (João 20,23)" },
+  { texto: "É um pensamento santo e salutar rezar pelos mortos para que sejam absolvidos dos pecados.", autor: "2 Macabeus 12,46" },
+  { texto: "Sobre o túmulo de minha mãe, só vos peço que vos lembreis dela no altar do Senhor.", autor: "Santo Agostinho (Confissões, ~397)" },
+  { texto: "Nossa alma está inquieta enquanto não repousar em Ti.", autor: "Santo Agostinho (Confissões, ~397)" },
+  { texto: "A Tradição é aquilo em que todos creram, em todos os lugares e em todos os tempos.", autor: "São Vicente de Lérins (Commonitorium, ~434)" },
+  { texto: "A Igreja não proíbe a razão; ela lembra que a fé e a razão são duas asas que elevam o espírito humano.", autor: "Papa João Paulo II (Fides et Ratio, 1998)" },
+  { texto: "O silêncio da Igreja diante da verdade é o erro que mais custa caro ao mundo.", autor: "São Tomás de Aquino (séc. XIII)" },
+
+  // Ditos do Dida Trama (Apple Notes — 13 frases)
+  { texto: "Quem não é feliz em Xambrê, nunca será em Paris.", autor: "Dida Trama" },
+  { texto: "Inteligência é saber que uma calculadora soma e multiplica números complexos. Sabedoria é saber que ela é burra.", autor: "Dida Trama" },
+  { texto: "Guie esta kombizinha véia sua, mesmo… que é melhor que a Mercedes do bonitão que fez a frase.", autor: "Dida Trama" },
+  { texto: "O choro calado é claramente algo que ensina pro resto da vida.", autor: "Dida Trama" },
+  { texto: "Com o tempo eu aprendi a ser o máximo possível de mim mesmo.", autor: "Dida Trama" },
+  { texto: "Não se pode ter tudo, mas tudo pode ser conquistado.", autor: "Dida Trama" },
+  { texto: "Ao dar conselho pras pessoas, perceba que você está falando de você.", autor: "Dida Trama" },
+  { texto: "Ninguém é feliz vivendo a vida do outro ou se comparando à vida do outro.", autor: "Dida Trama" },
+  { texto: "Dizer as coisas desnecessárias traz ferimento e não cura.", autor: "Dida Trama" },
+  { texto: "O ambiente lhe influencia mais do que você próprio imagina.", autor: "Dida Trama" },
+  { texto: "Riqueza de dinheiro não é ruim se você tiver muita sabedoria e principalmente saúde mental.", autor: "Dida Trama" },
+  { texto: "Eu não serei o último de mim.", autor: "Dida Trama" },
+  { texto: "A minha única certeza que tenho neste momento é a dúvida.", autor: "Xandi (via Dida Trama)" },
+
+  // Sabedoria & Terceiros (8 frases únicas)
+  { texto: "Segue o teu destino, rega as tuas plantas, ama as tuas rosas. O resto é a sombra de árvores alheias.", autor: "Fernando Pessoa (Ricardo Reis)" },
+  { texto: "Quando os ventos de mudança sopram, umas pessoas levantam barreiras, outras constroem moinhos de vento.", autor: "Provérbio Chinês" },
+  { texto: "Quando descanso virou culpa, espiritualidade virou produto, parar virou resistência.", autor: "Byung-Chul Han" },
+  { texto: "Nenhum animal faz guerra contra o próprio lar. Só o homem.", autor: "Byung-Chul Han" },
+  { texto: "Ensino e sabedoria é aquilo que comunga a prática e a teoria.", autor: "São Tomás de Aquino" },
+  { texto: "Quando aparecer virou ser, a autossatisfação dispensa justificativa.", autor: "Guy Debord" },
+  { texto: "Os doidos pilotam, o resto fica no box esperando pra trocar pneu.", autor: "Nelson Piquet" },
+  { texto: "Você é livre para fazer suas escolhas, mas prisioneiro das suas consequências.", autor: "Dito Popular" }
 ];
