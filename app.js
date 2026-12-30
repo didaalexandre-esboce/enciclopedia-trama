@@ -921,21 +921,67 @@
         const nomeCidade = id.replace('cidade_', '');
         const coords = window.ESTUDO_IGREJA.CIDADES[nomeCidade];
         if (!coords) return;
-        if (coords.lat != null && coords.lng != null) map.flyTo([coords.lat, coords.lng], 7, { duration: 0.8 });
-        const cidadeBase = nomeCidade.split(' (')[0].toLowerCase();
-        const rel = window.ESTUDO_IGREJA.PERSONAGENS.filter(
+        const dossie = (window.CIDADES_DOSSIE && window.CIDADES_DOSSIE[nomeCidade]) || null;
+        if (coords.lat != null && coords.lng != null) map.flyTo([coords.lat, coords.lng], dossie ? 10 : 7, { duration: 0.8 });
+        const cidadeBase = nomeCidade.split(' (')[0].split(' /')[0].toLowerCase();
+        const relAuto = window.ESTUDO_IGREJA.PERSONAGENS.filter(
           (p) =>
             (p.cidade && p.cidade.toLowerCase().includes(cidadeBase)) ||
             (p.cidadeOrigem && p.cidadeOrigem.toLowerCase().includes(cidadeBase))
         );
+        const relMap = new Map();
+        if (dossie && dossie.vinculadosIds) {
+          dossie.vinculadosIds.forEach((vid) => {
+            const found = window.ESTUDO_IGREJA.PERSONAGENS.find((p) => p.id === vid);
+            if (found) relMap.set(found.id, found);
+          });
+        }
+        relAuto.forEach((r) => relMap.set(r.id, r));
+        const rel = Array.from(relMap.values());
+
         content.innerHTML = `
-          <span class="detail-kicker">Cidade Histórica</span>
-          <h2 class="detail-title">${escapeHtml(nomeCidade)}</h2>
+          <span class="detail-kicker">Cidade Histórica${dossie ? ' • Arqueologia' : ''}</span>
+          <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(nomeCidade)}</h2>
           <p class="detail-subtitle">${rel.length} registro(s) ligado(s)</p>
+          ${dossie && dossie.selo ? `
+            <div class="cidade-selo-pill" style="color:${dossie.seloCor};background:${dossie.seloBg};border-color:${dossie.seloCor}55;">
+              ${escapeHtml(dossie.selo)}
+            </div>` : ''}
           ${coords.lat != null && coords.lng != null ? `
             <div class="detail-meta-grid">
               <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}</strong>${renderGoogleMapsLink(coords.lat, coords.lng)}</div>
             </div>` : ''}
+          ${dossie ? `
+            <div class="detail-block">
+              <p class="detail-text">${escapeHtml(dossie.resumo)}</p>
+              ${dossie.rota ? `<div class="cidade-rota-box"><strong>🧭 Rota:</strong> ${escapeHtml(dossie.rota)}</div>` : ''}
+            </div>
+            <div class="detail-block">
+              <h4>${escapeHtml(dossie.achadoTitulo)}</h4>
+              <p class="detail-text">${escapeHtml(dossie.achadoTexto)}</p>
+              ${dossie.notaHistorica ? `<p class="detail-text" style="margin-top:8px;font-style:italic;color:var(--text-muted);">${escapeHtml(dossie.notaHistorica)}</p>` : ''}
+              ${dossie.docId ? `
+                <button type="button" class="btn-life-map btn-marias-world" id="btn-cidade-doc" data-doc-id="${escapeHtml(dossie.docId)}">
+                  ${escapeHtml(dossie.docLabel || '📜 Abrir em Documentos ↗')}
+                </button>` : ''}
+            </div>
+            ${dossie.fotos && dossie.fotos.length ? `
+              <div class="detail-block">
+                <h4>Fotos do Sítio Arqueológico</h4>
+                <div class="obras-grid">
+                  ${dossie.fotos.map((f, i) => `
+                    <button type="button" class="obra-card cidade-foto-card" data-foto-idx="${i}">
+                      <img src="${escapeHtml(f.src)}" alt="${escapeHtml(f.legenda)}" loading="lazy" />
+                      <div class="obra-card-info"><small>${escapeHtml(f.legenda)}</small></div>
+                    </button>`).join('')}
+                </div>
+              </div>` : ''}
+            ${dossie.referencias && dossie.referencias.length ? `
+              <div class="detail-block">
+                <h4>Fontes e Referências</h4>
+                ${dossie.referencias.map((ref) => `<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener" class="gmaps-coord-link" style="display:block;margin-bottom:4px;">📰 ${escapeHtml(ref.label)}</a>`).join('')}
+              </div>` : ''}
+          ` : ''}
           <div class="detail-block">
             <h4>Quem passou, viveu ou atuou aqui</h4>
             <div class="link-chips">
@@ -943,6 +989,27 @@
             </div>
           </div>
         `;
+        const docBtn = document.getElementById('btn-cidade-doc');
+        if (docBtn) {
+          docBtn.addEventListener('click', () => {
+            mapasState.activeId = docBtn.dataset.docId;
+            switchView('mapas');
+          });
+        }
+        if (dossie && dossie.fotos && dossie.fotos.length) {
+          content.querySelectorAll('.cidade-foto-card').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const f = dossie.fotos[Number(btn.dataset.fotoIdx)];
+              if (!f) return;
+              document.getElementById('lightbox-img').src = f.src;
+              document.getElementById('lightbox-img').alt = f.legenda;
+              document.getElementById('lightbox-title').textContent = nomeCidade;
+              document.getElementById('lightbox-artist').textContent = f.legenda;
+              document.getElementById('lightbox-local').textContent = 'Arquivo Arqueológico — Enciclopédia Trama';
+              document.getElementById('obra-lightbox').classList.remove('hidden');
+            });
+          });
+        }
         content.querySelectorAll('[data-jump]').forEach((b) => {
           b.addEventListener('click', () => {
             state.filter = 'todos';

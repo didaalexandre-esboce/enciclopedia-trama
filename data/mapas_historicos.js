@@ -1,6 +1,31 @@
 // Mapas históricos em alta definição convertidos dos PDFs de Dida (assets/mapas/)
 window.MAPAS_HISTORICOS = [
   {
+    id: "inscricao_el_araj",
+    titulo: "Inscrição de el-Araj • Betsaida (Súplica a São Pedro, séc. V)",
+    subtitulo: "Arqueologia — Infográfico da dedicatória grega na Basílica dos Apóstolos (descoberta em 2022)",
+    imagem: "./assets/mapas/inscricao_el_araj_betsaida.jpg",
+    indice: [
+      "+ ΕΓΕΝΕΤΟ... ΚΩΝΣΤΑΝΤΙΝΟΥ — Menciona o doador local 'Constantino, servo de Cristo' (não é o imperador Constantino Magno).",
+      "ΗΓΟΥΜΕΝΟΥ ΚΑΙ ΔΙΑΚΟΝΟΥ — Cita títulos eclesiásticos locais (Abade/Hegúmeno e Diácono) responsáveis pela obra.",
+      "ΑΡΧΗΓΟΥ [ΚΑΙ] [ΠΡΩΤΟΥ] ΤΩΝ ΑΠΟΣΤΟΛΩΝ — 'Chefe e comandante dos apóstolos celestiais': título honorífico bizantino exclusivo de São Pedro (Prof.ª Leah Di Segni e Prof. Jacob Ashkenazi).",
+      "Medalhão circular de duas fileiras de tesselas pretas, típico da tradição bizantina do século V d.C.",
+      "Escavação de Mordechai Aviam (Kinneret College) e R. Steven Notley (Nyack College), noticiada no Haaretz em 12 ago. 2022.",
+      "Selo editorial: [ PROVÁVEL / EM DEBATE ] — ~40 cm de sedimento lacustre separam a basílica do séc. V do nível doméstico do séc. I."
+    ]
+  },
+  {
+    id: "mosaico_el_araj_real",
+    titulo: "Inscrição de el-Araj (Foto Real da Escavação)",
+    subtitulo: "Arqueologia — Fotografia original do mosaico em grego na sacristia em el-Araj (Beit HaBek)",
+    imagem: "./assets/mapas/el_araj_mosaico_real.jpg",
+    indice: [
+      "Foto original do medalhão inscrito em grego encontrado in situ na sacristia da Basílica dos Apóstolos em 2022.",
+      "Localização: margem nordeste do Mar da Galileia (Lago Kinneret), junto à foz do rio Jordão (~5–6 km a leste de Cafarnaum).",
+      "Campanhas de 2024–2026 identificaram ainda estrutura venerada do século IV sob a basílica e alicerces do século I d.C."
+    ]
+  },
+  {
     id: "sucessao_oliveira",
     titulo: "A Sucessão de Jesus (Oliveira)",
     subtitulo: "Árvore visual da Família, Apóstolos, 70 Discípulos, Pais da Igreja e Bíblia",

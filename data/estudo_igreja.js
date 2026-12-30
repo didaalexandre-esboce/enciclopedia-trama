@@ -23,7 +23,10 @@
       "Nadabah (Etiópia)":          { lat: 14.1211, lng: 38.7234 },
       "Beirute (Líbano)":           { lat: 33.8938, lng: 35.5018 },
       "Suanir / Pérsia (Irã)":      { lat: 32.6539, lng: 51.6660 },
-      "Cólquida (Geórgia)":         { lat: 42.2662, lng: 42.7180 }
+      "Cólquida (Geórgia)":         { lat: 42.2662, lng: 42.7180 },
+      "Betsaida / el-Araj (Israel)": { lat: 32.8936, lng: 35.6431 },
+      "Cafarnaum (Israel)":          { lat: 32.8806, lng: 35.5750 },
+      "Kursi (Israel)":              { lat: 32.8256, lng: 35.6500 }
     };
 
     /* =========================================================================
