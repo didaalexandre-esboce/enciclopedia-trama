@@ -3,6 +3,8 @@
 window.MARIAS_MUNDO = [
   {
     id: "maria_schoenstatt",
+    wikiUrl: "https://de.wikipedia.org/wiki/Mater_Ter_Admirabilis",
+    resumoWiki: "Der lateinische Titel Mater Ter Admirabilis (MTA) beziehungsweise dessen deutsche Übersetzung Dreimal wunderbare Mutter ist ein Ehrentitel für die Gottesmutter Maria, der 1604 von Jesuitenpater Jakob Rem geprägt wurde. Heute ist der Marientitel hauptsächlich durch die Schönstattbewegung bekannt.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dreimalwunderbare.jpg/330px-Dreimalwunderbare.jpg?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 1,
     nome: "Mãe e Rainha Três Vezes Admirável de Schoenstatt",
@@ -17,6 +19,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_guadalupe",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Guadalupe",
+    resumoWiki: "Nossa Senhora de Guadalupe, também chamada Virgem de Guadalupe, é um dos títulos mais célebres da Virgem Maria na Igreja Católica, associado a uma série de aparições marianas que teriam ocorrido no mês de dezembro de 1531, no Tepeyac, região próxima à atual Cidade do México. Maria teria aparecido quatro vezes ao indígena Juan Diego, e uma vez ao seu tio, Juan Bernardino, deixando como sinal perene de sua presença a milagrosa imagem impressa no tilmàtli, o manto de fibra de agave usado pelo vidente. Esta imagem, conservada inexplicavelmente há séculos, tornou-se um dos ícones marianos mais reconhecíveis da cristandade.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Virgen_de_guadalupe1.jpg/330px-Virgen_de_guadalupe1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 2,
     nome: "Nossa Senhora de Guadalupe",
@@ -29,6 +33,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_aparecida",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_Aparecida",
+    resumoWiki: "Nossa Senhora da Conceição Aparecida, popularmente chamada Nossa Senhora Aparecida, é um dos títulos da Virgem Maria, mãe de Jesus Cristo, referente a sua aparição a três pescadores no Rio Paraíba do Sul, em outubro de 1717. É reconhecida oficialmente como a Padroeira do Brasil.",
     imagem: "https://upload.wikimedia.org/wikipedia/commons/8/8a/NS_Aparecida.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     num: 3,
     nome: "Nossa Senhora Aparecida",
@@ -41,6 +47,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_fatima",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_F%C3%A1tima",
+    resumoWiki: "Nossa Senhora de Fátima ou, formalmente, Nossa Senhora do Rosário de Fátima, é uma das invocações atribuídas à Virgem Maria e que teve a sua origem nas aparições recebidas por três pastorinhos no lugar da Cova da Iria, em Fátima, Portugal.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/First_Sculpture_of_Our_Lady_of_Fatima.jpg/330px-First_Sculpture_of_Our_Lady_of_Fatima.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 4,
     nome: "Nossa Senhora de Fátima",
@@ -53,6 +61,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_lourdes",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Lourdes",
+    resumoWiki: "Nossa Senhora de Lourdes é uma das invocações marianas atribuídas à Virgem Maria, ligadas às aparições ocorridas em 1858, na Gruta de Massabielle, em Lourdes, no sul da França, presenciadas por Santa Bernadette Soubirous. Esses acontecimentos deram origem a um importante centro de peregrinação mariana e foram oficialmente reconhecidos pela Igreja Católica após investigação eclesiástica. A memória litúrgica de Nossa Senhora de Lourdes é celebrada em 11 de fevereiro, data da primeira aparição.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg/330px-France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 5,
     nome: "Nossa Senhora de Lourdes",
@@ -65,6 +75,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_medalha_milagrosa",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Medalha_Milagrosa",
+    resumoWiki: "A Medalha Milagrosa, também conhecida como Medalha de Nossa Senhora das Graças, é uma medalha devocional, cujo desenho foi originado por Catarina Labouré após suas aparições da Bem-Aventurada Virgem Maria na Capela de Nossa Senhora da Medalha Milagrosa de Paris, França. A medalha foi aprovada em 1836, Arcebispo Hyacinthe-Louis de Quelen da Arquidiocese de Paris. Foi feita pelo ourives Adrien Vachette.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Miraculous_medal.jpg/330px-Miraculous_medal.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 6,
     nome: "Nossa Senhora da Medalha Milagrosa",
@@ -77,6 +89,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_loreto",
+    wikiUrl: "https://en.wikipedia.org/wiki/Basilica_della_Santa_Casa",
+    resumoWiki: "The Basilica della Santa Casa is a Marian shrine in Loreto, in the Marches, Italy. The shrine is widely known for preserving the house of the Holy Family. Pious legends claim the same house was supernaturally flown over by angelic beings from Nazareth to Tersatto, then to Recanati, before arriving at the current site. The shrine is designated a basilica by the privilege of immemorial status.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg/330px-Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 7,
     nome: "Nossa Senhora de Loreto",
@@ -89,6 +103,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_czestochowa",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Cz%C4%99stochowa",
+    resumoWiki: "Nossa Senhora de Częstochowa é um título católico de Maria Santíssima, consagrada como a padroeira da Polônia. É também conhecida no Brasil como Nossa Senhora do Monte Claro. O ícone se encontra no Mosteiro de Jasna Góra em Częstochowa, Polônia. Vários Pontífices reconheceram o ícone venerado, começando com o Papa Clemente XI que emitiu uma coroação canônica para a imagem em 8 de setembro de 1717.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Obraz_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_bez_ram.jpg/330px-Obraz_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_bez_ram.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 8,
     nome: "Nossa Senhora de Częstochowa (Jasna Góra)",
@@ -101,6 +117,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_pilar",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Virgem_do_Pilar",
+    resumoWiki: "A Virgem do Pilar ou Nossa Senhora do Pilar é uma invocação mariana católica, padroeira de Saragoça e de Aragão, venerada na Catedral-Basílica de Nossa Senhora do Pilar, em Saragoça, na Espanha. O titulo de Nossa Senhora do Pilar é o mais antigo da Virgem Maria.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/La_Virgen_del_Pilar_%28Bayeu%29.jpg/330px-La_Virgen_del_Pilar_%28Bayeu%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 9,
     nome: "Nossa Senhora do Pilar",
@@ -113,6 +131,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_montserrat",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Virgem_de_Monserrate",
+    resumoWiki: "Nossa Senhora de Monserrate ou Virgem Negra de Monserrate é uma imagem da Virgem Maria, a mãe de Jesus Cristo, localizada no Mosteiro de Monserrate, no município de Monistrol de Montserrat, na província de Barcelona, na Catalunha, na Espanha. É conhecida popularmente como \"A Morenita\".",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_Virgem_de_Mont_Serrat.jpg/330px-A_Virgem_de_Mont_Serrat.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 10,
     nome: "Nossa Senhora de Montserrat",
@@ -125,6 +145,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_lujan",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Luj%C3%A1n",
+    resumoWiki: "A Virgem de Lujan ou Nossa Senhora de Lujan, é um dos muitos títulos da Virgem Maria no catolicismo. É a padroeira da Argentina.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Virgen_de_Luj%C3%A1n-R%C3%A9plica.JPG/330px-Virgen_de_Luj%C3%A1n-R%C3%A9plica.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 11,
     nome: "Nossa Senhora de Luján",
@@ -137,6 +159,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_copacabana",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Bas%C3%ADlica_de_Nossa_Senhora_de_Copacabana",
+    resumoWiki: "A Basílica Nossa Senhora de Copacabana está situada na cidade de Copacabana, na Bolívia. É onde se encontra a imagem de Nossa Senhora de Copacabana, a padroeira da Bolívia.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Church_of_copacabana.jpg/330px-Church_of_copacabana.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 12,
     nome: "Nossa Senhora de Copacabana",
@@ -149,6 +173,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_coromoto",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Coromoto",
+    resumoWiki: "Nossa Senhora do Coromoto é um título consagrado a Nossa Senhora, também conhecida por Virgem de Coromoto. Este título apareceu por propósito de relembrar o convento construído em honra à Virgem Maria. É uma devoção mariana, com veneração tanto na cidade de Guanare, onde surgiu há mais de 350 anos, como em todo o estado de Portuguesa. Foi consagrada a padroeira da Venezuela.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Coromoto_1.jpg/330px-Coromoto_1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 13,
     nome: "Nossa Senhora de Coromoto",
@@ -161,6 +187,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_chiquinquira",
+    wikiUrl: "https://es.wikipedia.org/wiki/Virgen_de_Chiquinquir%C3%A1",
+    resumoWiki: "Nuestra Señora del Rosario de Chiquinquirá es una de las advocaciones con que se venera a la Virgen María en el catolicismo. Reina y patrona de los católicos de Colombia. Se denomina así por el municipio de Chiquinquirá, donde tuvo lugar la primera de sus manifestaciones milagrosas. Este lienzo es bajado de su trono, durante el año jubilar mariano, que es cada siete años, para desfilar procesionalmente por las calles de la ciudad.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Alonso_de_Narvaez_-_Our_Lady_of_Chiquinquira%2C1562.jpg/330px-Alonso_de_Narvaez_-_Our_Lady_of_Chiquinquira%2C1562.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 14,
     nome: "Nossa Senhora de Chiquinquirá",
@@ -173,6 +201,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_caacupe",
+    wikiUrl: "https://es.wikipedia.org/wiki/Virgen_de_Caacup%C3%A9",
+    resumoWiki: "La Virgen de Caacupé o Virgen de los Milagros de Caacupé, es una variante de la advocación mariana de la Inmaculada venerada en la localidad homónima, donde tiene una basílica católica inaugurada el 8 de diciembre de 1765 que se ha convertido en un lugar de peregrinación de numerosos creyentes de Paraguay, país del que es patrona. El papa Francisco elevó durante su visita al Paraguay el santuario de Virgen de Caacupé al rango de basílica menor, convirtiéndolo en la segunda iglesia del país que tiene esta categoría. El decreto correspondiente fue leído al terminar la celebración de la misa el 11 de julio de 2015. La diáspora paraguaya ha...",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Virgen_de_caacupe.jpg/330px-Virgen_de_caacupe.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 15,
     nome: "Nossa Senhora de Caacupé",
@@ -185,6 +215,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_lasalette",
+    wikiUrl: "https://fr.wikipedia.org/wiki/Notre-Dame_de_La_Salette",
+    resumoWiki: "Notre-Dame de La Salette est une vision surnaturelle que deux enfants ont affirmé avoir reçue le 19 septembre 1846 en haut du village de La Salette-Fallavaux, près de Corps, en France, dans l'Isère. Cette apparition mariale, reconnue officiellement par l’Église catholique, a entraîné une dévotion à la Vierge Marie sous l'appellation « de La Salette ». Plusieurs églises et sanctuaires dans le monde lui sont consacrés.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_15.jpg/330px-Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_15.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 16,
     nome: "Nossa Senhora de La Salette",
@@ -197,6 +229,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_knock",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Knock",
+    resumoWiki: "Nossa Senhora de Knock, conhecida também como Nossa Senhora do Silêncio, é um dos títulos utilizado para designar a Virgem Maria após sua aparição em Knock, na Irlanda, no ano de 1879. A aparição teria sido acompanhada por outras figuras, como São José, São João, o Apóstolo, seres angelicais e o próprio e Jesus. Esta aparição foi reconhecida como autêntica pela Igreja Católica em 1936.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Statue_of_Our_Lady_Knock_Shrine.jpg/330px-Statue_of_Our_Lady_Knock_Shrine.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 17,
     nome: "Nossa Senhora de Knock",
@@ -209,6 +243,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_walsingham",
+    wikiUrl: "https://en.wikipedia.org/wiki/Our_Lady_of_Walsingham",
+    resumoWiki: "Our Lady of Walsingham is a title given to Mary, the mother of Jesus, venerated by Catholics, high-church Anglicans and Western Rite Orthodox Christians. According to tradition, the title is linked to a Marian vision experienced in 1061 by Lady Richeldis de Faverches, an Anglo-Saxon noblewoman and widow, in the village of Walsingham, Norfolk, England. In the vision allegedly seen by Lady Richeldis, the Blessed Virgin Mary showed her the Holy House in Nazareth and commissioned her to construct a counterpart in Walsingham, dedicated to the sacred mystery of the Annunciation.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Our_Lady_of_Walsingham_III.JPG/330px-Our_Lady_of_Walsingham_III.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 18,
     nome: "Nossa Senhora de Walsingham",
@@ -221,6 +257,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_kibeho",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Quibeo",
+    resumoWiki: "Nossa Senhora de Quibeo é o nome dado às aparições marianas a algumas adolescentes, na década de 1980 em Quibeo, Ruanda. As aparições transmitiam várias mensagens para as crianças em idade escolar, incluindo uma visão apocalíptica de Ruanda caindo em violência e ódio, possivelmente prevendo o genocídio de 1994 em Ruanda.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ishusho_ya_Bikira_Mariya_Nyina_wa_Jambo.jpg/330px-Ishusho_ya_Bikira_Mariya_Nyina_wa_Jambo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 19,
     nome: "Nossa Senhora de Kibeho",
@@ -233,6 +271,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_akita",
+    wikiUrl: "https://pt.wikipedia.org/wiki/Nossa_Senhora_de_Akita",
+    resumoWiki: "Nossa Senhora de Akita é o título de uma aparição mariana relatada em 1973 pela freira japonesa Agnes Katsuko Sasagawa na área remota de Yuzawadai, perto da cidade de Akita, no noroeste do Japão. As mensagens transmitidas pela Virgem Maria à Irmã Agnes enfatizavam as orações e penitências. A Irmã Sasagawa faleceu a 15 de agosto de 2024, com 93 anos, em Akita, no Japão, no convento onde vivia.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Virgin_Mary_of_Akita_Japan.jpg/330px-Virgin_Mary_of_Akita_Japan.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 20,
     nome: "Nossa Senhora de Akita",
@@ -245,6 +285,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_nazare_belem",
+    wikiUrl: "https://pt.wikipedia.org/wiki/C%C3%ADrio_de_Nazar%C3%A9",
+    resumoWiki: "O Círio de Nazaré é uma manifestação religiosa católica, herdada dos colonizadores portugueses, marcada por procissões (romarias) em devoção a Nossa Senhora de Nazaré, que ocorre na cidade brasileira de Belém. É celebrado anualmente desde 1793, no segundo domingo de outubro, reunindo atualmente cerca de dois milhões de pessoas.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Legend_of_Nazar%C3%A9_%285669344542%29.jpg/330px-Legend_of_Nazar%C3%A9_%285669344542%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 21,
     nome: "Nossa Senhora de Nazaré (Círio de Nazaré)",
@@ -257,6 +299,8 @@ window.MARIAS_MUNDO = [
   },
   {
     id: "maria_pompeia",
+    wikiUrl: "https://en.wikipedia.org/wiki/Shrine_of_the_Virgin_of_the_Rosary_of_Pompei",
+    resumoWiki: "The Pontifical Shrine of the Blessed Virgin of the Rosary of Pompei is a Catholic cathedral, Marian pontifical shrine, and Pontifical minor basilica commissioned and co-founded by Bartolo Longo and his wife the Countess Mariana di Fusco, located in Pompei, Italy. It is the see of the Territorial Prelature of Pompei.",
     imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Pompei_duomo.jpg/330px-Pompei_duomo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 22,
     nome: "Nossa Senhora do Rosário de Pompeia",

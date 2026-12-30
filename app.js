@@ -506,6 +506,7 @@
       return [
         { id: 'jesus', label: 'Jesus Cristo' },
         { id: '0-familiares', label: 'Família' },
+        { id: 'maes-de-deus', label: 'Mães de Deus' },
         { id: '1-apostolos', label: 'Apóstolos' },
         { id: '2-padres-apostolicos', label: 'Pais da Igreja' },
         { id: 'igrejas', label: 'Igrejas' },
@@ -540,6 +541,12 @@
       .join('');
     container.querySelectorAll('.chip').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (btn.dataset.filter === 'maes-de-deus') {
+          state.filter = 'maes-de-deus';
+          renderFilterChips();
+          enterMariasMode();
+          return;
+        }
         state.mariasMode = false;
         state.filter = btn.dataset.filter;
         renderFilterChips();
@@ -1263,6 +1270,8 @@
     if (!marias.length) return;
     stopJourney();
     state.mariasMode = true;
+    state.filter = 'maes-de-deus';
+    renderFilterChips();
     state.selectedId = marias[0].id; // começa destacando Schoenstatt
     if (window.innerWidth > 768 && state.view !== 'mapa') {
       switchView('mapa');
@@ -1273,6 +1282,8 @@
 
   function exitMariasMode(returnToMaria) {
     state.mariasMode = false;
+    state.filter = returnToMaria ? '0-familiares' : 'todos';
+    renderFilterChips();
     state.selectedId = returnToMaria ? 'maria_nazare' : null;
     renderAll(true);
     if (returnToMaria) {
@@ -1386,6 +1397,14 @@
       <div class="detail-block">
         <h4>História e Devoção</h4>
         <p class="detail-text">${escapeHtml(m.resumo || 'Em construção.')}</p>
+        ${m.resumoWiki && m.resumoWiki !== m.resumo ? `
+          <p class="detail-text" style="margin-top:8px;">${escapeHtml(m.resumoWiki)}</p>` : ''}
+        ${m.wikiUrl ? `
+          <p style="margin-top:8px;font-size:0.8rem;">
+            <a href="${escapeHtml(m.wikiUrl)}" target="_blank" rel="noopener" style="color:#1E5AA8;font-weight:700;text-decoration:none;">
+              📖 Ler verbete completo na Wikipédia ↗
+            </a>
+          </p>` : ''}
       </div>
 
       <div class="detail-block">
