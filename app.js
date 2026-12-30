@@ -9,6 +9,7 @@
     search: '',
     selectedId: null,
     mariasMode: false,
+    milagresMode: false,
     journey: {
       active: false,
       personId: null,
@@ -482,6 +483,7 @@
   function switchStudy(studyId) {
     stopJourney();
     state.mariasMode = false;
+    state.milagresMode = false;
     state.studyId = studyId;
     state.filter = 'todos';
     state.search = '';
@@ -507,6 +509,7 @@
         { id: 'jesus', label: 'Jesus Cristo' },
         { id: '0-familiares', label: 'Família' },
         { id: 'maes-de-deus', label: 'Mães de Deus' },
+        { id: 'milagres', label: 'Milagres e Contos' },
         { id: '1-apostolos', label: 'Apóstolos' },
         { id: '2-padres-apostolicos', label: 'Pais da Igreja' },
         { id: 'igrejas', label: 'Igrejas' },
@@ -542,12 +545,21 @@
     container.querySelectorAll('.chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (btn.dataset.filter === 'maes-de-deus') {
+          state.milagresMode = false;
           state.filter = 'maes-de-deus';
           renderFilterChips();
           enterMariasMode();
           return;
         }
+        if (btn.dataset.filter === 'milagres') {
+          state.mariasMode = false;
+          state.filter = 'milagres';
+          renderFilterChips();
+          enterMilagresMode();
+          return;
+        }
         state.mariasMode = false;
+        state.milagresMode = false;
         state.filter = btn.dataset.filter;
         renderFilterChips();
         renderAll(false);
@@ -703,6 +715,15 @@
       renderMariasMarkers(fitBounds);
       document.getElementById('study-counter').textContent = `${marias.length} Mães de Deus`;
       document.getElementById('sidebar-count').textContent = marias.length;
+      return;
+    }
+
+    if (state.milagresMode) {
+      const milagres = window.MILAGRES_CONTOS || [];
+      renderMilagresSidebar();
+      renderMilagresMarkers(fitBounds);
+      document.getElementById('study-counter').textContent = `${milagres.length} Milagres e Contos`;
+      document.getElementById('sidebar-count').textContent = milagres.length;
       return;
     }
 
@@ -1424,6 +1445,152 @@
     const returnBtn = document.getElementById('btn-maria-return');
     if (returnBtn) returnBtn.addEventListener('click', () => exitMariasMode(true));
     bindNotesEvents(content, 'marias', m.id);
+  }
+
+  // ===== MODO: MILAGRES, MISTÉRIOS E CONTOS DA TRADIÇÃO =====
+  function enterMilagresMode() {
+    const items = window.MILAGRES_CONTOS || [];
+    if (!items.length) return;
+    stopJourney();
+    state.mariasMode = false;
+    state.milagresMode = true;
+    state.filter = 'milagres';
+    renderFilterChips();
+    state.selectedId = items[0].id;
+    if (window.innerWidth > 768 && state.view !== 'mapa') {
+      switchView('mapa');
+    }
+    renderAll(true);
+    selectMilagre(items[0].id, false);
+  }
+
+  function exitMilagresMode() {
+    state.milagresMode = false;
+    state.filter = 'todos';
+    renderFilterChips();
+    state.selectedId = null;
+    renderAll(true);
+    closeDetail();
+  }
+
+  function renderMilagresSidebar() {
+    const list = document.getElementById('sidebar-list');
+    const items = window.MILAGRES_CONTOS || [];
+    document.getElementById('sidebar-title').textContent = 'Milagres e Contos';
+    list.innerHTML = `
+      <div class="milagre-disclaimer">
+        <strong>Nota editorial:</strong> reúne relatos populares, investigações e tradições de fé. Nem todos são aprovados ou considerados dogma pela Igreja Católica.
+      </div>
+      <button type="button" class="marias-back-btn" id="btn-milagres-back">
+        ← Voltar para a Enciclopédia
+      </button>
+      ${items.map((m) => `
+        <button class="list-item milagre-item ${state.selectedId === m.id ? 'selected' : ''}" style="border-left-color:${m.catCor || '#9B2C2C'}" data-milagre-id="${escapeHtml(m.id)}">
+          <div class="list-item-row">
+            <span class="maria-num-pill" style="background:${m.catCor || '#9B2C2C'}">${m.num}</span>
+            <div class="list-item-body">
+              <div class="list-item-top">
+                <span class="list-item-name">${escapeHtml(m.nome)}</span>
+                <span class="list-item-year">${escapeHtml(m.ano || '')}</span>
+              </div>
+              <div class="list-item-sub">${escapeHtml(m.local)}</div>
+              <span class="milagre-cat-badge" style="color:${m.catCor};border-color:${m.catCor}55;background:${m.catCor}14">${escapeHtml(m.categoria)}</span>
+            </div>
+          </div>
+        </button>
+      `).join('')}
+    `;
+    const backBtn = document.getElementById('btn-milagres-back');
+    if (backBtn) backBtn.addEventListener('click', () => exitMilagresMode());
+    list.querySelectorAll('[data-milagre-id]').forEach((btn) => {
+      btn.addEventListener('click', () => selectMilagre(btn.dataset.milagreId, true));
+    });
+  }
+
+  function renderMilagresMarkers(fitBounds) {
+    markersLayer.clearLayers();
+    const items = window.MILAGRES_CONTOS || [];
+    const bounds = [];
+    items.forEach((m) => {
+      if (typeof m.lat !== 'number' || typeof m.lng !== 'number') return;
+      const isSelected = state.selectedId === m.id;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="milagre-pin ${isSelected ? 'milagre-pin-active' : ''}" style="background:${m.catCor || '#9B2C2C'}">${m.num}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const mk = L.marker([m.lat, m.lng], {
+        icon,
+        zIndexOffset: isSelected ? 1000 : m.num
+      }).addTo(markersLayer);
+      mk.bindTooltip(`${m.num}. ${m.nome} — ${m.pais}`, { direction: 'top', offset: [0, -10] });
+      mk.on('click', () => selectMilagre(m.id, true));
+      bounds.push([m.lat, m.lng]);
+    });
+    if (fitBounds && bounds.length) {
+      map.fitBounds(bounds, { padding: [45, 45], maxZoom: 5 });
+    }
+  }
+
+  function selectMilagre(id, shouldFly = true) {
+    const items = window.MILAGRES_CONTOS || [];
+    const m = items.find((x) => x.id === id);
+    if (!m) return;
+    state.selectedId = m.id;
+    renderMilagresSidebar();
+    renderMilagresMarkers(false);
+
+    if (shouldFly && map) {
+      map.flyTo([m.lat, m.lng], 7, { duration: 0.85 });
+    }
+
+    const panel = document.getElementById('detail-panel');
+    const content = document.getElementById('detail-content');
+    panel.classList.remove('hidden');
+
+    content.innerHTML = `
+      <span class="detail-kicker">${escapeHtml(m.categoria)} • #${m.num} de ${items.length}</span>
+      <div class="detail-header-row">
+        <div class="maria-avatar-lg" style="background:${m.catCor || '#9B2C2C'}">${m.num}</div>
+        <div>
+          <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(m.nome)}</h2>
+          <p class="detail-subtitle">${escapeHtml(m.local)}</p>
+        </div>
+      </div>
+
+      <div class="milagre-disclaimer" style="margin-bottom:12px;">
+        <strong>Nota editorial:</strong> este registro descreve um relato, tradição popular ou fenômeno investigado — não significa confirmação oficial ou dogma do Vaticano.
+      </div>
+
+      <div class="detail-meta-grid">
+        <div class="meta-box"><small>Período / Data</small><strong>${escapeHtml(m.ano || 'A definir')}</strong></div>
+        <div class="meta-box"><small>País</small><strong>${escapeHtml(m.pais || '—')}</strong></div>
+        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(4)}, ${m.lng.toFixed(4)}</strong></div>
+      </div>
+
+      <div class="detail-block">
+        <h4>Relato e Contexto</h4>
+        <p class="detail-text">${escapeHtml(m.resumo || 'Em construção.')}</p>
+      </div>
+
+      <div class="detail-block">
+        <button class="btn-life-map" style="background:${m.catCor || '#9B2C2C'}" id="btn-milagre-focus">
+          📍 Focar este local no mapa
+        </button>
+        <button class="btn-life-map btn-life-map-secondary" id="btn-milagre-return">
+          ← Voltar para a Enciclopédia
+        </button>
+      </div>
+
+      ${renderNotesBlockHtml('milagres', m.id)}
+    `;
+
+    const focusBtn = document.getElementById('btn-milagre-focus');
+    if (focusBtn) focusBtn.addEventListener('click', () => map.flyTo([m.lat, m.lng], 12, { duration: 0.9 }));
+    const returnBtn = document.getElementById('btn-milagre-return');
+    if (returnBtn) returnBtn.addEventListener('click', () => exitMilagresMode());
+    bindNotesEvents(content, 'milagres', m.id);
   }
 
   function togglePlayJourney() {

@@ -1126,6 +1126,48 @@ body {
   box-shadow: 0 0 0 3px #FFF, 0 4px 12px rgba(0, 0, 0, 0.42);
 }
 
+/* ===== MILAGRES, MISTÉRIOS E CONTOS ===== */
+.milagre-disclaimer {
+  background: #FAF5EB;
+  border: 1px solid #E3D3B5;
+  border-left: 4px solid #A66E1E;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #5A4624;
+}
+
+.milagre-cat-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.67rem;
+  font-weight: 700;
+  border: 1px solid;
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.milagre-pin {
+  color: #FFF;
+  border: 2px solid #FFF;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.milagre-pin.milagre-pin-active {
+  transform: scale(1.26);
+  box-shadow: 0 0 0 3px #FFF, 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
 /* ===== NAVEGAÇÃO INFERIOR (SÓ CELULAR) ===== */
 .mobile-nav {
   display: none;
