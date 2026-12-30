@@ -98,13 +98,29 @@ window.TRAJETOS_VIDA = {
     { ano: "~202 d.C.", local: "Lyon (França)", lat: 45.7578, lng: 4.8320, resumo: "Final de sua vida; sua obra consolida a lista dos 4 Evangelhos e a sucessão dos bispos." }
   ],
   maria_nazare: [
-    { ano: "~18 a.C.", local: "Nazaré (Galileia)", lat: 32.7019, lng: 35.3035, resumo: "Anunciação do Anjo Gabriel e juventude em Nazaré." },
-    { ano: "~5 a.C.", local: "Ein Karem (Judeia)", lat: 31.7681, lng: 35.1628, resumo: "Visitação à sua prima Santa Isabel, mãe de João Batista." },
-    { ano: "~4 a.C.", local: "Belém (Judeia)", lat: 31.7054, lng: 35.2024, resumo: "Nascimento de Jesus em Belém." },
-    { ano: "~4 – 2 a.C.", local: "Egito (Fuga)", lat: 30.0055, lng: 31.2310, resumo: "Refúgio com José e Jesus para escapar de Herodes." },
-    { ano: "~2 a.C. – 30 d.C.", local: "Nazaré (Galileia)", lat: 32.7019, lng: 35.3035, resumo: "Cria Jesus e guarda na memória as histórias da infância." },
-    { ano: "~30 – 33 d.C.", local: "Jerusalém (Calvário / Cenáculo)", lat: 31.7785, lng: 35.2296, resumo: "Permanece aos pés da cruz, onde Jesus a confia a João, e está presente em Pentecostes." },
-    { ano: "~40 – 50 d.C.", local: "Éfeso (Turquia)", lat: 37.9497, lng: 27.3639, resumo: "Segundo a tradição, vive seus últimos anos sob os cuidados de São João." }
+    // Fase 1 — Infância e Anunciação (Azul celeste pastel)
+    { ano: "~18 a.C.", local: "Jerusalém – Tanque de Betesda (Nascimento de Maria)", lat: 31.7813, lng: 35.2361, fase: "Infância e Anunciação", faseBg: "#EBF3FC", faseCor: "#2B6CB0", resumo: "Segundo a tradição antiga (Protoevangelho de Tiago), Maria nasceu em Jerusalém, filha de São Joaquim e Santa Ana, perto da Piscina de Betesda (onde hoje fica a Igreja de Santa Ana)." },
+    { ano: "~5 a.C.", local: "Nazaré (A Anunciação)", lat: 32.7019, lng: 35.3035, fase: "Infância e Anunciação", faseBg: "#EBF3FC", faseCor: "#2B6CB0", resumo: "O anjo Gabriel aparece a Maria e anuncia que ela conceberá Jesus; ela dá o seu \"Sim\". (Evangelho de Lucas; hoje Basílica da Anunciação.)" },
+    { ano: "~5 a.C.", local: "Ein Karem (A Visitação)", lat: 31.7681, lng: 35.1628, fase: "Infância e Anunciação", faseBg: "#EBF3FC", faseCor: "#2B6CB0", resumo: "Maria viaja às pressas pelas montanhas da Judeia para ajudar sua prima Isabel, mãe de João Batista, e proclama o Magnificat." },
+
+    // Fase 2 — Nascimento e Infância de Jesus (Amarelo pastel)
+    { ano: "~4 a.C.", local: "Belém (O Nascimento de Jesus)", lat: 31.7054, lng: 35.2024, fase: "Nascimento e Infância de Jesus", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Maria e José chegam para o censo e Jesus nasce na manjedoura. (Link cruzado com o mapa de Jesus.)" },
+    { ano: "~4 a.C.", local: "Jerusalém – Templo (Apresentação)", lat: 31.7781, lng: 35.2354, fase: "Nascimento e Infância de Jesus", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Aos 40 dias do nascimento de Jesus, Maria e José O apresentam no Templo; o ancião Simeão profetiza que \"uma espada transpassará a tua alma\"." },
+    { ano: "~4 – 2 a.C.", local: "Egito (Fuga e Exílio)", lat: 30.0055, lng: 31.2310, fase: "Nascimento e Infância de Jesus", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "A Sagrada Família foge para proteger o menino da perseguição de Herodes. (A tradição copta marca a Igreja de São Sérgio no Cairo Antigo como um dos pontos de abrigo.)" },
+    { ano: "~2 a.C. – 27 d.C.", local: "Nazaré (A Vida Oculta)", lat: 32.7019, lng: 35.3035, fase: "Nascimento e Infância de Jesus", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Os anos de silêncio e cotidiano familiar, onde Maria cria Jesus e cuida da casa junto de José." },
+    { ano: "~8 d.C.", local: "Jerusalém – Templo (Aos 12 anos)", lat: 31.7781, lng: 35.2354, fase: "Nascimento e Infância de Jesus", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Após três dias procurando Jesus na volta da Páscoa, Maria e José O encontram conversando entre os doutores da Lei." },
+
+    // Fase 3 — Vida Pública de Jesus (Verdinho pastel)
+    { ano: "~27 – 28 d.C.", local: "Caná da Galileia (Bodas de Caná)", lat: 32.7478, lng: 35.3396, fase: "Vida Pública de Jesus", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "O primeiro milagre de Jesus, provocado pela atenção de Maria ao perceber que faltava vinho na festa: \"Fazei tudo o que Ele vos disser\"." },
+    { ano: "~28 – 29 d.C.", local: "Cafarnaum / Galileia (Família em Missão)", lat: 32.8806, lng: 35.5750, fase: "Vida Pública de Jesus", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "Os Evangelhos registram Maria indo com parentes até onde Jesus pregava na Galileia (provavelmente em Cafarnaum), onde Ele destaca sua verdadeira família espiritual: os que ouvem e praticam a Palavra." },
+
+    // Fase 4 — Paixão, Morte e Ressurreição (Pêssego/terracota pastel)
+    { ano: "~30 – 33 d.C.", local: "Jerusalém – Via Dolorosa (4ª Estação)", lat: 31.7795, lng: 35.2325, fase: "Paixão, Morte e Ressurreição", faseBg: "#FCECE8", faseCor: "#A84438", resumo: "A tradição da Via Sacra (4ª Estação) preserva o encontro doloroso entre mãe e filho no caminho para o Calvário." },
+    { ano: "~30 – 33 d.C.", local: "Jerusalém – Gólgota (Aos pés da Cruz)", lat: 31.7785, lng: 35.2296, fase: "Paixão, Morte e Ressurreição", faseBg: "#FCECE8", faseCor: "#A84438", resumo: "Maria permanece de pé junto à cruz; Jesus a confia ao apóstolo João: \"Eis aí tua mãe\"." },
+    { ano: "~30 – 33 d.C.", local: "Jerusalém – Cenáculo (Pentecostes)", lat: 31.7717, lng: 35.2289, fase: "Paixão, Morte e Ressurreição", faseBg: "#FCECE8", faseCor: "#A84438", resumo: "Registrado em Atos dos Apóstolos: Maria está reunida em oração com os apóstolos no andar superior esperando a descida do Espírito Santo." },
+
+    // Fase 5 — Fim da Vida Terrena (Dourado champagne pastel)
+    { ano: "~40 – 50 d.C.", local: "Éfeso (Casa da Virgem) ou Jerusalém (Dormição)", lat: 37.9497, lng: 27.3639, fase: "Fim da Vida Terrena", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "Duas grandes tradições antigas sobre os últimos anos terrenos de Maria: o Monte Sião em Jerusalém (Abadia da Dormição / Túmulo no Vale do Cedron) e Éfeso, na Turquia (onde teria vivido sob os cuidados do apóstolo João)." }
   ],
   jose_nazare: [
     { ano: "~1º séc. a.C.", local: "Belém / Nazaré", lat: 32.7019, lng: 35.3035, resumo: "Carpinteiro da linhagem de Davi, noivo e esposo de Maria em Nazaré." },
