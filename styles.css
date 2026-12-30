@@ -940,6 +940,130 @@ body {
   transform: scale(1.22);
 }
 
+/* ===== MÃES DE DEUS PELO MUNDO ===== */
+.btn-marias-world {
+  background: #1E5AA8;
+  color: #FFF;
+  margin-top: 8px;
+}
+
+.btn-marias-world:hover {
+  background: #174684;
+}
+
+.marias-back-btn {
+  width: 100%;
+  text-align: left;
+  background: #EEF4FC;
+  color: #174684;
+  border: 1px solid #C6D9F1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.marias-back-btn:hover {
+  background: #DDEAF9;
+}
+
+.marias-item {
+  border-left-color: #1E5AA8;
+}
+
+.marias-item.marias-destaque {
+  background: #FFFBF0;
+  border-left-color: #C49A1A;
+}
+
+.maria-num-pill {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1E5AA8;
+  color: #FFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marias-destaque .maria-num-pill {
+  background: #C49A1A;
+}
+
+.maria-destaque-badge {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #8A6810;
+  background: #FDF2CE;
+  border: 1px solid #EAD28A;
+  border-radius: 999px;
+  padding: 2px 7px;
+}
+
+.maria-destaque-box {
+  background: #FFF8E6;
+  border: 1px solid #EBD594;
+  border-left: 4px solid #C49A1A;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+}
+
+.maria-destaque-box strong {
+  display: block;
+  color: #7D5D0B;
+  margin-bottom: 2px;
+}
+
+.maria-avatar-lg {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #1E5AA8;
+  color: #FFF;
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(30, 90, 168, 0.28);
+}
+
+.maria-pin {
+  background: #1E5AA8;
+  color: #FFF;
+  border: 2px solid #FFF;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.maria-pin.maria-pin-destaque {
+  background: #C49A1A;
+}
+
+.maria-pin.maria-pin-active {
+  transform: scale(1.26);
+  box-shadow: 0 0 0 3px #FFF, 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
 /* ===== NAVEGAÇÃO INFERIOR (SÓ CELULAR) ===== */
 .mobile-nav {
   display: none;

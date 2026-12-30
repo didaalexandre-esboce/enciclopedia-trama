@@ -8,6 +8,7 @@
     filter: 'todos',
     search: '',
     selectedId: null,
+    mariasMode: false,
     journey: {
       active: false,
       personId: null,
@@ -480,6 +481,7 @@
 
   function switchStudy(studyId) {
     stopJourney();
+    state.mariasMode = false;
     state.studyId = studyId;
     state.filter = 'todos';
     state.search = '';
@@ -538,6 +540,7 @@
       .join('');
     container.querySelectorAll('.chip').forEach((btn) => {
       btn.addEventListener('click', () => {
+        state.mariasMode = false;
         state.filter = btn.dataset.filter;
         renderFilterChips();
         renderAll(false);
@@ -687,6 +690,15 @@
   function renderAll(fitBounds = false) {
     const items = getFilteredItems();
     renderFilterChips();
+    if (state.mariasMode) {
+      const marias = window.MARIAS_MUNDO || [];
+      renderMariasSidebar();
+      renderMariasMarkers(fitBounds);
+      document.getElementById('study-counter').textContent = `${marias.length} Mães de Deus`;
+      document.getElementById('sidebar-count').textContent = marias.length;
+      return;
+    }
+
     renderSidebar(items);
     renderMarkers(items, fitBounds);
     if (state.view === 'bastao') renderAltView(items);
@@ -995,6 +1007,10 @@
               <button class="btn-life-map btn-life-map-secondary" data-special-idx="${i}">
                 ${escapeHtml(esp.label)} (${esp.stops.length} paradas)
               </button>`).join('')}
+            ${p.id === 'maria_nazare' && window.MARIAS_MUNDO && window.MARIAS_MUNDO.length ? `
+              <button class="btn-life-map btn-marias-world" id="btn-marias-world">
+                🌍 As principais Mães de Deus pelo mundo (${window.MARIAS_MUNDO.length})
+              </button>` : ''}
           </div>` : ''}
 
         ${pdfInfo && (pdfInfo.morteOnde || pdfInfo.morteComo) ? `
@@ -1064,6 +1080,8 @@
 
       const startBtn = document.getElementById('btn-start-journey');
       if (startBtn) startBtn.addEventListener('click', () => startJourney(p, stops, p.id === 'jesus' ? 'Vida de Jesus' : p.nome));
+      const mariasBtn = document.getElementById('btn-marias-world');
+      if (mariasBtn) mariasBtn.addEventListener('click', () => enterMariasMode());
       content.querySelectorAll('[data-special-idx]').forEach((b) => {
         b.addEventListener('click', () => {
           const esp = especiais[Number(b.dataset.specialIdx)];
@@ -1233,6 +1251,150 @@
     document.getElementById('journey-player').classList.add('hidden');
     if (journeyLayer) journeyLayer.clearLayers();
     if (markersLayer) renderMarkers(getFilteredItems(), false);
+  }
+
+  // ===== MODO: AS PRINCIPAIS MÃES DE DEUS PELO MUNDO =====
+  function enterMariasMode() {
+    const marias = window.MARIAS_MUNDO || [];
+    if (!marias.length) return;
+    stopJourney();
+    state.mariasMode = true;
+    state.selectedId = marias[0].id; // começa destacando Schoenstatt
+    if (window.innerWidth > 768 && state.view !== 'mapa') {
+      switchView('mapa');
+    }
+    renderAll(true);
+    selectMaria(marias[0].id, false);
+  }
+
+  function exitMariasMode(returnToMaria) {
+    state.mariasMode = false;
+    state.selectedId = returnToMaria ? 'maria_nazare' : null;
+    renderAll(true);
+    if (returnToMaria) {
+      selectItem('maria_nazare');
+    } else {
+      closeDetail();
+    }
+  }
+
+  function renderMariasSidebar() {
+    const list = document.getElementById('sidebar-list');
+    const marias = window.MARIAS_MUNDO || [];
+    document.getElementById('sidebar-title').textContent = 'Mães de Deus pelo Mundo';
+    list.innerHTML = `
+      <button type="button" class="marias-back-btn" id="btn-marias-back">
+        ← Voltar para Maria de Nazaré
+      </button>
+      ${marias.map((m) => `
+        <button class="list-item marias-item ${state.selectedId === m.id ? 'selected' : ''} ${m.destaque ? 'marias-destaque' : ''}" data-maria-id="${escapeHtml(m.id)}">
+          <div class="list-item-row">
+            <span class="maria-num-pill">${m.num}</span>
+            <div class="list-item-body">
+              <div class="list-item-top">
+                <span class="list-item-name">${escapeHtml(m.nome)}</span>
+                <span class="list-item-year">${escapeHtml(m.ano || '')}</span>
+              </div>
+              <div class="list-item-sub">${escapeHtml(m.local)}</div>
+              ${m.destaque ? `<span class="maria-destaque-badge">⭐ Em revisão p/ aprovação do padre</span>` : ''}
+            </div>
+          </div>
+        </button>
+      `).join('')}
+    `;
+    const backBtn = document.getElementById('btn-marias-back');
+    if (backBtn) backBtn.addEventListener('click', () => exitMariasMode(true));
+    list.querySelectorAll('[data-maria-id]').forEach((btn) => {
+      btn.addEventListener('click', () => selectMaria(btn.dataset.mariaId, true));
+    });
+  }
+
+  function renderMariasMarkers(fitBounds) {
+    markersLayer.clearLayers();
+    const marias = window.MARIAS_MUNDO || [];
+    const bounds = [];
+    marias.forEach((m) => {
+      if (typeof m.lat !== 'number' || typeof m.lng !== 'number') return;
+      const isSelected = state.selectedId === m.id;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="maria-pin ${m.destaque ? 'maria-pin-destaque' : ''} ${isSelected ? 'maria-pin-active' : ''}">${m.num}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const mk = L.marker([m.lat, m.lng], {
+        icon,
+        zIndexOffset: isSelected ? 1000 : (m.destaque ? 500 : m.num)
+      }).addTo(markersLayer);
+      mk.bindTooltip(`${m.num}. ${m.nome} — ${m.pais}`, { direction: 'top', offset: [0, -10] });
+      mk.on('click', () => selectMaria(m.id, true));
+      bounds.push([m.lat, m.lng]);
+    });
+    if (fitBounds && bounds.length) {
+      map.fitBounds(bounds, { padding: [45, 45], maxZoom: 4 });
+    }
+  }
+
+  function selectMaria(id, shouldFly = true) {
+    const marias = window.MARIAS_MUNDO || [];
+    const m = marias.find((x) => x.id === id);
+    if (!m) return;
+    state.selectedId = m.id;
+    renderMariasSidebar();
+    renderMariasMarkers(false);
+
+    if (shouldFly && map) {
+      map.flyTo([m.lat, m.lng], 7, { duration: 0.85 });
+    }
+
+    const panel = document.getElementById('detail-panel');
+    const content = document.getElementById('detail-content');
+    panel.classList.remove('hidden');
+
+    content.innerHTML = `
+      <span class="detail-kicker">Mães de Deus pelo Mundo • #${m.num} de ${marias.length}</span>
+      <div class="detail-header-row">
+        <div class="maria-avatar-lg">${m.num}</div>
+        <div>
+          <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(m.nome)}</h2>
+          <p class="detail-subtitle">${escapeHtml(m.local)}</p>
+        </div>
+      </div>
+
+      ${m.destaque ? `
+        <div class="maria-destaque-box">
+          <strong>⭐ Destaque Principal</strong>
+          <p>${escapeHtml(m.statusRevisao || 'Em aprofundamento editorial.')}</p>
+        </div>` : ''}
+
+      <div class="detail-meta-grid">
+        <div class="meta-box"><small>Ano / Período</small><strong>${escapeHtml(m.ano || 'A definir')}</strong></div>
+        <div class="meta-box"><small>País</small><strong>${escapeHtml(m.pais || '—')}</strong></div>
+        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(4)}, ${m.lng.toFixed(4)}</strong></div>
+      </div>
+
+      <div class="detail-block">
+        <h4>História e Devoção</h4>
+        <p class="detail-text">${escapeHtml(m.resumo || 'Em construção.')}</p>
+      </div>
+
+      <div class="detail-block">
+        <button class="btn-life-map btn-marias-world" id="btn-maria-focus">
+          📍 Focar este santuário no mapa
+        </button>
+        <button class="btn-life-map btn-life-map-secondary" id="btn-maria-return">
+          ← Voltar para Virgem Maria (Maria de Nazaré)
+        </button>
+      </div>
+
+      ${renderNotesBlockHtml('marias', m.id)}
+    `;
+
+    const focusBtn = document.getElementById('btn-maria-focus');
+    if (focusBtn) focusBtn.addEventListener('click', () => map.flyTo([m.lat, m.lng], 12, { duration: 0.9 }));
+    const returnBtn = document.getElementById('btn-maria-return');
+    if (returnBtn) returnBtn.addEventListener('click', () => exitMariasMode(true));
+    bindNotesEvents(content, 'marias', m.id);
   }
 
   function togglePlayJourney() {
