@@ -1674,6 +1674,31 @@ body {
   line-height: 1.35;
 }
 
+/* AVISO EM CONSTRUÇÃO (ESTUDOS SECUNDÁRIOS) */
+.wip-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FDF3D7;
+  color: #5C4308;
+  border-bottom: 1.5px solid #E2C16A;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.wip-banner strong {
+  color: #7D5400;
+}
+
+.wip-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
 /* GALERIA DE OBRAS E IMAGENS */
 .obras-grid {
   display: grid;

@@ -503,6 +503,16 @@
     document.getElementById('study-subtitle').textContent = s.subtitulo;
     document.getElementById('tab-secondary').textContent = s.secondaryLabel;
     document.getElementById('mob-secondary').querySelector('small').textContent = s.mobSecondaryLabel;
+    const wipBanner = document.getElementById('wip-banner');
+    const wipName = document.getElementById('wip-study-name');
+    if (wipBanner && wipName) {
+      if (studyId === 'igreja') {
+        wipBanner.classList.add('hidden');
+      } else {
+        wipName.textContent = s.nome;
+        wipBanner.classList.remove('hidden');
+      }
+    }
     renderStudySelectors();
     updateViewButtons();
     renderAll(true);
