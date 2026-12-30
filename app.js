@@ -905,6 +905,10 @@
           <span class="detail-kicker">Cidade Histórica</span>
           <h2 class="detail-title">${escapeHtml(nomeCidade)}</h2>
           <p class="detail-subtitle">${rel.length} registro(s) ligado(s)</p>
+          ${coords.lat != null && coords.lng != null ? `
+            <div class="detail-meta-grid">
+              <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}</strong>${renderGoogleMapsLink(coords.lat, coords.lng)}</div>
+            </div>` : ''}
           <div class="detail-block">
             <h4>Quem passou, viveu ou atuou aqui</h4>
             <div class="link-chips">
