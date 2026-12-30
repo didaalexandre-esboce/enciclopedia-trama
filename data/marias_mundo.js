@@ -1,8 +1,9 @@
-// As 20 Principais Mães de Deus pelo Mundo
-// Fonte editável: 23_APP_TRAMA_ENCICLOPEDIA_INTERATIVA/Maria_e_Aparicoes/AS_20_PRINCIPAIS_MARIAS.md
+// As 22 Principais Devoções Marianas pelo Mundo
+// Fonte editável: 23_APP_TRAMA_ENCICLOPEDIA_INTERATIVA/Maria_e_Aparicoes/AS_22_PRINCIPAIS_MARIAS.md
 window.MARIAS_MUNDO = [
   {
     id: "maria_schoenstatt",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dreimalwunderbare.jpg/330px-Dreimalwunderbare.jpg?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 1,
     nome: "Mãe e Rainha Três Vezes Admirável de Schoenstatt",
     pais: "Alemanha",
@@ -12,10 +13,11 @@ window.MARIAS_MUNDO = [
     lng: 7.6247,
     destaque: true,
     statusRevisao: "Em aprofundamento — revisão para aprovação do padre",
-    resumo: "Devoção central do Movimento Apostólico de Schoenstatt, fundada pelo Pe. José Kentenich em 18 de outubro de 1914 no Santuário Original. Este é o item principal que será trabalhado em detalhes para revisão e aprovação do padre."
+    resumo: "Devoção central do Movimento Apostólico de Schoenstatt, fundada pelo Pe. José Kentenich em 18 de outubro de 1914 no Santuário Original."
   },
   {
     id: "maria_guadalupe",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Virgen_de_guadalupe1.jpg/330px-Virgen_de_guadalupe1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 2,
     nome: "Nossa Senhora de Guadalupe",
     pais: "México",
@@ -23,10 +25,11 @@ window.MARIAS_MUNDO = [
     ano: "1531",
     lat: 19.4847,
     lng: -99.1178,
-    resumo: "Aparição a São Juan Diego no monte Tepeyac em dezembro de 1531; a imagem impressa na tilma tornou-se o grande símbolo da fé e da unidade na América Latina."
+    resumo: "Padroeira das Américas. Aparição a São Juan Diego no monte Tepeyac."
   },
   {
     id: "maria_aparecida",
+    imagem: "https://upload.wikimedia.org/wikipedia/commons/8/8a/NS_Aparecida.png?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     num: 3,
     nome: "Nossa Senhora Aparecida",
     pais: "Brasil",
@@ -34,10 +37,11 @@ window.MARIAS_MUNDO = [
     ano: "1717",
     lat: -22.8505,
     lng: -45.2338,
-    resumo: "Imagem de terracota encontrada por três pescadores no Rio Paraíba do Sul; proclamada Rainha e Padroeira do Brasil, centro da maior romaria católica das Américas."
+    resumo: "Padroeira do Brasil. Imagem encontrada no rio Paraíba do Sul."
   },
   {
     id: "maria_fatima",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/First_Sculpture_of_Our_Lady_of_Fatima.jpg/330px-First_Sculpture_of_Our_Lady_of_Fatima.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 4,
     nome: "Nossa Senhora de Fátima",
     pais: "Portugal",
@@ -45,10 +49,11 @@ window.MARIAS_MUNDO = [
     ano: "1917",
     lat: 39.6311,
     lng: -8.6733,
-    resumo: "Aparições aos três pastorinhos (Lúcia, Francisco e Jacinta) na Cova da Iria entre maio e outubro de 1917, marcadas pelo apelo à oração do Rosário e à conversão."
+    resumo: "Aparições aos três pastorinhos na Cova da Iria."
   },
   {
     id: "maria_lourdes",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg/330px-France-002009_-_Our_Lady_of_Lourdes_%2815774765182%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 5,
     nome: "Nossa Senhora de Lourdes",
     pais: "França",
@@ -56,10 +61,11 @@ window.MARIAS_MUNDO = [
     ano: "1858",
     lat: 43.0975,
     lng: -0.0581,
-    resumo: "Dezoito aparições a Santa Bernadette Soubirous na gruta de Massabielle, apresentando-se como a Imaculada Conceição e indicando a fonte de água."
+    resumo: "Aparições a Santa Bernadette Soubirous na gruta de Massabielle."
   },
   {
     id: "maria_medalha_milagrosa",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Miraculous_medal.jpg/330px-Miraculous_medal.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 6,
     nome: "Nossa Senhora da Medalha Milagrosa",
     pais: "França",
@@ -67,10 +73,11 @@ window.MARIAS_MUNDO = [
     ano: "1830",
     lat: 48.8511,
     lng: 2.3237,
-    resumo: "Aparições a Santa Catarina Labouré na capela da Rue du Bac, originando a devoção e o pedido de cunhagem da Medalha Milagrosa."
+    resumo: "Aparições a Santa Catarina Labouré na capela da Rue du Bac."
   },
   {
     id: "maria_loreto",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg/330px-Basilica_Pontificia_della_Santa_Casa_di_Loreto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 7,
     nome: "Nossa Senhora de Loreto",
     pais: "Itália",
@@ -78,10 +85,11 @@ window.MARIAS_MUNDO = [
     ano: "Séc. XIII (tradição)",
     lat: 43.4414,
     lng: 13.6104,
-    resumo: "Santuário que abriga a Santa Casa, associada pela tradição à casa de Nazaré onde ocorreu a Anunciação."
+    resumo: "Abriga a Santa Casa associada pela tradição à morada de Maria em Nazaré."
   },
   {
     id: "maria_czestochowa",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Obraz_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_bez_ram.jpg/330px-Obraz_Matki_Bo%C5%BCej_Cz%C4%99stochowskiej_bez_ram.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 8,
     nome: "Nossa Senhora de Częstochowa (Jasna Góra)",
     pais: "Polônia",
@@ -89,10 +97,11 @@ window.MARIAS_MUNDO = [
     ano: "1382",
     lat: 50.8125,
     lng: 19.0972,
-    resumo: "Venerado ícone conhecido como a 'Virgem Negra', guardado no mosteiro de Jasna Góra e profundamente ligado à identidade católica polonesa."
+    resumo: "Padroeira da Polônia, conhecida como a 'Virgem Negra'."
   },
   {
     id: "maria_pilar",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/La_Virgen_del_Pilar_%28Bayeu%29.jpg/330px-La_Virgen_del_Pilar_%28Bayeu%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 9,
     nome: "Nossa Senhora do Pilar",
     pais: "Espanha",
@@ -100,10 +109,11 @@ window.MARIAS_MUNDO = [
     ano: "~40 d.C. (tradição)",
     lat: 41.6567,
     lng: -0.8783,
-    resumo: "Segundo a tradição hispânica, aparição de Maria ainda em vida ao apóstolo Tiago Maior às margens do rio Ebro para encorajá-lo na missão."
+    resumo: "Tradição mais antiga de aparição mariana, ao apóstolo Tiago Maior."
   },
   {
     id: "maria_montserrat",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_Virgem_de_Mont_Serrat.jpg/330px-A_Virgem_de_Mont_Serrat.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 10,
     nome: "Nossa Senhora de Montserrat",
     pais: "Espanha",
@@ -111,10 +121,11 @@ window.MARIAS_MUNDO = [
     ano: "Séc. IX–XII",
     lat: 41.5934,
     lng: 1.8375,
-    resumo: "Imagem românica conhecida como La Moreneta, venerada na abadia beneditina encravada nas montanhas da Catalunha."
+    resumo: "Padroeira da Catalunha, conhecida como 'La Moreneta'."
   },
   {
     id: "maria_lujan",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Virgen_de_Luj%C3%A1n-R%C3%A9plica.JPG/330px-Virgen_de_Luj%C3%A1n-R%C3%A9plica.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 11,
     nome: "Nossa Senhora de Luján",
     pais: "Argentina",
@@ -122,10 +133,11 @@ window.MARIAS_MUNDO = [
     ano: "1630",
     lat: -34.5644,
     lng: -59.1211,
-    resumo: "Imagem de argila que, segundo a tradição, parou a carreta no caminho às margens do rio Luján; Padroeira da Argentina."
+    resumo: "Padroeira da Argentina."
   },
   {
     id: "maria_copacabana",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Church_of_copacabana.jpg/330px-Church_of_copacabana.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 12,
     nome: "Nossa Senhora de Copacabana",
     pais: "Bolívia",
@@ -133,10 +145,11 @@ window.MARIAS_MUNDO = [
     ano: "1583",
     lat: -16.1667,
     lng: -69.0853,
-    resumo: "Imagem esculpida por Francisco Tito Yupanqui às margens do Lago Titicaca; Padroeira da Bolívia e marco da devoção andina."
+    resumo: "Padroeira da Bolívia, às margens do Lago Titicaca."
   },
   {
     id: "maria_coromoto",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Coromoto_1.jpg/330px-Coromoto_1.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 13,
     nome: "Nossa Senhora de Coromoto",
     pais: "Venezuela",
@@ -144,10 +157,11 @@ window.MARIAS_MUNDO = [
     ano: "1652",
     lat: 8.9833,
     lng: -69.7500,
-    resumo: "Aparição ao cacique Coromoto e sua família, deixando uma pequena relíquia em pergaminho; Padroeira da Venezuela."
+    resumo: "Padroeira da Venezuela."
   },
   {
     id: "maria_chiquinquira",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Alonso_de_Narvaez_-_Our_Lady_of_Chiquinquira%2C1562.jpg/330px-Alonso_de_Narvaez_-_Our_Lady_of_Chiquinquira%2C1562.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     num: 14,
     nome: "Nossa Senhora de Chiquinquirá",
     pais: "Colômbia",
@@ -155,72 +169,102 @@ window.MARIAS_MUNDO = [
     ano: "1586",
     lat: 5.6164,
     lng: -73.8167,
-    resumo: "Tela danificada que, segundo a tradição, foi milagrosamente renovada diante de María Ramos; Padroeira da Colômbia."
+    resumo: "Padroeira da Colômbia."
+  },
+  {
+    id: "maria_caacupe",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Virgen_de_caacupe.jpg/330px-Virgen_de_caacupe.jpg?utm_source=es.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 15,
+    nome: "Nossa Senhora de Caacupé",
+    pais: "Paraguai",
+    local: "Caacupé (Paraguai)",
+    ano: "Séc. XVII",
+    lat: -25.3861,
+    lng: -57.1419,
+    resumo: "Padroeira do Paraguai e principal centro de peregrinação do país."
   },
   {
     id: "maria_lasalette",
-    num: 15,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_15.jpg/330px-Sanctuaire_de_Notre-Dame_de_La_Salette_-_Statue_15.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 16,
     nome: "Nossa Senhora de La Salette",
     pais: "França",
     local: "La Salette-Fallavaux (França)",
     ano: "1846",
     lat: 44.8589,
     lng: 5.9789,
-    resumo: "Aparição nos Alpes franceses a Mélanie Calvat e Maximin Giraud, conhecida pela mensagem de reconciliação e conversão."
+    resumo: "Aparição nos Alpes franceses a duas crianças pastoras."
   },
   {
     id: "maria_knock",
-    num: 16,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Statue_of_Our_Lady_Knock_Shrine.jpg/330px-Statue_of_Our_Lady_Knock_Shrine.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 17,
     nome: "Nossa Senhora de Knock",
     pais: "Irlanda",
     local: "Knock (Irlanda)",
     ano: "1879",
     lat: 53.7924,
     lng: -8.9182,
-    resumo: "Aparição silenciosa diante de quinze moradores na parede da igreja paroquial, acompanhada de São José, São João Evangelista e o Cordeiro."
+    resumo: "Aparição silenciosa diante de quinze moradores na parede da igreja paroquial."
+  },
+  {
+    id: "maria_walsingham",
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Our_Lady_of_Walsingham_III.JPG/330px-Our_Lady_of_Walsingham_III.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 18,
+    nome: "Nossa Senhora de Walsingham",
+    pais: "Inglaterra",
+    local: "Walsingham, Norfolk (Inglaterra)",
+    ano: "1061",
+    lat: 52.8936,
+    lng: 0.8736,
+    resumo: "Conhecida como a 'Nazaré da Inglaterra', importante santuário medieval."
   },
   {
     id: "maria_kibeho",
-    num: 17,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Ishusho_ya_Bikira_Mariya_Nyina_wa_Jambo.jpg/330px-Ishusho_ya_Bikira_Mariya_Nyina_wa_Jambo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 19,
     nome: "Nossa Senhora de Kibeho",
     pais: "Ruanda",
     local: "Kibeho (Ruanda)",
     ano: "1981",
     lat: -2.6461,
     lng: 29.5553,
-    resumo: "Única aparição mariana reconhecida pela Igreja na África moderna, ocorrida a jovens estudantes como 'Mãe do Verbo'."
+    resumo: "Única aparição mariana reconhecida pela Igreja na África moderna."
   },
   {
     id: "maria_akita",
-    num: 18,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Virgin_Mary_of_Akita_Japan.jpg/330px-Virgin_Mary_of_Akita_Japan.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 20,
     nome: "Nossa Senhora de Akita",
     pais: "Japão",
     local: "Akita (Japão)",
     ano: "1973",
     lat: 39.7200,
     lng: 140.1025,
-    resumo: "Aparições e lacrimejações ligadas à Irmã Agnes Sasagawa, reconhecidas pelo bispo local de Niigata em 1984."
+    resumo: "Aparições e lacrimejações reconhecidas localmente pelo bispo de Niigata."
   },
   {
     id: "maria_nazare_belem",
-    num: 19,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Legend_of_Nazar%C3%A9_%285669344542%29.jpg/330px-Legend_of_Nazar%C3%A9_%285669344542%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 21,
     nome: "Nossa Senhora de Nazaré (Círio de Nazaré)",
     pais: "Brasil",
     local: "Belém, PA (Brasil)",
     ano: "1700",
     lat: -1.4526,
     lng: -48.4813,
-    resumo: "Imagem encontrada por Plácido em um igarapé de Belém; dá origem ao Círio de Nazaré, uma das maiores procissões marianas do mundo."
+    resumo: "Dá origem ao Círio de Nazaré, uma das maiores procissões católicas do mundo."
   },
   {
     id: "maria_pompeia",
-    num: 20,
+    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Pompei_duomo.jpg/330px-Pompei_duomo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    num: 22,
     nome: "Nossa Senhora do Rosário de Pompeia",
     pais: "Itália",
     local: "Pompeia (Itália)",
     ano: "1876",
     lat: 40.7499,
     lng: 14.5008,
-    resumo: "Devoção impulsionada pelo Beato Bartolo Longo, dando origem ao famoso Santuário Pontifício e à difusão do Rosário."
+    resumo: "Devoção impulsionada pelo Beato Bartolo Longo, ligada à difusão do Rosário."
   }
 ];

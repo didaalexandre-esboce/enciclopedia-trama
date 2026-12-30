@@ -1289,7 +1289,7 @@
       ${marias.map((m) => `
         <button class="list-item marias-item ${state.selectedId === m.id ? 'selected' : ''} ${m.destaque ? 'marias-destaque' : ''}" data-maria-id="${escapeHtml(m.id)}">
           <div class="list-item-row">
-            <span class="maria-num-pill">${m.num}</span>
+            ${m.imagem ? `<img class="maria-thumb-sm" src="${escapeHtml(m.imagem)}" alt="${escapeHtml(m.nome)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="maria-num-pill" style="display:none">${m.num}</span>` : `<span class="maria-num-pill">${m.num}</span>`}
             <div class="list-item-body">
               <div class="list-item-top">
                 <span class="list-item-name">${escapeHtml(m.nome)}</span>
@@ -1354,12 +1354,18 @@
     content.innerHTML = `
       <span class="detail-kicker">Mães de Deus pelo Mundo • #${m.num} de ${marias.length}</span>
       <div class="detail-header-row">
-        <div class="maria-avatar-lg">${m.num}</div>
+        ${m.imagem ? `<img class="maria-avatar-img" src="${escapeHtml(m.imagem)}" alt="${escapeHtml(m.nome)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="maria-avatar-lg" style="display:none">${m.num}</div>` : `<div class="maria-avatar-lg">${m.num}</div>`}
         <div>
           <h2 class="detail-title" style="padding-right:34px;">${escapeHtml(m.nome)}</h2>
           <p class="detail-subtitle">${escapeHtml(m.local)}</p>
         </div>
       </div>
+
+      ${m.imagem ? `
+        <div class="maria-hero-photo">
+          <img src="${escapeHtml(m.imagem)}" alt="${escapeHtml(m.nome)}" loading="lazy" />
+          <small>Imagem de referência (Wikimedia Commons) — pronta para revisão/substituição</small>
+        </div>` : ''}
 
       ${m.destaque ? `
         <div class="maria-destaque-box">
