@@ -2,15 +2,46 @@
 // Você pode ir trazendo novos trajetos do NotebookLM e adicionar aqui pelo id do personagem.
 window.TRAJETOS_VIDA = {
   jesus: [
-    { ano: "~4 a.C.", local: "Belém (Judeia)", lat: 31.7054, lng: 35.2024, resumo: "Nascimento de Jesus segundo os Evangelhos, em Belém." },
-    { ano: "~4 – 2 a.C.", local: "Egito (Fuga)", lat: 30.0055, lng: 31.2310, resumo: "Fuga da Sagrada Família com José e Maria para escapar da perseguição de Herodes." },
-    { ano: "~2 a.C. – 27 d.C.", local: "Nazaré (Galileia)", lat: 32.7019, lng: 35.3035, resumo: "Infância, juventude e vida oculta com Maria e José, antes do ministério público." },
-    { ano: "~8 d.C.", local: "Jerusalém (Templo — 12 anos)", lat: 31.7781, lng: 35.2354, resumo: "Episódio em que Jesus fica no Templo entre os doutores; tradição familiar preservada por Maria." },
-    { ano: "~27 d.C.", local: "Rio Jordão", lat: 31.8371, lng: 35.5506, resumo: "Batismo por João Batista e início oficial da missão pública." },
-    { ano: "~27 d.C.", local: "Deserto da Judeia", lat: 31.8740, lng: 35.4310, resumo: "Quarenta dias de retiro, jejum e preparação antes de começar a pregar." },
-    { ano: "~27 – 30 d.C.", local: "Cafarnaum (Galileia)", lat: 32.8806, lng: 35.5750, resumo: "Base da pregação na Galileia, chamado dos apóstolos e milagres junto ao mar." },
-    { ano: "~28 – 29 d.C.", local: "Caná / Galileia", lat: 32.7478, lng: 35.3396, resumo: "Bodas de Caná e caminhadas pelas vilas da Galileia anunciando o Reino." },
-    { ano: "~30 – 33 d.C.", local: "Jerusalém (Paixão e Crucificação)", lat: 31.7767, lng: 35.2345, resumo: "Entrada em Jerusalém, Última Ceia, prisão, julgamento sob Pôncio Pilatos e crucificação no Gólgota." }
+    // Fase 1 — Infância e Início (Amarelo pastel)
+    { ano: "~4 a.C.", local: "Belém (Nascimento)", lat: 31.7054, lng: 35.2024, fase: "Infância e Início", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Maria e José chegam para o censo e Jesus nasce em uma manjedoura; recebe a visita dos pastores e, depois, dos Magos." },
+    { ano: "~4 a.C.", local: "Jerusalém – Templo (Apresentação)", lat: 31.7781, lng: 35.2354, fase: "Infância e Início", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Com 40 dias, é apresentado por Maria e José; encontra os anciãos Simeão e Ana." },
+    { ano: "~4 – 2 a.C.", local: "Egito (Fuga)", lat: 30.0055, lng: 31.2310, fase: "Infância e Início", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "A Sagrada Família foge para o Egito para escapar da perseguição de Herodes e retorna após a morte dele." },
+    { ano: "~2 a.C. – 27 d.C.", local: "Nazaré (Infância e Juventude)", lat: 32.7019, lng: 35.3035, fase: "Infância e Início", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Cidade onde Jesus cresce com Maria e José, em vida oculta, e aprende o ofício de carpinteiro (tekton)." },
+    { ano: "~8 d.C.", local: "Jerusalém – Templo (Aos 12 anos)", lat: 31.7781, lng: 35.2354, fase: "Infância e Início", faseBg: "#FDF6D8", faseCor: "#C49A1A", resumo: "Jesus fica para trás durante a festa da Páscoa e é encontrado por Maria e José conversando com os doutores da Lei; tradição familiar preservada por Maria." },
+
+    // Fase 2 — Preparação e Início do Ministério (Verdinho pastel)
+    { ano: "~27 d.C.", local: "Rio Jordão – Betânia além-Jordão (Batismo)", lat: 31.8371, lng: 35.5506, fase: "Preparação e Início do Ministério", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "Jesus encontra João Batista e é batizado, marcando o início oficial de sua missão e vida pública." },
+    { ano: "~27 d.C.", local: "Deserto da Judeia – Monte da Tentação", lat: 31.8740, lng: 35.4310, fase: "Preparação e Início do Ministério", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "Perto de Jericó, Jesus passa 40 dias de retiro, jejum e oração e é tentado três vezes antes de começar a pregar." },
+    { ano: "~27 – 28 d.C.", local: "Caná da Galileia (Primeiro Milagre)", lat: 32.7478, lng: 35.3396, fase: "Preparação e Início do Ministério", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "A pedido de Maria, durante um casamento, Jesus transforma água em vinho (Bodas de Caná)." },
+    { ano: "~27 – 28 d.C.", local: "Sicar, Samaria (A Mulher Samaritana)", lat: 32.2096, lng: 35.2852, fase: "Preparação e Início do Ministério", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "Cansado da viagem, Jesus pede água junto ao Poço de Jacó a uma mulher samaritana e conversa com ela sobre a \"água viva\"." },
+    { ano: "~27 – 30 d.C.", local: "Cafarnaum (Base na Galileia)", lat: 32.8806, lng: 35.5750, fase: "Preparação e Início do Ministério", faseBg: "#E6F4EA", faseCor: "#2E7D4F", resumo: "Base da pregação na Galileia: Jesus chama os primeiros discípulos (Pedro, André, Tiago, João), faz milagres junto ao mar e cura o servo do centurião romano." },
+
+    // Fase 3 — Milagres e Ensinamentos na Galileia (Vermelhinho pastel)
+    { ano: "~28 – 29 d.C.", local: "Monte das Bem-Aventuranças", lat: 32.8809, lng: 35.5553, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "Sermão da Montanha: às margens do Mar da Galileia, Jesus ensina as Bem-Aventuranças e o Pai-Nosso." },
+    { ano: "~28 – 29 d.C.", local: "Região da Galileia (Cura do Leproso)", lat: 32.8500, lng: 35.5200, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "Jesus toca e cura um leproso, pedindo que ele se apresente aos sacerdotes conforme a Lei. (Ponto de referência regional na Galileia.)" },
+    { ano: "~28 – 29 d.C.", local: "Mar da Galileia (Tempestade Acalmada)", lat: 32.8231, lng: 35.5831, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "De barco com os discípulos, Jesus ordena que o vento e o mar se acalmem." },
+    { ano: "~29 d.C.", local: "Betsaida / Tabgha (Multiplicação dos Pães)", lat: 32.8732, lng: 35.5493, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "Jesus alimenta uma multidão com cinco pães e dois peixes." },
+    { ano: "~28 – 29 d.C.", local: "Nazaré (Rejeição na Sinagoga)", lat: 32.7019, lng: 35.3035, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "Jesus volta à sua cidade, lê o profeta Isaías na sinagoga e é rejeitado pelos conterrâneos." },
+    { ano: "~29 – 30 d.C.", local: "Monte Tabor (Transfiguração)", lat: 32.6869, lng: 35.3908, fase: "Milagres e Ensinamentos na Galileia", faseBg: "#FCE8E6", faseCor: "#B8423A", resumo: "Diante de Pedro, Tiago e João, Jesus se transfigura e conversa com Moisés e Elias." },
+
+    // Fase 4 — Rumo a Jerusalém (Azulzinho pastel)
+    { ano: "~30 – 33 d.C.", local: "Jericó (Zaqueu e Bartimeu)", lat: 31.8611, lng: 35.4500, fase: "Rumo a Jerusalém", faseBg: "#E8F1FA", faseCor: "#3B6FA0", resumo: "Na subida final para Jerusalém, Jesus cura o cego Bartimeu e se hospeda na casa do cobrador de impostos Zaqueu." },
+    { ano: "~30 – 33 d.C.", local: "Betânia (Ressurreição de Lázaro)", lat: 31.7712, lng: 35.2611, fase: "Rumo a Jerusalém", faseBg: "#E8F1FA", faseCor: "#3B6FA0", resumo: "Perto de Jerusalém, Jesus chora pela morte do amigo Lázaro, irmão de Marta e Maria, e o chama para fora do túmulo após quatro dias (João 11)." },
+
+    // Fase 5 — Semana Santa (Jerusalém) (Pêssego / laranja pastel)
+    { ano: "~30 – 33 d.C.", local: "Jerusalém (Domingo de Ramos)", lat: 31.7767, lng: 35.2345, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Entrada triunfal: Jesus entra na cidade montado em um jumentinho, aclamado pela multidão com ramos." },
+    { ano: "~30 – 33 d.C.", local: "Jerusalém – Templo (Purificação)", lat: 31.7781, lng: 35.2354, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Jesus expulsa os vendilhões e cambistas do pátio do Templo." },
+    { ano: "~30 – 33 d.C.", local: "Cenáculo (Última Ceia)", lat: 31.7717, lng: 35.2289, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Jesus lava os pés dos discípulos e institui a Eucaristia (o pão e o vinho) na noite de Páscoa." },
+    { ano: "~30 – 33 d.C.", local: "Getsêmani – Monte das Oliveiras", lat: 31.7794, lng: 35.2400, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Agonia e prisão: Jesus reza em angústia, é traído por Judas com um beijo e preso." },
+    { ano: "~30 – 33 d.C.", local: "Sinédrio / Casa de Caifás e Pretório", lat: 31.7731, lng: 35.2300, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Julgamento: Jesus é interrogado pelas autoridades religiosas e condenado à morte por Pôncio Pilatos." },
+    { ano: "~30 – 33 d.C.", local: "Gólgota / Calvário (Crucificação)", lat: 31.7785, lng: 35.2296, fase: "Semana Santa (Jerusalém)", faseBg: "#FDECE0", faseCor: "#B85D2A", resumo: "Jesus é crucificado entre dois ladrões, entrega Maria a João e morre; é sepultado no túmulo cedido por José de Arimateia." },
+
+    // Fase 6 — Ressurreição e Aparições (Dourado champagne pastel)
+    { ano: "~30 – 33 d.C.", local: "Santo Sepulcro – Túmulo Vazio", lat: 31.7784, lng: 35.2294, fase: "Ressurreição e Aparições", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "Maria Madalena e outras mulheres encontram a pedra rolada; Jesus aparece primeiro a Maria Madalena." },
+    { ano: "~30 – 33 d.C.", local: "Caminho de Emaús", lat: 31.8389, lng: 34.9896, fase: "Ressurreição e Aparições", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "Jesus caminha incógnito com dois discípulos e é reconhecido ao partir o pão. (Emaús-Nicópolis / Imwas.)" },
+    { ano: "~30 – 33 d.C.", local: "Cenáculo (Aparição a Tomé)", lat: 31.7717, lng: 35.2289, fase: "Ressurreição e Aparições", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "Jesus aparece aos apóstolos a portas fechadas e mostra as chagas ao apóstolo Tomé." },
+    { ano: "~30 – 33 d.C.", local: "Mar da Galileia – Tiberíades", lat: 32.8726, lng: 35.5499, fase: "Ressurreição e Aparições", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "Prepara peixe na brasa para os discípulos e confirma Pedro no comando (\"Apascenta as minhas ovelhas\")." },
+    { ano: "~30 – 33 d.C.", local: "Monte das Oliveiras (Ascensão)", lat: 31.7788, lng: 35.2450, fase: "Ressurreição e Aparições", faseBg: "#FBF3DF", faseCor: "#A6822A", resumo: "40 dias após a Páscoa, Jesus se despede, envia os discípulos em missão e sobe ao céu." }
   ],
   pedro: [
     { ano: "~1 d.C.", local: "Betsaida (Galileia)", lat: 32.9102, lng: 35.6305, resumo: "Origem de Simão Pedro, pescador no Mar da Galileia." },

@@ -1143,9 +1143,10 @@
 
     visibleStops.forEach((st, idx) => {
       const isActive = idx === index;
+      const pinBg = st.faseCor && !isActive ? `style="background:${st.faseCor}"` : (st.faseCor && isActive ? `style="background:${st.faseCor};box-shadow:0 0 0 3px #FFF, 0 3px 10px rgba(0,0,0,0.4)"` : '');
       const icon = L.divIcon({
         className: '',
-        html: `<div class="journey-pin ${isActive ? 'active-stop' : ''}">${idx + 1}</div>`,
+        html: `<div class="journey-pin ${isActive ? 'active-stop' : ''}" ${pinBg}>${idx + 1}</div>`,
         iconSize: [28, 28],
         iconAnchor: [14, 14]
       });
@@ -1161,10 +1162,32 @@
     });
 
     const cur = stops[index];
-    document.getElementById('jp-step-num').textContent = `${index + 1}/${stops.length}`;
+    const stepInfoEl = document.querySelector('.jp-step-info');
+    const stepNumEl = document.getElementById('jp-step-num');
+    const phaseBadgeEl = document.getElementById('jp-phase-badge');
+
+    stepNumEl.textContent = `${index + 1}/${stops.length}`;
     document.getElementById('jp-step-year').textContent = cur.ano || '';
     document.getElementById('jp-step-local').textContent = cur.local || '';
     document.getElementById('jp-step-resumo').textContent = cur.resumo || '';
+
+    if (cur.fase) {
+      phaseBadgeEl.textContent = cur.fase;
+      phaseBadgeEl.style.background = cur.faseCor || 'var(--crimson)';
+      phaseBadgeEl.classList.remove('hidden');
+      if (stepInfoEl) {
+        stepInfoEl.style.background = cur.faseBg || '';
+        stepInfoEl.style.borderLeftColor = cur.faseCor || '';
+      }
+      stepNumEl.style.background = cur.faseCor || '';
+    } else {
+      phaseBadgeEl.classList.add('hidden');
+      if (stepInfoEl) {
+        stepInfoEl.style.background = '';
+        stepInfoEl.style.borderLeftColor = '';
+      }
+      stepNumEl.style.background = '';
+    }
 
     // Zoom inteligente conforme a distância do passo atual
     if (index === 0) {

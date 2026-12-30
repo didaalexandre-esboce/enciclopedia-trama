@@ -691,6 +691,7 @@ body {
   border-radius: 8px;
   padding: 9px 11px;
   border-left: 4px solid var(--crimson);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .jp-step-meta {
@@ -708,6 +709,17 @@ body {
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
+  transition: background-color 0.25s ease;
+}
+
+.jp-phase-badge {
+  color: #FFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.2px;
+  transition: background-color 0.25s ease;
 }
 
 .jp-step-year {
