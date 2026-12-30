@@ -1164,6 +1164,7 @@
     }
 
     markersLayer.clearLayers();
+    document.body.classList.add('in-journey');
     document.getElementById('jp-person-name').textContent = state.journey.personName;
     document.getElementById('journey-player').classList.remove('hidden');
     drawJourney();
@@ -1298,6 +1299,7 @@
       state.journey.timer = null;
     }
     state.journey.active = false;
+    document.body.classList.remove('in-journey');
     document.getElementById('jp-play').textContent = '▶ Play';
     document.getElementById('journey-player').classList.add('hidden');
     if (journeyLayer) journeyLayer.clearLayers();
@@ -1313,7 +1315,13 @@
     state.filter = 'maes-de-deus';
     renderFilterChips();
     state.selectedId = marias[0].id; // começa destacando Schoenstatt
-    if (window.innerWidth > 768 && state.view !== 'mapa') {
+    if (window.innerWidth <= 768) {
+      document.getElementById('detail-panel').classList.add('hidden');
+      renderAll(true);
+      setMobileTab('lista');
+      return;
+    }
+    if (state.view !== 'mapa') {
       switchView('mapa');
     }
     renderAll(true);
@@ -1341,6 +1349,9 @@
       <button type="button" class="marias-back-btn" id="btn-marias-back">
         ← Voltar para Maria de Nazaré
       </button>
+      <button type="button" class="marias-back-btn marias-mobile-map-btn" id="btn-marias-mob-map">
+        🗺️ Ver todas as ${marias.length} no mapa
+      </button>
       ${marias.map((m) => `
         <button class="list-item marias-item ${state.selectedId === m.id ? 'selected' : ''} ${m.destaque ? 'marias-destaque' : ''}" data-maria-id="${escapeHtml(m.id)}">
           <div class="list-item-row">
@@ -1359,6 +1370,8 @@
     `;
     const backBtn = document.getElementById('btn-marias-back');
     if (backBtn) backBtn.addEventListener('click', () => exitMariasMode(true));
+    const mobMapBtn = document.getElementById('btn-marias-mob-map');
+    if (mobMapBtn) mobMapBtn.addEventListener('click', () => { setMobileTab('mapa'); renderMariasMarkers(true); });
     list.querySelectorAll('[data-maria-id]').forEach((btn) => {
       btn.addEventListener('click', () => selectMaria(btn.dataset.mariaId, true));
     });
@@ -1395,6 +1408,9 @@
     const m = marias.find((x) => x.id === id);
     if (!m) return;
     state.selectedId = m.id;
+    if (window.innerWidth <= 768) {
+      setMobileTab('mapa');
+    }
     renderMariasSidebar();
     renderMariasMarkers(false);
 
@@ -1419,7 +1435,7 @@
       ${m.imagem ? `
         <div class="maria-hero-photo">
           <img src="${escapeHtml(m.imagem)}" alt="${escapeHtml(m.nome)}" loading="lazy" />
-          <small>Imagem de referência (Wikimedia Commons) — pronta para revisão/substituição</small>
+          <small>${m.imagem.startsWith('./') ? 'Imagem oficial' : 'Imagem de referência (Wikimedia Commons) — pronta para revisão/substituição'}</small>
         </div>` : ''}
 
       ${m.destaque ? `
@@ -1476,7 +1492,13 @@
     state.filter = 'milagres';
     renderFilterChips();
     state.selectedId = items[0].id;
-    if (window.innerWidth > 768 && state.view !== 'mapa') {
+    if (window.innerWidth <= 768) {
+      document.getElementById('detail-panel').classList.add('hidden');
+      renderAll(true);
+      setMobileTab('lista');
+      return;
+    }
+    if (state.view !== 'mapa') {
       switchView('mapa');
     }
     renderAll(true);
@@ -1503,6 +1525,9 @@
       <button type="button" class="marias-back-btn" id="btn-milagres-back">
         ← Voltar para a Enciclopédia
       </button>
+      <button type="button" class="marias-back-btn marias-mobile-map-btn" id="btn-milagres-mob-map">
+        🗺️ Ver todos os ${items.length} no mapa
+      </button>
       ${items.map((m) => `
         <button class="list-item milagre-item ${state.selectedId === m.id ? 'selected' : ''}" style="border-left-color:${m.catCor || '#9B2C2C'}" data-milagre-id="${escapeHtml(m.id)}">
           <div class="list-item-row">
@@ -1521,6 +1546,8 @@
     `;
     const backBtn = document.getElementById('btn-milagres-back');
     if (backBtn) backBtn.addEventListener('click', () => exitMilagresMode());
+    const mobMapBtn = document.getElementById('btn-milagres-mob-map');
+    if (mobMapBtn) mobMapBtn.addEventListener('click', () => { setMobileTab('mapa'); renderMilagresMarkers(true); });
     list.querySelectorAll('[data-milagre-id]').forEach((btn) => {
       btn.addEventListener('click', () => selectMilagre(btn.dataset.milagreId, true));
     });
@@ -1557,6 +1584,9 @@
     const m = items.find((x) => x.id === id);
     if (!m) return;
     state.selectedId = m.id;
+    if (window.innerWidth <= 768) {
+      setMobileTab('mapa');
+    }
     renderMilagresSidebar();
     renderMilagresMarkers(false);
 
