@@ -1197,13 +1197,17 @@
         stepInfoEl.style.background = cur.faseBg || '';
         stepInfoEl.style.borderLeftColor = cur.faseCor || '';
       }
-      stepNumEl.style.background = cur.faseCor || '';
+      stepNumEl.style.color = cur.faseCor || '';
+      stepNumEl.style.borderColor = cur.faseCor ? `${cur.faseCor}55` : '';
+      stepNumEl.style.background = 'rgba(255, 255, 255, 0.55)';
     } else {
       phaseBadgeEl.classList.add('hidden');
       if (stepInfoEl) {
         stepInfoEl.style.background = '';
         stepInfoEl.style.borderLeftColor = '';
       }
+      stepNumEl.style.color = '';
+      stepNumEl.style.borderColor = '';
       stepNumEl.style.background = '';
     }
 
