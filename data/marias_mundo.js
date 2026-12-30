@@ -9,10 +9,10 @@ window.MARIAS_MUNDO = [
     num: 1,
     nome: "Mãe e Rainha Três Vezes Admirável de Schoenstatt",
     pais: "Alemanha",
-    local: "Vallendar (Alemanha)",
+    local: "Santuário Original (Urheiligtum) — Vallendar (Alemanha)",
     ano: "1914",
-    lat: 50.3917,
-    lng: 7.6247,
+    lat: 50.402478,
+    lng: 7.627497,
     destaque: true,
     statusRevisao: "Em aprofundamento — revisão para aprovação do padre",
     resumo: "Devoção central do Movimento Apostólico de Schoenstatt, fundada pelo Pe. José Kentenich em 18 de outubro de 1914 no Santuário Original."

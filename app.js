@@ -77,6 +77,12 @@
     return n < 0 ? `${Math.abs(n)} a.C.` : `${n} d.C.`;
   }
 
+  function renderGoogleMapsLink(lat, lng) {
+    if (typeof lat !== 'number' || typeof lng !== 'number') return '';
+    const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    return `<a class="gmaps-coord-link" href="${url}" target="_blank" rel="noopener">📍 Vá para o Google nessa localização ↗</a>`;
+  }
+
   function getEloColor(elo) {
     if (elo === 'jesus') return '#D97706';
     if (elo === '0-familiares') return '#2E6F40';
@@ -996,7 +1002,7 @@
 
         <div class="detail-meta-grid">
           <div class="meta-box"><small>Período</small><strong>${escapeHtml(p.anoInicio ? `${formatYear(p.anoInicio)}${p.anoFim ? ' – ' + formatYear(p.anoFim) : ''}` : 'A definir')}</strong></div>
-          <div class="meta-box"><small>Local principal</small><strong>${escapeHtml(p.cidade || '—')}</strong></div>
+          <div class="meta-box"><small>Local principal</small><strong>${escapeHtml(p.cidade || '—')}</strong>${renderGoogleMapsLink(p.lat, p.lng)}</div>
         </div>
 
         <div class="detail-block">
@@ -1216,6 +1222,15 @@
     document.getElementById('jp-step-year').textContent = cur.ano || '';
     document.getElementById('jp-step-local').textContent = cur.local || '';
     document.getElementById('jp-step-resumo').textContent = cur.resumo || '';
+    const gmapsEl = document.getElementById('jp-gmaps-link');
+    if (gmapsEl) {
+      if (typeof cur.lat === 'number' && typeof cur.lng === 'number') {
+        gmapsEl.href = `https://www.google.com/maps/search/?api=1&query=${cur.lat},${cur.lng}`;
+        gmapsEl.classList.remove('hidden');
+      } else {
+        gmapsEl.classList.add('hidden');
+      }
+    }
 
     if (cur.fase) {
       phaseBadgeEl.textContent = cur.fase;
@@ -1412,7 +1427,7 @@
       <div class="detail-meta-grid">
         <div class="meta-box"><small>Ano / Período</small><strong>${escapeHtml(m.ano || 'A definir')}</strong></div>
         <div class="meta-box"><small>País</small><strong>${escapeHtml(m.pais || '—')}</strong></div>
-        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(4)}, ${m.lng.toFixed(4)}</strong></div>
+        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(6)}, ${m.lng.toFixed(6)}</strong>${renderGoogleMapsLink(m.lat, m.lng)}</div>
       </div>
 
       <div class="detail-block">
@@ -1566,7 +1581,7 @@
       <div class="detail-meta-grid">
         <div class="meta-box"><small>Período / Data</small><strong>${escapeHtml(m.ano || 'A definir')}</strong></div>
         <div class="meta-box"><small>País</small><strong>${escapeHtml(m.pais || '—')}</strong></div>
-        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(4)}, ${m.lng.toFixed(4)}</strong></div>
+        <div class="meta-box" style="grid-column: 1 / -1;"><small>Coordenadas</small><strong>${m.lat.toFixed(6)}, ${m.lng.toFixed(6)}</strong>${renderGoogleMapsLink(m.lat, m.lng)}</div>
       </div>
 
       <div class="detail-block">
