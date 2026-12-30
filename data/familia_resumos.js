@@ -248,8 +248,8 @@ window.FAMILIA_PDF = {
   jaco_eli: {
     periodoAproximado: "Século I a.C., geração anterior a São José (avô paterno/legal de Jesus).",
     ondeEstavaCrucificacao: "Anterior ao ministério público de Jesus.",
-    missaoEMorteResumo: "Citado nas genealogias de Jesus como pai de São José.",
-    resumoHistoria: "Mateus 1:16 chama o pai de José de Jacó; Lucas 3:23 o chama de Eli. A explicação tradicional é adoção legal ou casamento levirato (quando um irmão assumia a linhagem do irmão falecido sem filhos).",
+    missaoEMorteResumo: "Citado nas genealogias de Jesus com dois nomes diferentes, conforme o evangelho: Jacó (Mateus 1:16) e Heli/Eli (Lucas 3:23).",
+    resumoHistoria: "O pai de São José aparece nas tradições cristãs com dois nomes diferentes: Jacó (no Evangelho de Mateus), indicando que gerou José pela linhagem de Salomão, e Heli/Eli (no Evangelho de Lucas), situando José na linha de Natã. Pais da Igreja e comentadores — como Santo Agostinho, São Jerônimo, Eusébio, Júlio Africano e São Tomás de Aquino — costumam conciliar os dois relatos por meio de adoção legal, casamento do levirato (quando um irmão assume a viúva sem filhos para dar continuidade à linhagem) ou ramos distintos da descendência de Davi. Não se trata de um erro, mas de duas tradições genealógicas preservadas e explicadas ao longo da história cristã.",
     morteOnde: "Belém ou Nazaré (Israel).",
     morteComo: "Morte natural."
   },
