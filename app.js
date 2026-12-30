@@ -515,7 +515,7 @@
         { id: 'jesus', label: 'Jesus Cristo' },
         { id: '0-familiares', label: 'Família' },
         { id: '1-apostolos', label: 'Apóstolos' },
-        { id: '1b-70-discipulos', label: '70 Pós-Apóstolos' },
+        { id: '1b-70-discipulos', label: 'Pós-Apóstolos' },
         { id: '2-padres-apostolicos', label: 'Pais da Igreja' },
         { id: 'influenciaram-biblia', label: 'Influenciaram a Bíblia' },
         { id: 'maes-de-deus', label: 'Mães de Deus' },
