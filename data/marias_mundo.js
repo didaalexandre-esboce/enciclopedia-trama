@@ -5,7 +5,7 @@ window.MARIAS_MUNDO = [
     id: "maria_schoenstatt",
     wikiUrl: "https://de.wikipedia.org/wiki/Mater_Ter_Admirabilis",
     resumoWiki: "Der lateinische Titel Mater Ter Admirabilis (MTA) beziehungsweise dessen deutsche Übersetzung Dreimal wunderbare Mutter ist ein Ehrentitel für die Gottesmutter Maria, der 1604 von Jesuitenpater Jakob Rem geprägt wurde. Heute ist der Marientitel hauptsächlich durch die Schönstattbewegung bekannt.",
-    imagem: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Dreimalwunderbare.jpg/330px-Dreimalwunderbare.jpg?utm_source=de.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    imagem: "./assets/marias/schoenstatt.jpg",
     num: 1,
     nome: "Mãe e Rainha Três Vezes Admirável de Schoenstatt",
     pais: "Alemanha",
