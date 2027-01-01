@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trama-enciclopedia-v52';
+const CACHE_NAME = 'trama-enciclopedia-v53';
 const ASSETS = [
   './',
   './index.html',

@@ -152,10 +152,10 @@ window.MANUSCRITOS_ACHADOS = [
         datacao: "~125 a.C.",
         caverna: "Caverna 1",
         resumo: "O manuscrito bíblico completo mais antigo e mais bem preservado do Mar Morto, contendo todos os 66 capítulos do livro do profeta Isaías em um rolo de 7,34 metros.",
-        urlOficial: "https://dss.collections.imj.org.il/isaiah",
-        fonteOficial: "Museu de Israel",
-        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
-        fonteSecundaria: "Leon Levy (IAA)"
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QIsaa-1",
+        fonteOficial: "Leon Levy (IAA)",
+        urlSecundaria: "http://dss.collections.imj.org.il/isaiah",
+        fonteSecundaria: "Museu de Israel"
       },
       {
         codigo: "11Q19 / 11QTa",
@@ -164,10 +164,10 @@ window.MANUSCRITOS_ACHADOS = [
         datacao: "~Séc. I a.C.",
         caverna: "Caverna 11",
         resumo: "O mais longo de todos os rolos encontrados em Qumran (mais de 8 metros), detalhando leis rituais, festas e a arquitetura de um Templo idealizado em Jerusalém.",
-        urlOficial: "https://dss.collections.imj.org.il/temple",
-        fonteOficial: "Museu de Israel",
-        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
-        fonteSecundaria: "Leon Levy (IAA)"
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q19-1",
+        fonteOficial: "Leon Levy (IAA)",
+        urlSecundaria: "http://dss.collections.imj.org.il/temple",
+        fonteSecundaria: "Museu de Israel"
       },
       {
         codigo: "1QS",
@@ -176,10 +176,10 @@ window.MANUSCRITOS_ACHADOS = [
         datacao: "~100–75 a.C.",
         caverna: "Caverna 1",
         resumo: "Manual de disciplina, rituais de iniciação, pureza e vida comunitária que regia o cotidiano e a teologia da comunidade de Qumran.",
-        urlOficial: "https://dss.collections.imj.org.il/community",
-        fonteOficial: "Museu de Israel",
-        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
-        fonteSecundaria: "Leon Levy (IAA)"
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QS-1",
+        fonteOficial: "Leon Levy (IAA)",
+        urlSecundaria: "http://dss.collections.imj.org.il/community",
+        fonteSecundaria: "Museu de Israel"
       },
       {
         codigo: "1QM",
@@ -188,10 +188,10 @@ window.MANUSCRITOS_ACHADOS = [
         datacao: "~Séc. I a.C.",
         caverna: "Caverna 1",
         resumo: "Texto apocalíptico e litúrgico que descreve a batalha escatológica final entre os 'Filhos da Luz' e os 'Filhos das Trevas', com instruções militares e orações.",
-        urlOficial: "https://dss.collections.imj.org.il/war",
-        fonteOficial: "Museu de Israel",
-        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
-        fonteSecundaria: "Leon Levy (IAA)"
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QM-1",
+        fonteOficial: "Leon Levy (IAA)",
+        urlSecundaria: "http://dss.collections.imj.org.il/war",
+        fonteSecundaria: "Museu de Israel"
       },
       {
         codigo: "1QpHab",
@@ -200,10 +200,10 @@ window.MANUSCRITOS_ACHADOS = [
         datacao: "~Séc. I a.C.",
         caverna: "Caverna 1",
         resumo: "Comentário versículo a versículo dos dois primeiros capítulos de Habacuque, aplicando as profecias diretamente à história da comunidade e ao 'Mestre da Justiça'.",
-        urlOficial: "https://dss.collections.imj.org.il/habakkuk",
-        fonteOficial: "Museu de Israel",
-        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
-        fonteSecundaria: "Leon Levy (IAA)"
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QpHab-1",
+        fonteOficial: "Leon Levy (IAA)",
+        urlSecundaria: "http://dss.collections.imj.org.il/habakkuk",
+        fonteSecundaria: "Museu de Israel"
       },
       {
         codigo: "3Q15",
@@ -228,16 +228,16 @@ window.MANUSCRITOS_ACHADOS = [
     ],
     linksOficiais: [
       {
-        kicker: "Museu de Israel / Google",
-        titulo: "The Digital Dead Sea Scrolls",
-        desc: "Visualização interativa em altíssima resolução dos principais rolos do Santuário do Livro (Isaías, Templo, Comunidade, Guerra e Habacuque).",
-        url: "https://dss.collections.imj.org.il/"
-      },
-      {
         kicker: "Autoridade de Antiguidades de Israel",
         titulo: "The Leon Levy Dead Sea Scrolls Digital Library",
         desc: "Biblioteca digital oficial da IAA com milhares de fragmentos, fotografias multiespectrais e fichas catalográficas completas.",
         url: "https://www.deadseascrolls.org.il/"
+      },
+      {
+        kicker: "Museu de Israel / Google",
+        titulo: "The Digital Dead Sea Scrolls",
+        desc: "Visualização interativa em altíssima resolução dos principais rolos do Santuário do Livro (acesso via HTTP).",
+        url: "http://dss.collections.imj.org.il/"
       }
     ],
     creditos: "Agradecimento e homenagem ao Museu de Israel (The Digital Dead Sea Scrolls — Santuário do Livro, em parceria com o Google) e à Autoridade de Antiguidades de Israel (The Leon Levy Dead Sea Scrolls Digital Library) pela conservação, pesquisa científica e disponibilização gratuita dos Manuscritos do Mar Morto para todo o mundo."
