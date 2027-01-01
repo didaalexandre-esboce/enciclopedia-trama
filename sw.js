@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trama-enciclopedia-v50';
+const CACHE_NAME = 'trama-enciclopedia-v51';
 const ASSETS = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ const ASSETS = [
   './data/cidades_dossie.js',
   './data/mapas_historicos.js',
   './data/cartas_e_textos.js',
+  './data/manuscritos_achados.js',
   './data/estudos_futuros.js'
 ];
 

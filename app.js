@@ -2151,6 +2151,249 @@
     setTimeout(() => historiaMap.invalidateSize(), 120);
   }
 
+  // ===== VISÃO MANUSCRITOS E ACHADOS ARQUEOLÓGICOS =====
+  const msState = {
+    collectionId: 'oxirrinco',
+    filter: 'all',
+    search: ''
+  };
+
+  function renderManuscritosView() {
+    const container = document.getElementById('manuscritos-view');
+    if (!container) return;
+    const collections = window.MANUSCRITOS_ACHADOS || [];
+    if (!collections.length) {
+      container.innerHTML = '<div class="ms-wrap"><p>Nenhum acervo de manuscritos carregado.</p></div>';
+      return;
+    }
+
+    const active = collections.find((c) => c.id === msState.collectionId) || collections[0];
+    const tabsHtml = collections.map((c) => `
+      <button type="button" class="ms-col-tab ${c.id === active.id ? 'active' : ''}" data-ms-col="${c.id}">
+        <span>${c.icone}</span>
+        <span>${c.nome}</span>
+        ${c.status === 'em_breve' ? '<span class="ms-col-soon">Em breve</span>' : ''}
+      </button>
+    `).join('');
+
+    let bodyHtml = '';
+
+    if (active.status === 'em_breve') {
+      bodyHtml = `
+        <div class="ms-hero-card">
+          <div class="ms-pill ms-pill-amber">${active.selo}</div>
+          <h2 class="ms-title">${active.icone} ${active.nome}</h2>
+          <p class="ms-meta-line">
+            <span>📍 ${active.local}</span>
+            ${active.gmaps ? `<a href="${active.gmaps}" target="_blank" rel="noopener">Ver no mapa ↗</a>` : ''}
+            <span>· 🏛️ ${active.instituicao}</span>
+          </p>
+          <p class="ms-lead">${active.resumo}</p>
+        </div>
+
+        <div class="ms-section">
+          <h3 class="ms-sec-title">Portais Oficiais para Consulta</h3>
+          <div class="ms-links-grid">
+            ${(active.linksOficiais || []).map((l) => `
+              <a class="ms-link-card" href="${l.url}" target="_blank" rel="noopener">
+                <div>
+                  <div class="ms-link-kicker">${l.kicker}</div>
+                  <div class="ms-link-title">${l.titulo}</div>
+                  <p class="ms-link-desc">${l.desc}</p>
+                </div>
+                <span class="ms-link-cta">Abrir portal ↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="ms-credits-card">
+          <h3>Créditos e Organização</h3>
+          <p>${active.creditos}</p>
+        </div>
+      `;
+    } else {
+      const q = msState.search.trim().toLowerCase();
+      const volumes = active.volumes || [];
+      const totalPages = volumes.reduce((acc, v) => acc + (v.paginas || 0), 0);
+      const totalFrags = volumes.reduce((acc, v) => acc + (v.destaques ? v.destaques.length : 0), 0);
+
+      const badgeCls = (cat) => {
+        if (cat === 'Antigo Testamento') return 'ms-badge-at';
+        if (cat === 'Novo Testamento') return 'ms-badge-nt';
+        return 'ms-badge-lit';
+      };
+
+      const blocksHtml = volumes.map((v) => {
+        const items = (v.destaques || []).filter((d) => {
+          const okCat = msState.filter === 'all' || d.cat === msState.filter;
+          const okQ = !q || (
+            d.poxy.toLowerCase().includes(q) ||
+            d.texto.toLowerCase().includes(q) ||
+            d.sec.toLowerCase().includes(q) ||
+            d.resumo.toLowerCase().includes(q) ||
+            v.titulo.toLowerCase().includes(q)
+          );
+          return okCat && okQ;
+        });
+        if (!items.length) return '';
+
+        return `
+          <article class="ms-vol-block">
+            <div class="ms-vol-head">
+              <div>
+                <strong>${v.titulo}</strong> <span class="ms-vol-year">· ${v.ano}</span>
+                <span class="ms-vol-range">${v.faixa} · ${v.paginas} págs.</span>
+              </div>
+              <a class="ms-vol-link" href="https://archive.org/details/${v.ident}" target="_blank" rel="noopener">Abrir volume completo ↗</a>
+            </div>
+            <div class="ms-frag-grid">
+              ${items.map((d) => {
+                const archivePageUrl = `https://archive.org/details/${v.ident}/page/n${Math.max(0, (d.pg || 1) - 1)}/mode/2up`;
+                const papyriUrl = `https://papyri.info/search?STRING=P.Oxy.+${d.num}`;
+                return `
+                  <div class="ms-frag-card">
+                    <div class="ms-frag-top">
+                      <span class="ms-frag-id">${d.poxy}</span>
+                      <span class="ms-badge ${badgeCls(d.cat)}">${d.cat}</span>
+                    </div>
+                    <div class="ms-frag-book">${d.texto}</div>
+                    <div class="ms-frag-sec">Datação estimada: ${d.sec}</div>
+                    <p class="ms-frag-resumo">${d.resumo}</p>
+                    <div class="ms-frag-actions">
+                      <a class="ms-btn-primary" href="${archivePageUrl}" target="_blank" rel="noopener">Ler na pág. ${d.pg} ↗</a>
+                      <a class="ms-btn-secondary" href="${papyriUrl}" target="_blank" rel="noopener">Papyri.info ↗</a>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </article>
+        `;
+      }).filter(Boolean).join('') || '<div class="ms-empty">Nenhum fragmento encontrado para esse filtro.</div>';
+
+      const pn = active.projetoNovo;
+      bodyHtml = `
+        <div class="ms-hero-card">
+          <div class="ms-pill ms-pill-amber">${active.selo}</div>
+          <h2 class="ms-title">${active.icone} ${active.nome}</h2>
+          <p class="ms-meta-line">
+            <span>📍 ${active.local}</span>
+            ${active.gmaps ? `<a href="${active.gmaps}" target="_blank" rel="noopener">Ver local no Google Maps ↗</a>` : ''}
+            <span>· 🏛️ ${active.instituicao}</span>
+          </p>
+          <p class="ms-lead">${active.resumo}</p>
+          <div class="ms-metrics">
+            <div class="ms-metric"><span>Volumes (1898–1914)</span><strong>${volumes.length}</strong></div>
+            <div class="ms-metric"><span>Destaques Cristãos</span><strong>${totalFrags}</strong></div>
+            <div class="ms-metric"><span>Páginas Indexadas</span><strong>${totalPages.toLocaleString('pt-BR')}</strong></div>
+            <div class="ms-metric"><span>Novo Projeto Oxford</span><strong>~170 inéditos</strong></div>
+          </div>
+        </div>
+
+        <div class="ms-section">
+          <div class="ms-sec-head">
+            <div>
+              <h3 class="ms-sec-title">Destaques Cristãos por Volume (Acesso Direto por Página)</h3>
+              <p class="ms-sec-desc">Clique em <strong>Ler na pág. X ↗</strong> para abrir o livro original de Grenfell &amp; Hunt exatamente na página do manuscrito (ex.: São João, Mateus, Apocalipse, Tomé, Gênesis).</p>
+            </div>
+          </div>
+          <div class="ms-controls">
+            <div class="ms-filters">
+              ${['all', 'Antigo Testamento', 'Novo Testamento', 'Literatura Primitiva'].map((f) => `
+                <button type="button" class="ms-filter-btn ${msState.filter === f ? 'active' : ''}" data-ms-filter="${f}">
+                  ${f === 'all' ? 'Todos' : f}
+                </button>
+              `).join('')}
+            </div>
+            <input type="search" id="ms-search-input" class="ms-search" placeholder="Buscar São João, Mateus, P.Oxy. 208..." value="${msState.search.replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="ms-volumes-stack">${blocksHtml}</div>
+        </div>
+
+        <div class="ms-section">
+          <h3 class="ms-sec-title">Mapa Rápido de Consulta Oficial</h3>
+          <div class="ms-links-grid">
+            ${(active.linksOficiais || []).map((l) => `
+              <a class="ms-link-card" href="${l.url}" target="_blank" rel="noopener">
+                <div>
+                  <div class="ms-link-kicker">${l.kicker}</div>
+                  <div class="ms-link-title">${l.titulo}</div>
+                  <p class="ms-link-desc">${l.desc}</p>
+                </div>
+                <span class="ms-link-cta">Abrir portal ↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        ${pn ? `
+          <div class="ms-project-card">
+            <div class="ms-project-top">
+              <div>
+                <h3>${pn.titulo}</h3>
+                <p class="ms-sec-desc">Projeto financiado sob código <strong>${pn.codigo}</strong></p>
+              </div>
+              <span class="ms-pill ms-pill-blue">${pn.status}</span>
+            </div>
+            <p class="ms-lead" style="margin-top:8px;">${pn.descricao}</p>
+            <div class="ms-pstats">
+              ${pn.stats.map((s) => `
+                <div class="ms-pstat ms-pstat-${s.tipo}">
+                  <strong>${s.num}</strong>
+                  <span>${s.label}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="ms-scope-note">${pn.nota}</div>
+          </div>
+        ` : ''}
+
+        <div class="ms-credits-card">
+          <h3>Créditos e Agradecimentos</h3>
+          <p>${active.creditos}</p>
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="ms-wrap">
+        <div class="ms-col-bar" role="tablist" aria-label="Coleções de Manuscritos">${tabsHtml}</div>
+        ${bodyHtml}
+      </div>
+    `;
+
+    container.querySelectorAll('.ms-col-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        msState.collectionId = btn.dataset.msCol;
+        msState.filter = 'all';
+        msState.search = '';
+        renderManuscritosView();
+      });
+    });
+
+    container.querySelectorAll('.ms-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        msState.filter = btn.dataset.msFilter;
+        renderManuscritosView();
+      });
+    });
+
+    const sInput = container.querySelector('#ms-search-input');
+    if (sInput) {
+      sInput.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        msState.search = e.target.value;
+        renderManuscritosView();
+        const nextInput = container.querySelector('#ms-search-input');
+        if (nextInput) {
+          nextInput.focus();
+          nextInput.setSelectionRange(pos, pos);
+        }
+      });
+    }
+  }
+
   // ===== TROCA DE MODOS =====
   function switchView(mode) {
     state.view = mode;
@@ -2159,6 +2402,7 @@
     const alt = document.getElementById('alt-view');
     const mapasView = document.getElementById('mapas-view');
     const historiaView = document.getElementById('historia-view');
+    const manuscritosView = document.getElementById('manuscritos-view');
     const filterBar = document.querySelector('.filter-bar');
 
     mapSec.classList.add('hidden');
@@ -2166,6 +2410,7 @@
     alt.classList.add('hidden');
     mapasView.classList.add('hidden');
     if (historiaView) historiaView.classList.add('hidden');
+    if (manuscritosView) manuscritosView.classList.add('hidden');
     filterBar.classList.remove('hidden');
 
     if (mode !== 'historia') stopHistoriaPlay();
@@ -2186,6 +2431,12 @@
       filterBar.classList.add('hidden');
       if (historiaView) historiaView.classList.remove('hidden');
       renderHistoriaView();
+    } else if (mode === 'manuscritos') {
+      stopJourney();
+      closeDetail();
+      filterBar.classList.add('hidden');
+      if (manuscritosView) manuscritosView.classList.remove('hidden');
+      renderManuscritosView();
     } else {
       mapSec.classList.remove('hidden');
       sidebar.classList.remove('hidden');
@@ -2212,6 +2463,8 @@
       switchView('mapas');
     } else if (tab === 'historia') {
       switchView('historia');
+    } else if (tab === 'manuscritos') {
+      switchView('manuscritos');
     } else {
       switchView('mapa');
     }
