@@ -2212,6 +2212,106 @@
           <p>${active.creditos}</p>
         </div>
       `;
+    } else if (active.tipo === 'rolos') {
+      const q = msState.search.trim().toLowerCase();
+      const rolos = active.rolos || [];
+      const cats = active.categorias || ['Bíblico (Antigo Testamento)', 'Comunidade / Essênios', 'Apócrifo / Não Canônico'];
+
+      const badgeClsRolo = (cat) => {
+        if (cat.startsWith('Bíblico')) return 'ms-badge-at';
+        if (cat.startsWith('Comunidade')) return 'ms-badge-nt';
+        return 'ms-badge-lit';
+      };
+
+      const filteredRolos = rolos.filter((r) => {
+        const okCat = msState.filter === 'all' || r.cat === msState.filter;
+        const okQ = !q || (
+          r.codigo.toLowerCase().includes(q) ||
+          r.titulo.toLowerCase().includes(q) ||
+          r.caverna.toLowerCase().includes(q) ||
+          r.datacao.toLowerCase().includes(q) ||
+          r.resumo.toLowerCase().includes(q)
+        );
+        return okCat && okQ;
+      });
+
+      const rolosHtml = filteredRolos.length
+        ? `<div class="ms-frag-grid">
+            ${filteredRolos.map((r) => `
+              <div class="ms-frag-card">
+                <div class="ms-frag-top">
+                  <span class="ms-frag-id">${r.codigo}</span>
+                  <span class="ms-badge ${badgeClsRolo(r.cat)}">${r.cat}</span>
+                </div>
+                <div class="ms-frag-book">${r.titulo}</div>
+                <div class="ms-frag-sec">${r.caverna} · Datação aproximada: ${r.datacao}</div>
+                <p class="ms-frag-resumo">${r.resumo}</p>
+                <div class="ms-frag-actions">
+                  <a class="ms-btn-primary" href="${r.urlOficial}" target="_blank" rel="noopener">Abrir rolo oficial ↗</a>
+                  ${r.urlSecundaria ? `<a class="ms-btn-secondary" href="${r.urlSecundaria}" target="_blank" rel="noopener">${r.fonteSecundaria} ↗</a>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>`
+        : '<div class="ms-empty">Nenhum rolo encontrado para esse filtro.</div>';
+
+      bodyHtml = `
+        <div class="ms-hero-card">
+          <div class="ms-pill ms-pill-amber">${active.selo}</div>
+          <h2 class="ms-title">${active.icone} ${active.nome}</h2>
+          <p class="ms-meta-line">
+            <span>📍 ${active.local}</span>
+            ${active.gmaps ? `<a href="${active.gmaps}" target="_blank" rel="noopener">Ver local no Google Maps ↗</a>` : ''}
+            <span>· 🏛️ ${active.instituicao}</span>
+          </p>
+          <p class="ms-lead">${active.resumo}</p>
+          <div class="ms-metrics">
+            ${(active.metricas || []).map((m) => `
+              <div class="ms-metric"><span>${m.label}</span><strong>${m.valor}</strong></div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="ms-section">
+          <div class="ms-sec-head">
+            <div>
+              <h3 class="ms-sec-title">Destaques de Qumran (Acesso Direto aos Rolos Oficiais)</h3>
+              <p class="ms-sec-desc">Principais manuscritos bíblicos, comunitários e apócrifos do Mar Morto com acesso direto às imagens oficiais em alta resolução.</p>
+            </div>
+          </div>
+          <div class="ms-controls">
+            <div class="ms-filters">
+              <button type="button" class="ms-filter-btn ${msState.filter === 'all' ? 'active' : ''}" data-ms-filter="all">Todos</button>
+              ${cats.map((f) => `
+                <button type="button" class="ms-filter-btn ${msState.filter === f ? 'active' : ''}" data-ms-filter="${f}">${f}</button>
+              `).join('')}
+            </div>
+            <input type="search" id="ms-search-input" class="ms-search" placeholder="Buscar Isaías, 1QS, Caverna 1, Cobre..." value="${msState.search.replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="ms-vol-block">${rolosHtml}</div>
+        </div>
+
+        <div class="ms-section">
+          <h3 class="ms-sec-title">Fontes Oficiais para Consulta</h3>
+          <div class="ms-links-grid">
+            ${(active.linksOficiais || []).map((l) => `
+              <a class="ms-link-card" href="${l.url}" target="_blank" rel="noopener">
+                <div>
+                  <div class="ms-link-kicker">${l.kicker}</div>
+                  <div class="ms-link-title">${l.titulo}</div>
+                  <p class="ms-link-desc">${l.desc}</p>
+                </div>
+                <span class="ms-link-cta">Abrir portal ↗</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="ms-credits-card">
+          <h3>Créditos e Agradecimentos</h3>
+          <p>${active.creditos}</p>
+        </div>
+      `;
     } else {
       const q = msState.search.trim().toLowerCase();
       const volumes = active.volumes || [];

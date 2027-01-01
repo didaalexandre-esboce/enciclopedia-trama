@@ -125,17 +125,121 @@ window.MANUSCRITOS_ACHADOS = [
     id: "mar_morto",
     nome: "Manuscritos do Mar Morto",
     icone: "🏺",
-    status: "em_breve",
-    selo: "Em preparação · Próximo acervo",
+    status: "ativo",
+    tipo: "rolos",
+    selo: "Em estudo · Acervo de Qumran",
     local: "Cavernas de Qumran (Deserto da Judeia)",
     gmaps: "https://www.google.com/maps/search/?api=1&query=31.7414,35.4592",
-    instituicao: "Museu de Israel (Santuário do Livro) & Autoridade de Antiguidades de Israel",
+    instituicao: "Museu de Israel (Santuário do Livro) & Autoridade de Antiguidades de Israel (IAA)",
     periodo: "Descobertos a partir de 1947 · Textos do Séc. III a.C. ao Séc. I d.C.",
-    resumo: "Rolos em hebraico, aramaico e grego encontrados nas cavernas de Qumran, junto ao Mar Morto — incluindo o Grande Rolo de Isaías e centenas de textos bíblicos e comunitários que iluminam o judaísmo do período do Segundo Templo.",
-    linksOficiais: [
-      { kicker: "Acervo Oficial", titulo: "Leon Levy Dead Sea Scrolls Digital Library", desc: "Biblioteca digital oficial da Autoridade de Antiguidades de Israel com imagens em alta resolução.", url: "https://www.deadseascrolls.org.il/" },
-      { kicker: "Museu de Israel", titulo: "Digital Dead Sea Scrolls", desc: "Visualização interativa do Grande Rolo de Isaías e outros rolos principais.", url: "http://dss.collections.imj.org.il/" }
+    resumo: "Rolos em hebraico, aramaico e grego encontrados nas cavernas de Qumran, às margens do Mar Morto. Incluem os manuscritos bíblicos mais antigos já descobertos — como o Grande Rolo de Isaías — além de regras comunitárias, comentários proféticos e escritos apocalípticos do período do Segundo Templo.",
+    categorias: [
+      "Bíblico (Antigo Testamento)",
+      "Comunidade / Essênios",
+      "Apócrifo / Não Canônico"
     ],
-    creditos: "Espaço reservado na Enciclopédia Trama para catalogação dos Manuscritos do Mar Morto com créditos à Autoridade de Antiguidades de Israel (IAA) e ao Museu de Israel."
+    metricas: [
+      { label: "Rolos em Destaque", valor: "7" },
+      { label: "Cavernas Principais", valor: "1, 3 e 11" },
+      { label: "Datação dos Textos", valor: "Séc. II a.C. – I d.C." },
+      { label: "Portais Oficiais", valor: "Museu de Israel & IAA" }
+    ],
+    rolos: [
+      {
+        codigo: "1QIsaᵃ",
+        titulo: "Grande Rolo de Isaías",
+        cat: "Bíblico (Antigo Testamento)",
+        datacao: "~125 a.C.",
+        caverna: "Caverna 1",
+        resumo: "O manuscrito bíblico completo mais antigo e mais bem preservado do Mar Morto, contendo todos os 66 capítulos do livro do profeta Isaías em um rolo de 7,34 metros.",
+        urlOficial: "https://dss.collections.imj.org.il/isaiah",
+        fonteOficial: "Museu de Israel",
+        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
+        fonteSecundaria: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "11Q19 / 11QTa",
+        titulo: "Rolo do Templo",
+        cat: "Apócrifo / Não Canônico",
+        datacao: "~Séc. I a.C.",
+        caverna: "Caverna 11",
+        resumo: "O mais longo de todos os rolos encontrados em Qumran (mais de 8 metros), detalhando leis rituais, festas e a arquitetura de um Templo idealizado em Jerusalém.",
+        urlOficial: "https://dss.collections.imj.org.il/temple",
+        fonteOficial: "Museu de Israel",
+        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
+        fonteSecundaria: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "1QS",
+        titulo: "Regra da Comunidade",
+        cat: "Comunidade / Essênios",
+        datacao: "~100–75 a.C.",
+        caverna: "Caverna 1",
+        resumo: "Manual de disciplina, rituais de iniciação, pureza e vida comunitária que regia o cotidiano e a teologia da comunidade de Qumran.",
+        urlOficial: "https://dss.collections.imj.org.il/community",
+        fonteOficial: "Museu de Israel",
+        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
+        fonteSecundaria: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "1QM",
+        titulo: "Rolo da Guerra",
+        cat: "Comunidade / Essênios",
+        datacao: "~Séc. I a.C.",
+        caverna: "Caverna 1",
+        resumo: "Texto apocalíptico e litúrgico que descreve a batalha escatológica final entre os 'Filhos da Luz' e os 'Filhos das Trevas', com instruções militares e orações.",
+        urlOficial: "https://dss.collections.imj.org.il/war",
+        fonteOficial: "Museu de Israel",
+        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
+        fonteSecundaria: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "1QpHab",
+        titulo: "Comentário (Pesher) de Habacuque",
+        cat: "Bíblico (Antigo Testamento)",
+        datacao: "~Séc. I a.C.",
+        caverna: "Caverna 1",
+        resumo: "Comentário versículo a versículo dos dois primeiros capítulos de Habacuque, aplicando as profecias diretamente à história da comunidade e ao 'Mestre da Justiça'.",
+        urlOficial: "https://dss.collections.imj.org.il/habakkuk",
+        fonteOficial: "Museu de Israel",
+        urlSecundaria: "https://www.deadseascrolls.org.il/explore-the-archive",
+        fonteSecundaria: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "3Q15",
+        titulo: "Rolo de Cobre",
+        cat: "Comunidade / Essênios",
+        datacao: "~Séc. I d.C.",
+        caverna: "Caverna 3",
+        resumo: "Único manuscrito do Mar Morto gravado em lâminas de metal (cobre) em vez de pergaminho ou papiro, listando 64 esconderijos de tesouros em ouro e prata.",
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/3Q15-1",
+        fonteOficial: "Leon Levy (IAA)"
+      },
+      {
+        codigo: "11Q5 / 11QPsᵃ",
+        titulo: "Rolo de Salmos",
+        cat: "Bíblico (Antigo Testamento)",
+        datacao: "~Séc. I d.C.",
+        caverna: "Caverna 11",
+        resumo: "Preserva dezenas de salmos bíblicos conhecidos ao lado de composições adicionais e salmos em ordem distinta da tradição massorética padrão.",
+        urlOficial: "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q5-1",
+        fonteOficial: "Leon Levy (IAA)"
+      }
+    ],
+    linksOficiais: [
+      {
+        kicker: "Museu de Israel / Google",
+        titulo: "The Digital Dead Sea Scrolls",
+        desc: "Visualização interativa em altíssima resolução dos principais rolos do Santuário do Livro (Isaías, Templo, Comunidade, Guerra e Habacuque).",
+        url: "https://dss.collections.imj.org.il/"
+      },
+      {
+        kicker: "Autoridade de Antiguidades de Israel",
+        titulo: "The Leon Levy Dead Sea Scrolls Digital Library",
+        desc: "Biblioteca digital oficial da IAA com milhares de fragmentos, fotografias multiespectrais e fichas catalográficas completas.",
+        url: "https://www.deadseascrolls.org.il/"
+      }
+    ],
+    creditos: "Agradecimento e homenagem ao Museu de Israel (The Digital Dead Sea Scrolls — Santuário do Livro, em parceria com o Google) e à Autoridade de Antiguidades de Israel (The Leon Levy Dead Sea Scrolls Digital Library) pela conservação, pesquisa científica e disponibilização gratuita dos Manuscritos do Mar Morto para todo o mundo."
   }
 ];
