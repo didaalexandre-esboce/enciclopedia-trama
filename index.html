@@ -35,6 +35,7 @@
       <button class="btn-mode" data-view="mapas" id="tab-mapas">Documentos</button>
       <button class="btn-mode" data-view="historia" id="tab-historia">Mapas</button>
       <button class="btn-mode" data-view="manuscritos" id="tab-manuscritos">Manuscritos</button>
+      <button class="btn-mode" data-view="biblioteca" id="tab-biblioteca">Biblioteca</button>
     </nav>
   </header>
 
@@ -180,6 +181,9 @@
     <!-- VISÃO MANUSCRITOS E ACHADOS ARQUEOLÓGICOS -->
     <section class="manuscritos-view hidden" id="manuscritos-view"></section>
 
+    <!-- VISÃO BIBLIOTECA TRAMA (ESTANTE + LEITOR FOLHEÁVEL) -->
+    <section class="biblioteca-view hidden" id="biblioteca-view"></section>
+
     <!-- FICHA DETALHADA (Coluna Direita no Desktop / Gaveta Deslizante no Celular) -->
     <aside class="detail-panel hidden" id="detail-panel" aria-live="polite">
       <div class="sheet-handle" id="sheet-handle"></div>
@@ -209,6 +213,10 @@
     <button class="mob-btn" data-mob="manuscritos">
       <span>🏺</span>
       <small>Manuscritos</small>
+    </button>
+    <button class="mob-btn" data-mob="biblioteca">
+      <span>📚</span>
+      <small>Biblioteca</small>
     </button>
   </nav>
 
@@ -254,6 +262,7 @@
   <script src="./data/mapas_historicos.js"></script>
   <script src="./data/cartas_e_textos.js"></script>
   <script src="./data/manuscritos_achados.js"></script>
+  <script src="./data/biblioteca_trama.js"></script>
   <script src="./data/estudos_futuros.js"></script>
   <script src="./app.js"></script>
 </body>

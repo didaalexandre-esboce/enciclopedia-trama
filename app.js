@@ -2494,6 +2494,384 @@
     }
   }
 
+  // ===== VISÃO BIBLIOTECA TRAMA (ESTANTE + LEITOR FOLHEÁVEL) =====
+  const bibState = {
+    viewMode: 'estante', // 'estante' | 'lista'
+    search: '',
+    selectedBookId: null,
+    readingBookId: null,
+    pageIndex: 0, // 0 = Capa, 1..N = páginas
+    fontSize: 16
+  };
+
+  function exportBookPdf(book) {
+    const logoUrl = new URL('./assets/icons/icon-192.png', window.location.href).href;
+    const pagesHtml = (book.paginas || []).map((pg, idx) => `
+      <section class="print-page">
+        <img class="wm" src="${logoUrl}" alt="" />
+        <header class="pp-head">
+          <span>Biblioteca Trama · Domínio Público</span>
+          <span>${book.titulo}</span>
+        </header>
+        <h2>${pg.titulo}</h2>
+        ${pg.texto.map((p) => `<p>${p}</p>`).join('')}
+        <footer class="pp-foot">
+          <span>Enciclopédia Trama · Edição de Estudo Livre</span>
+          <span>Página ${idx + 1} de ${book.paginas.length}</span>
+        </footer>
+      </section>
+    `).join('');
+
+    const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>${book.titulo} — Biblioteca Trama</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    * { box-sizing: border-box; }
+    body { font-family: Georgia, "Times New Roman", serif; color: #222; margin: 0; background: #f6f3ec; }
+    .toolbar { position: sticky; top: 0; background: #58574B; color: #fff; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-family: -apple-system, sans-serif; font-size: 14px; z-index: 10; }
+    .toolbar button { background: #F6EFA4; color: #262522; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .print-cover, .print-page { position: relative; max-width: 760px; margin: 20px auto; background: #fffdf8; border: 1px solid #e4dec9; padding: 48px 54px; min-height: 920px; display: flex; flex-direction: column; overflow: hidden; page-break-after: always; }
+    .print-cover { justify-content: center; align-items: center; text-align: center; border-left: 14px solid ${book.cor || '#58574B'}; }
+    .cover-logo { width: 92px; height: 92px; border-radius: 18px; margin-bottom: 18px; }
+    .cover-kicker { font-family: -apple-system, sans-serif; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #7a7465; margin-bottom: 12px; }
+    .print-cover h1 { font-size: 30px; margin: 0 0 12px; color: #1f1e1b; }
+    .cover-author { font-size: 17px; color: #58574B; margin-bottom: 8px; }
+    .cover-meta { font-family: -apple-system, sans-serif; font-size: 13px; color: #777; margin-bottom: 24px; }
+    .cover-resumo { max-width: 540px; font-size: 15px; line-height: 1.7; color: #3a3832; margin-bottom: 32px; }
+    .cover-pd { font-family: -apple-system, sans-serif; font-size: 12px; color: #5f5d57; border-top: 1px solid #e4dec9; padding-top: 14px; max-width: 520px; }
+    .wm { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 320px; opacity: 0.055; pointer-events: none; z-index: 0; }
+    .print-page > *:not(.wm) { position: relative; z-index: 1; }
+    .pp-head { display: flex; justify-content: space-between; font-family: -apple-system, sans-serif; font-size: 11px; color: #8a8475; border-bottom: 1px solid #ebe5d5; padding-bottom: 8px; margin-bottom: 24px; }
+    .print-page h2 { font-size: 21px; margin: 0 0 18px; color: #262522; }
+    .print-page p { font-size: 16px; line-height: 1.85; margin: 0 0 16px; text-align: justify; }
+    .pp-foot { margin-top: auto; display: flex; justify-content: space-between; font-family: -apple-system, sans-serif; font-size: 11px; color: #8a8475; border-top: 1px solid #ebe5d5; padding-top: 10px; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .print-cover, .print-page { margin: 0; border: none; box-shadow: none; max-width: none; min-height: 255mm; padding: 12mm 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>📚 Biblioteca Trama — Pronto para Salvar em PDF ou Imprimir</span>
+    <button onclick="window.print()">Salvar PDF / Imprimir</button>
+  </div>
+  <section class="print-cover">
+    <img class="cover-logo" src="${logoUrl}" alt="Logo Enciclopédia Trama" />
+    <div class="cover-kicker">Biblioteca Trama · Edição de Estudo</div>
+    <h1>${book.titulo}</h1>
+    <div class="cover-author">${book.autor}</div>
+    <div class="cover-meta">${book.ano} · ${book.origem}</div>
+    <p class="cover-resumo">${book.resumo}</p>
+    <div class="cover-pd">
+      <strong>Domínio Público:</strong> Obra histórica livre para leitura, estudo e distribuição.<br/>
+      Fonte de referência: ${book.fonteNome} (${book.fonteUrl})
+    </div>
+  </section>
+  ${pagesHtml}
+</body>
+</html>`;
+
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+  }
+
+  function renderBibliotecaView() {
+    const container = document.getElementById('biblioteca-view');
+    if (!container) return;
+    const data = window.BIBLIOTECA_TRAMA;
+    if (!data) {
+      container.innerHTML = '<div class="bib-wrap"><p>Acervo da Biblioteca não carregado.</p></div>';
+      return;
+    }
+
+    const livros = data.livros || [];
+
+    // MODO LEITOR FOLHEÁVEL
+    if (bibState.readingBookId) {
+      const book = livros.find((b) => b.id === bibState.readingBookId);
+      if (book) {
+        const totalSlides = 1 + (book.paginas ? book.paginas.length : 0); // 0 = Capa
+        const idx = Math.max(0, Math.min(bibState.pageIndex, totalSlides - 1));
+        bibState.pageIndex = idx;
+
+        let sheetHtml = '';
+        if (idx === 0) {
+          sheetHtml = `
+            <div class="bib-book-cover" style="--book-color: ${book.cor}">
+              <img class="bib-cover-logo" src="./assets/icons/icon-192.png" alt="Enciclopédia Trama" />
+              <div class="bib-cover-kicker">Biblioteca Trama · Edição de Estudo</div>
+              <h2 class="bib-cover-title">${book.titulo}</h2>
+              <div class="bib-cover-author">${book.autor}</div>
+              <div class="bib-cover-meta">${book.ano} · ${book.origem}</div>
+              <p class="bib-cover-resumo">${book.resumo}</p>
+              <div class="bib-cover-pd">📖 Texto em Domínio Público · Clique em <strong>Próxima página →</strong> para começar a leitura</div>
+            </div>
+          `;
+        } else {
+          const pg = book.paginas[idx - 1];
+          sheetHtml = `
+            <div class="bib-book-page" style="font-size:${bibState.fontSize}px">
+              <img class="bib-watermark" src="./assets/icons/icon-192.png" alt="" aria-hidden="true" />
+              <div class="bib-page-header">
+                <span>Biblioteca Trama · Domínio Público</span>
+                <span>${book.tituloLombada}</span>
+              </div>
+              <h3 class="bib-page-title">${pg.titulo}</h3>
+              <div class="bib-page-body">
+                ${pg.texto.map((p) => `<p>${p}</p>`).join('')}
+              </div>
+              <div class="bib-page-footer">
+                <span>Enciclopédia Trama</span>
+                <span>Página ${idx} de ${book.paginas.length}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const pct = Math.round(((idx + 1) / totalSlides) * 100);
+        container.innerHTML = `
+          <div class="bib-reader-shell">
+            <div class="bib-reader-bar">
+              <button type="button" class="bib-rbtn" id="bib-back-shelf">← Voltar à Estante</button>
+              <div class="bib-reader-title">${book.tituloLombada} · <span>${idx === 0 ? 'Capa' : `Pág. ${idx}/${book.paginas.length}`}</span></div>
+              <div class="bib-reader-tools">
+                <button type="button" class="bib-rbtn" id="bib-font-dec" title="Diminuir fonte">A−</button>
+                <button type="button" class="bib-rbtn" id="bib-font-inc" title="Aumentar fonte">A+</button>
+                <button type="button" class="bib-rbtn bib-rbtn-accent" id="bib-download-pdf">⬇ Baixar PDF</button>
+              </div>
+            </div>
+            <div class="bib-progress"><div class="bib-progress-fill" style="width:${pct}%"></div></div>
+            <div class="bib-reader-stage">
+              <button type="button" class="bib-turn-btn bib-turn-prev" id="bib-prev-page" ${idx === 0 ? 'disabled' : ''} aria-label="Página anterior">‹</button>
+              <div class="bib-sheet-frame">${sheetHtml}</div>
+              <button type="button" class="bib-turn-btn bib-turn-next" id="bib-next-page" ${idx >= totalSlides - 1 ? 'disabled' : ''} aria-label="Próxima página">›</button>
+            </div>
+            <div class="bib-reader-bottom">
+              <button type="button" class="bib-rbtn" id="bib-prev-mob" ${idx === 0 ? 'disabled' : ''}>← Anterior</button>
+              <span class="bib-page-indicator">${idx === 0 ? 'Capa' : `Página ${idx} de ${book.paginas.length}`}</span>
+              <button type="button" class="bib-rbtn bib-rbtn-accent" id="bib-next-mob" ${idx >= totalSlides - 1 ? 'disabled' : ''}>Próxima →</button>
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#bib-back-shelf').addEventListener('click', () => {
+          bibState.readingBookId = null;
+          renderBibliotecaView();
+        });
+        const goPrev = () => { if (bibState.pageIndex > 0) { bibState.pageIndex--; renderBibliotecaView(); } };
+        const goNext = () => { if (bibState.pageIndex < totalSlides - 1) { bibState.pageIndex++; renderBibliotecaView(); } };
+        container.querySelector('#bib-prev-page').addEventListener('click', goPrev);
+        container.querySelector('#bib-next-page').addEventListener('click', goNext);
+        container.querySelector('#bib-prev-mob').addEventListener('click', goPrev);
+        container.querySelector('#bib-next-mob').addEventListener('click', goNext);
+        container.querySelector('#bib-font-dec').addEventListener('click', () => {
+          bibState.fontSize = Math.max(13, bibState.fontSize - 1);
+          renderBibliotecaView();
+        });
+        container.querySelector('#bib-font-inc').addEventListener('click', () => {
+          bibState.fontSize = Math.min(22, bibState.fontSize + 1);
+          renderBibliotecaView();
+        });
+        container.querySelector('#bib-download-pdf').addEventListener('click', () => exportBookPdf(book));
+        return;
+      }
+    }
+
+    // MODO ESTANTE / LISTA
+    const q = bibState.search.trim().toLowerCase();
+    const filtered = livros.filter((b) => !q || (
+      b.titulo.toLowerCase().includes(q) ||
+      b.autor.toLowerCase().includes(q) ||
+      b.ano.toLowerCase().includes(q) ||
+      b.resumo.toLowerCase().includes(q)
+    ));
+
+    const selectedBook = livros.find((b) => b.id === bibState.selectedBookId) || null;
+
+    const shelvesHtml = (data.prateleiras || []).map((prat) => {
+      const booksInShelf = filtered.filter((b) => b.prateleira === prat.id);
+      if (!booksInShelf.length) return '';
+
+      if (bibState.viewMode === 'lista') {
+        return `
+          <div class="bib-shelf-section">
+            <div class="bib-shelf-header">
+              <h3>${prat.placa}</h3>
+              <p>${prat.subtitulo}</p>
+            </div>
+            <div class="bib-list-grid">
+              ${booksInShelf.map((b) => `
+                <div class="bib-list-card" style="border-left: 5px solid ${b.cor}">
+                  <div class="bib-list-top">
+                    <span class="bib-list-year">${b.ano}</span>
+                    <span class="bib-list-pages">${b.paginas.length} págs.</span>
+                  </div>
+                  <h4>${b.titulo}</h4>
+                  <div class="bib-list-author">${b.autor}</div>
+                  <p>${b.resumo}</p>
+                  <div class="bib-list-actions">
+                    <button type="button" class="ms-btn-primary" data-bib-read="${b.id}">📖 Ler e Folhear</button>
+                    <button type="button" class="ms-btn-secondary" data-bib-pdf="${b.id}">⬇ PDF</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bib-wood-unit">
+          <div class="bib-books-row">
+            ${booksInShelf.map((b) => `
+              <button
+                type="button"
+                class="bib-spine bib-h-${b.altura} bib-w-${b.espessura} ${selectedBook && selectedBook.id === b.id ? 'selected' : ''}"
+                style="--book-color: ${b.cor}"
+                data-bib-select="${b.id}"
+                title="${b.titulo} (${b.ano})"
+              >
+                <span class="bib-spine-band"></span>
+                <span class="bib-spine-title">${b.tituloLombada}</span>
+                <span class="bib-spine-year">${b.ano.replace('~', '').replace(' d.C.', '')}</span>
+                <span class="bib-spine-band"></span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="bib-wood-plank">
+            <span class="bib-brass-plate">${prat.placa}</span>
+          </div>
+          <div class="bib-shelf-caption">${prat.subtitulo}</div>
+        </div>
+      `;
+    }).filter(Boolean).join('') || '<div class="ms-empty">Nenhum livro encontrado para essa busca.</div>';
+
+    const previewHtml = selectedBook ? `
+      <div class="bib-preview-overlay" id="bib-preview-overlay">
+        <div class="bib-preview-card" role="dialog" aria-modal="true">
+          <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+          <div class="bib-preview-grid">
+            <div class="bib-mini-cover" style="--book-color: ${selectedBook.cor}">
+              <img src="./assets/icons/icon-192.png" alt="Trama" />
+              <small>BIBLIOTECA TRAMA</small>
+              <strong>${selectedBook.tituloLombada}</strong>
+              <span>${selectedBook.ano}</span>
+            </div>
+            <div class="bib-preview-info">
+              <div class="ms-pill ms-pill-amber">Domínio Público · ${selectedBook.paginas.length} páginas</div>
+              <h3>${selectedBook.titulo}</h3>
+              <div class="bib-preview-meta"><strong>${selectedBook.autor}</strong> · ${selectedBook.ano} · ${selectedBook.origem}</div>
+              <p>${selectedBook.resumo}</p>
+              <div class="bib-preview-actions">
+                <button type="button" class="ms-btn-primary" data-bib-read="${selectedBook.id}">📖 Abrir e Folhear Livro</button>
+                <button type="button" class="ms-btn-secondary" data-bib-pdf="${selectedBook.id}">⬇ Baixar / Salvar PDF</button>
+                <a class="ms-btn-secondary" href="${selectedBook.fonteUrl}" target="_blank" rel="noopener">Fonte Original ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ` : '';
+
+    container.innerHTML = `
+      <div class="bib-wrap">
+        <div class="ms-hero-card bib-hero">
+          <div class="bib-hero-top">
+            <img class="bib-hero-logo" src="./assets/icons/icon-192.png" alt="Logo Trama" />
+            <div>
+              <div class="ms-pill ms-pill-amber">Piloto · ${livros.length} obras em Domínio Público</div>
+              <h2 class="ms-title">${data.titulo}</h2>
+            </div>
+          </div>
+          <p class="ms-lead">${data.subtitulo}</p>
+          <div class="bib-toolbar">
+            <div class="bib-mode-switch">
+              <button type="button" class="ms-filter-btn ${bibState.viewMode === 'estante' ? 'active' : ''}" data-bib-mode="estante">🪵 Estante de Livros</button>
+              <button type="button" class="ms-filter-btn ${bibState.viewMode === 'lista' ? 'active' : ''}" data-bib-mode="lista">📑 Lista Detalhada</button>
+            </div>
+            <input type="search" id="bib-search-input" class="ms-search" placeholder="Buscar Clemente, Didaquê, Josefo, Plínio..." value="${bibState.search.replace(/"/g, '&quot;')}" />
+          </div>
+        </div>
+
+        <div class="bib-shelves-container">${shelvesHtml}</div>
+
+        <div class="ms-credits-card">
+          <h3>Domínio Público &amp; Créditos da Biblioteca</h3>
+          <p>${data.creditos}</p>
+        </div>
+      </div>
+      ${previewHtml}
+    `;
+
+    container.querySelectorAll('[data-bib-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bibState.viewMode = btn.dataset.bibMode;
+        renderBibliotecaView();
+      });
+    });
+
+    const sInput = container.querySelector('#bib-search-input');
+    if (sInput) {
+      sInput.addEventListener('input', (e) => {
+        const pos = e.target.selectionStart;
+        bibState.search = e.target.value;
+        renderBibliotecaView();
+        const next = container.querySelector('#bib-search-input');
+        if (next) {
+          next.focus();
+          next.setSelectionRange(pos, pos);
+        }
+      });
+    }
+
+    container.querySelectorAll('[data-bib-select]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bibState.selectedBookId = btn.dataset.bibSelect;
+        renderBibliotecaView();
+      });
+    });
+
+    container.querySelectorAll('[data-bib-read]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bibState.readingBookId = btn.dataset.bibRead;
+        bibState.selectedBookId = null;
+        bibState.pageIndex = 0;
+        renderBibliotecaView();
+      });
+    });
+
+    container.querySelectorAll('[data-bib-pdf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const b = livros.find((x) => x.id === btn.dataset.bibPdf);
+        if (b) exportBookPdf(b);
+      });
+    });
+
+    const closePrev = container.querySelector('#bib-preview-close');
+    const overlayPrev = container.querySelector('#bib-preview-overlay');
+    if (closePrev && overlayPrev) {
+      closePrev.addEventListener('click', () => {
+        bibState.selectedBookId = null;
+        renderBibliotecaView();
+      });
+      overlayPrev.addEventListener('click', (e) => {
+        if (e.target === overlayPrev) {
+          bibState.selectedBookId = null;
+          renderBibliotecaView();
+        }
+      });
+    }
+  }
+
   // ===== TROCA DE MODOS =====
   function switchView(mode) {
     state.view = mode;
@@ -2503,6 +2881,7 @@
     const mapasView = document.getElementById('mapas-view');
     const historiaView = document.getElementById('historia-view');
     const manuscritosView = document.getElementById('manuscritos-view');
+    const bibliotecaView = document.getElementById('biblioteca-view');
     const filterBar = document.querySelector('.filter-bar');
 
     mapSec.classList.add('hidden');
@@ -2511,6 +2890,7 @@
     mapasView.classList.add('hidden');
     if (historiaView) historiaView.classList.add('hidden');
     if (manuscritosView) manuscritosView.classList.add('hidden');
+    if (bibliotecaView) bibliotecaView.classList.add('hidden');
     filterBar.classList.remove('hidden');
 
     if (mode !== 'historia') stopHistoriaPlay();
@@ -2537,6 +2917,12 @@
       filterBar.classList.add('hidden');
       if (manuscritosView) manuscritosView.classList.remove('hidden');
       renderManuscritosView();
+    } else if (mode === 'biblioteca') {
+      stopJourney();
+      closeDetail();
+      filterBar.classList.add('hidden');
+      if (bibliotecaView) bibliotecaView.classList.remove('hidden');
+      renderBibliotecaView();
     } else {
       mapSec.classList.remove('hidden');
       sidebar.classList.remove('hidden');
@@ -2565,6 +2951,8 @@
       switchView('historia');
     } else if (tab === 'manuscritos') {
       switchView('manuscritos');
+    } else if (tab === 'biblioteca') {
+      switchView('biblioteca');
     } else {
       switchView('mapa');
     }
