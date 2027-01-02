@@ -1688,12 +1688,12 @@
       "altura": "alta",
       "espessura": "grosso",
       "resumo": "O manuscrito bíblico completo mais antigo e mais bem preservado do Mar Morto, contendo todos os 66 capítulos do livro do profeta Isaías em um rolo de 7,34 metros.",
-      "urlOficial": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QIsaa-1",
-      "fonteOficial": "Leon Levy (IAA)",
-      "urlSecundaria": "http://dss.collections.imj.org.il/isaiah",
-      "fonteSecundaria": "Museu de Israel",
-      "fonteNome": "Leon Levy (IAA)",
-      "fonteUrl": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QIsaa-1"
+      "urlOficial": "http://dss.collections.imj.org.il/isaiah",
+      "fonteOficial": "Museu de Israel",
+      "urlSecundaria": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QIsaa-1",
+      "fonteSecundaria": "Leon Levy (IAA)",
+      "fonteNome": "Museu de Israel",
+      "fonteUrl": "http://dss.collections.imj.org.il/isaiah"
     },
     {
       "id": "dss-2",
@@ -1711,12 +1711,12 @@
       "altura": "alta",
       "espessura": "grosso",
       "resumo": "O mais longo de todos os rolos encontrados em Qumran (mais de 8 metros), detalhando leis rituais, festas e a arquitetura de um Templo idealizado em Jerusalém.",
-      "urlOficial": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q19-1",
-      "fonteOficial": "Leon Levy (IAA)",
-      "urlSecundaria": "http://dss.collections.imj.org.il/temple",
-      "fonteSecundaria": "Museu de Israel",
-      "fonteNome": "Leon Levy (IAA)",
-      "fonteUrl": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q19-1"
+      "urlOficial": "http://dss.collections.imj.org.il/temple",
+      "fonteOficial": "Museu de Israel",
+      "urlSecundaria": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/11Q19-1",
+      "fonteSecundaria": "Leon Levy (IAA)",
+      "fonteNome": "Museu de Israel",
+      "fonteUrl": "http://dss.collections.imj.org.il/temple"
     },
     {
       "id": "dss-3",
@@ -1734,12 +1734,12 @@
       "altura": "media",
       "espessura": "medio",
       "resumo": "Manual de disciplina, rituais de iniciação, pureza e vida comunitária que regia o cotidiano e a teologia da comunidade de Qumran.",
-      "urlOficial": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QS-1",
-      "fonteOficial": "Leon Levy (IAA)",
-      "urlSecundaria": "http://dss.collections.imj.org.il/community",
-      "fonteSecundaria": "Museu de Israel",
-      "fonteNome": "Leon Levy (IAA)",
-      "fonteUrl": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QS-1"
+      "urlOficial": "http://dss.collections.imj.org.il/community",
+      "fonteOficial": "Museu de Israel",
+      "urlSecundaria": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QS-1",
+      "fonteSecundaria": "Leon Levy (IAA)",
+      "fonteNome": "Museu de Israel",
+      "fonteUrl": "http://dss.collections.imj.org.il/community"
     },
     {
       "id": "dss-4",
@@ -1757,12 +1757,12 @@
       "altura": "media",
       "espessura": "medio",
       "resumo": "Texto apocalíptico e litúrgico que descreve a batalha escatológica final entre os 'Filhos da Luz' e os 'Filhos das Trevas', com instruções militares e orações.",
-      "urlOficial": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QM-1",
-      "fonteOficial": "Leon Levy (IAA)",
-      "urlSecundaria": "http://dss.collections.imj.org.il/war",
-      "fonteSecundaria": "Museu de Israel",
-      "fonteNome": "Leon Levy (IAA)",
-      "fonteUrl": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QM-1"
+      "urlOficial": "http://dss.collections.imj.org.il/war",
+      "fonteOficial": "Museu de Israel",
+      "urlSecundaria": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QM-1",
+      "fonteSecundaria": "Leon Levy (IAA)",
+      "fonteNome": "Museu de Israel",
+      "fonteUrl": "http://dss.collections.imj.org.il/war"
     },
     {
       "id": "dss-5",
@@ -1780,12 +1780,12 @@
       "altura": "media",
       "espessura": "fino",
       "resumo": "Comentário versículo a versículo dos dois primeiros capítulos de Habacuque, aplicando as profecias diretamente à história da comunidade e ao 'Mestre da Justiça'.",
-      "urlOficial": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QpHab-1",
-      "fonteOficial": "Leon Levy (IAA)",
-      "urlSecundaria": "http://dss.collections.imj.org.il/habakkuk",
-      "fonteSecundaria": "Museu de Israel",
-      "fonteNome": "Leon Levy (IAA)",
-      "fonteUrl": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QpHab-1"
+      "urlOficial": "http://dss.collections.imj.org.il/habakkuk",
+      "fonteOficial": "Museu de Israel",
+      "urlSecundaria": "https://www.deadseascrolls.org.il/explore-the-archive/manuscript/1QpHab-1",
+      "fonteSecundaria": "Leon Levy (IAA)",
+      "fonteNome": "Museu de Israel",
+      "fonteUrl": "http://dss.collections.imj.org.il/habakkuk"
     },
     {
       "id": "dss-6",
