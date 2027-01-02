@@ -2955,9 +2955,13 @@ body {
 .bib-h-media { height: 174px; }
 .bib-h-baixa { height: 152px; }
 
+.bib-w-extra-grosso { width: 78px; }
 .bib-w-grosso { width: 64px; }
 .bib-w-medio { width: 52px; }
 .bib-w-fino { width: 42px; }
+.bib-w-extra-fino { width: 32px; padding: 10px 3px; }
+.bib-w-extra-fino .bib-spine-title { font-size: 0.68rem; }
+.bib-w-extra-fino .bib-spine-year { font-size: 0.54rem; }
 
 .bib-spine-band {
   width: 78%;
