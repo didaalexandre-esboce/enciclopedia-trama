@@ -32,9 +32,7 @@
     <nav class="desktop-tabs" aria-label="Modos de visualização">
       <button class="btn-mode active" data-view="mapa">Home</button>
       <button class="btn-mode" data-view="bastao" id="tab-secondary">Sucessão</button>
-      <button class="btn-mode" data-view="mapas" id="tab-mapas">Documentos</button>
       <button class="btn-mode" data-view="historia" id="tab-historia">Mapas</button>
-      <button class="btn-mode" data-view="manuscritos" id="tab-manuscritos">Manuscritos</button>
       <button class="btn-mode" data-view="biblioteca" id="tab-biblioteca">Biblioteca</button>
     </nav>
   </header>
@@ -111,7 +109,10 @@
       <aside class="mapas-left" id="mapas-left"></aside>
       <div class="mapas-stage" id="mapas-stage">
         <div class="mapas-toolbar">
-          <strong id="mapas-current-title">Documentos Históricos</strong>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <button type="button" class="bib-rbtn" id="mapas-back-bib">← Biblioteca</button>
+            <strong id="mapas-current-title">Documentos Históricos</strong>
+          </div>
           <div class="mapas-zoom-btns">
             <button type="button" id="mz-out" title="Diminuir zoom">−</button>
             <span id="mz-level">100%</span>
@@ -196,23 +197,15 @@
   <nav class="mobile-nav" aria-label="Navegação no celular">
     <button class="mob-btn active" data-mob="lista">
       <span>📋</span>
-      <small>Lista</small>
+      <small>Home</small>
     </button>
     <button class="mob-btn" data-mob="bastao" id="mob-secondary">
       <span>🤝</span>
       <small>Sucessão</small>
     </button>
-    <button class="mob-btn" data-mob="mapas">
-      <span>📜</span>
-      <small>Documentos</small>
-    </button>
     <button class="mob-btn" data-mob="historia">
       <span>🗺️</span>
       <small>Mapas</small>
-    </button>
-    <button class="mob-btn" data-mob="manuscritos">
-      <span>🏺</span>
-      <small>Manuscritos</small>
     </button>
     <button class="mob-btn" data-mob="biblioteca">
       <span>📚</span>

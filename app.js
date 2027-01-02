@@ -2494,15 +2494,34 @@
     }
   }
 
-  // ===== VISÃO BIBLIOTECA TRAMA (ESTANTE + LEITOR FOLHEÁVEL) =====
+  // ===== VISÃO BIBLIOTECA TRAMA (ESTANTE + LEITOR FOLHEÁVEL + MANUSCRITOS) =====
   const bibState = {
     viewMode: 'estante', // 'estante' | 'lista'
     search: '',
     selectedBookId: null,
     readingBookId: null,
     pageIndex: 0, // 0 = Capa, 1..N = páginas
-    fontSize: 16
+    fontSize: 16,
+    dataCache: null,
+    loadingJson: false
   };
+
+  function getBibliotecaData() {
+    if (bibState.dataCache) return bibState.dataCache;
+    if (!bibState.loadingJson && window.location.protocol !== 'file:') {
+      bibState.loadingJson = true;
+      fetch('./data/biblioteca_trama.json')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((json) => {
+          if (json && json.prateleiras) {
+            bibState.dataCache = json;
+            if (state.view === 'biblioteca') renderBibliotecaView();
+          }
+        })
+        .catch(() => {});
+    }
+    return window.BIBLIOTECA_TRAMA || null;
+  }
 
   function exportBookPdf(book) {
     const logoUrl = new URL('./assets/icons/icon-192.png', window.location.href).href;
@@ -2587,10 +2606,16 @@
   function renderBibliotecaView() {
     const container = document.getElementById('biblioteca-view');
     if (!container) return;
-    const data = window.BIBLIOTECA_TRAMA;
+    const data = getBibliotecaData();
     if (!data) {
       container.innerHTML = '<div class="bib-wrap"><p>Acervo da Biblioteca não carregado.</p></div>';
       return;
+    }
+
+    const backBibBtn = document.getElementById('mapas-back-bib');
+    if (backBibBtn && !backBibBtn.dataset.bound) {
+      backBibBtn.dataset.bound = '1';
+      backBibBtn.addEventListener('click', () => switchView('biblioteca'));
     }
 
     const livros = data.livros || [];
@@ -2688,14 +2713,52 @@
 
     // MODO ESTANTE / LISTA
     const q = bibState.search.trim().toLowerCase();
-    const filtered = livros.filter((b) => !q || (
-      b.titulo.toLowerCase().includes(q) ||
-      b.autor.toLowerCase().includes(q) ||
-      b.ano.toLowerCase().includes(q) ||
-      b.resumo.toLowerCase().includes(q)
-    ));
+    const filtered = livros.filter((b) => {
+      if (!q) return true;
+      const inBasic = (
+        (b.titulo || '').toLowerCase().includes(q) ||
+        (b.autor || '').toLowerCase().includes(q) ||
+        (b.ano || '').toLowerCase().includes(q) ||
+        (b.codigo || '').toLowerCase().includes(q) ||
+        (b.faixa || '').toLowerCase().includes(q) ||
+        (b.resumo || '').toLowerCase().includes(q)
+      );
+      if (inBasic) return true;
+      if (b.destaques && b.destaques.length) {
+        return b.destaques.some((d) =>
+          (d.poxy || '').toLowerCase().includes(q) ||
+          (d.texto || '').toLowerCase().includes(q) ||
+          (d.resumo || '').toLowerCase().includes(q)
+        );
+      }
+      return false;
+    });
 
     const selectedBook = livros.find((b) => b.id === bibState.selectedBookId) || null;
+
+    const itemBadge = (b) => {
+      if (b.tipo === 'oxirrinco_vol') return `${(b.destaques || []).length} destaques`;
+      if (b.tipo === 'oxirrinco_projeto') return 'UKRI6263';
+      if (b.tipo === 'mar_morto_rolo') return b.codigo || b.caverna;
+      if (b.tipo === 'atlas_documentos') return 'Zoom HD';
+      return `${(b.paginas || []).length} págs.`;
+    };
+
+    const listActions = (b) => {
+      if (b.tipo === 'oxirrinco_vol' || b.tipo === 'oxirrinco_projeto') {
+        return `<button type="button" class="ms-btn-primary" data-bib-select="${b.id}">📜 Ver Fragmentos</button>
+                <a class="ms-btn-secondary" href="${b.fonteUrl}" target="_blank" rel="noopener">Abrir ↗</a>`;
+      }
+      if (b.tipo === 'mar_morto_rolo') {
+        return `<a class="ms-btn-primary" href="${b.urlOficial}" target="_blank" rel="noopener">Abrir rolo oficial ↗</a>
+                ${b.urlSecundaria ? `<a class="ms-btn-secondary" href="${b.urlSecundaria}" target="_blank" rel="noopener">${b.fonteSecundaria} ↗</a>` : ''}`;
+      }
+      if (b.tipo === 'atlas_documentos') {
+        return `<button type="button" class="ms-btn-primary" data-bib-atlas="1">🗺️ Abrir Mesa HD</button>`;
+      }
+      return `<button type="button" class="ms-btn-primary" data-bib-read="${b.id}">📖 Ler e Folhear</button>
+              <button type="button" class="ms-btn-secondary" data-bib-pdf="${b.id}">⬇ PDF</button>`;
+    };
 
     const shelvesHtml = (data.prateleiras || []).map((prat) => {
       const booksInShelf = filtered.filter((b) => b.prateleira === prat.id);
@@ -2713,15 +2776,12 @@
                 <div class="bib-list-card" style="border-left: 5px solid ${b.cor}">
                   <div class="bib-list-top">
                     <span class="bib-list-year">${b.ano}</span>
-                    <span class="bib-list-pages">${b.paginas.length} págs.</span>
+                    <span class="bib-list-pages">${itemBadge(b)}</span>
                   </div>
                   <h4>${b.titulo}</h4>
                   <div class="bib-list-author">${b.autor}</div>
                   <p>${b.resumo}</p>
-                  <div class="bib-list-actions">
-                    <button type="button" class="ms-btn-primary" data-bib-read="${b.id}">📖 Ler e Folhear</button>
-                    <button type="button" class="ms-btn-secondary" data-bib-pdf="${b.id}">⬇ PDF</button>
-                  </div>
+                  <div class="bib-list-actions">${listActions(b)}</div>
                 </div>
               `).join('')}
             </div>
@@ -2742,7 +2802,7 @@
               >
                 <span class="bib-spine-band"></span>
                 <span class="bib-spine-title">${b.tituloLombada}</span>
-                <span class="bib-spine-year">${b.ano.replace('~', '').replace(' d.C.', '')}</span>
+                <span class="bib-spine-year">${(b.ano || '').replace('~', '').replace(' d.C.', '')}</span>
                 <span class="bib-spine-band"></span>
               </button>
             `).join('')}
@@ -2753,34 +2813,144 @@
           <div class="bib-shelf-caption">${prat.subtitulo}</div>
         </div>
       `;
-    }).filter(Boolean).join('') || '<div class="ms-empty">Nenhum livro encontrado para essa busca.</div>';
+    }).filter(Boolean).join('') || '<div class="ms-empty">Nenhum livro ou manuscrito encontrado para essa busca.</div>';
 
-    const previewHtml = selectedBook ? `
-      <div class="bib-preview-overlay" id="bib-preview-overlay">
-        <div class="bib-preview-card" role="dialog" aria-modal="true">
-          <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
-          <div class="bib-preview-grid">
-            <div class="bib-mini-cover" style="--book-color: ${selectedBook.cor}">
-              <img src="./assets/icons/icon-192.png" alt="Trama" />
-              <small>BIBLIOTECA TRAMA</small>
-              <strong>${selectedBook.tituloLombada}</strong>
-              <span>${selectedBook.ano}</span>
+    let previewHtml = '';
+    if (selectedBook) {
+      if (selectedBook.tipo === 'oxirrinco_vol') {
+        const fragsHtml = (selectedBook.destaques || []).map((d) => {
+          const archivePageUrl = `https://archive.org/details/${selectedBook.ident}/page/n${Math.max(0, (d.pg || 1) - 1)}/mode/2up`;
+          const papyriUrl = `https://papyri.info/search?STRING=P.Oxy.+${d.num}`;
+          return `
+            <div class="bib-oxi-item">
+              <div class="bib-oxi-item-top">
+                <strong>${d.poxy}</strong> · <span>${d.texto}</span>
+                <small>${d.sec}</small>
+              </div>
+              <p>${d.resumo}</p>
+              <div class="bib-oxi-item-links">
+                <a class="ms-btn-primary" href="${archivePageUrl}" target="_blank" rel="noopener">Ler na pág. ${d.pg} ↗</a>
+                <a class="ms-btn-secondary" href="${papyriUrl}" target="_blank" rel="noopener">Papyri.info ↗</a>
+              </div>
             </div>
-            <div class="bib-preview-info">
-              <div class="ms-pill ms-pill-amber">Domínio Público · ${selectedBook.paginas.length} páginas</div>
-              <h3>${selectedBook.titulo}</h3>
-              <div class="bib-preview-meta"><strong>${selectedBook.autor}</strong> · ${selectedBook.ano} · ${selectedBook.origem}</div>
-              <p>${selectedBook.resumo}</p>
-              <div class="bib-preview-actions">
-                <button type="button" class="ms-btn-primary" data-bib-read="${selectedBook.id}">📖 Abrir e Folhear Livro</button>
-                <button type="button" class="ms-btn-secondary" data-bib-pdf="${selectedBook.id}">⬇ Baixar / Salvar PDF</button>
-                <a class="ms-btn-secondary" href="${selectedBook.fonteUrl}" target="_blank" rel="noopener">Fonte Original ↗</a>
+          `;
+        }).join('');
+
+        previewHtml = `
+          <div class="bib-preview-overlay" id="bib-preview-overlay">
+            <div class="bib-preview-card bib-preview-wide" role="dialog" aria-modal="true">
+              <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+              <div class="ms-pill ms-pill-amber">Papiros de Oxirrinco · Domínio Público · ${selectedBook.paginasTotal} págs.</div>
+              <h3 style="font-family:'Cinzel',serif;margin-bottom:4px;">${selectedBook.titulo}</h3>
+              <div class="bib-preview-meta"><strong>${selectedBook.autor}</strong> · ${selectedBook.ano} · ${selectedBook.faixa}</div>
+              <div class="bib-oxi-list">${fragsHtml}</div>
+              <div class="bib-preview-actions" style="margin-top:14px;">
+                <a class="ms-btn-primary" href="${selectedBook.fonteUrl}" target="_blank" rel="noopener">Abrir Volume Completo no Archive.org ↗</a>
+                <a class="ms-btn-secondary" href="https://oxyrhynchus.site.ox.ac.uk/images" target="_blank" rel="noopener">Imagens de Oxford ↗</a>
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    ` : '';
+        `;
+      } else if (selectedBook.tipo === 'oxirrinco_projeto') {
+        const pn = selectedBook.projetoNovo;
+        previewHtml = `
+          <div class="bib-preview-overlay" id="bib-preview-overlay">
+            <div class="bib-preview-card bib-preview-wide" role="dialog" aria-modal="true">
+              <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+              <div class="ms-pill ms-pill-blue">${pn.status}</div>
+              <h3 style="font-family:'Cinzel',serif;margin-bottom:6px;">${pn.titulo}</h3>
+              <p style="font-size:0.9rem;color:var(--text-dark);line-height:1.6;">${pn.descricao}</p>
+              <div class="ms-pstats">
+                ${pn.stats.map((s) => `<div class="ms-pstat ms-pstat-${s.tipo}"><strong>${s.num}</strong><span>${s.label}</span></div>`).join('')}
+              </div>
+              <div class="ms-scope-note">${pn.nota}</div>
+              <div class="bib-preview-actions" style="margin-top:14px;">
+                <a class="ms-btn-primary" href="https://www.classics.ox.ac.uk/christian-books-from-oxyrhynchus-project" target="_blank" rel="noopener">Página Oficial UKRI6263 ↗</a>
+                <a class="ms-btn-secondary" href="https://www.classics.ox.ac.uk/article/christian-books-from-oxyrhynchus" target="_blank" rel="noopener">Anúncio de Oxford ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (selectedBook.tipo === 'mar_morto_rolo') {
+        previewHtml = `
+          <div class="bib-preview-overlay" id="bib-preview-overlay">
+            <div class="bib-preview-card" role="dialog" aria-modal="true">
+              <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+              <div class="bib-preview-grid">
+                <div class="bib-mini-cover" style="--book-color: ${selectedBook.cor}">
+                  <img src="./assets/icons/icon-192.png" alt="Trama" />
+                  <small>QUMRAN · ${selectedBook.caverna.toUpperCase()}</small>
+                  <strong>${selectedBook.codigo}</strong>
+                  <span>${selectedBook.ano}</span>
+                </div>
+                <div class="bib-preview-info">
+                  <div class="ms-pill ms-pill-amber">${selectedBook.categoria}</div>
+                  <h3>${selectedBook.titulo}</h3>
+                  <div class="bib-preview-meta"><strong>${selectedBook.origem}</strong> · Datação: ${selectedBook.ano}</div>
+                  <p>${selectedBook.resumo}</p>
+                  <div class="bib-preview-actions">
+                    <a class="ms-btn-primary" href="${selectedBook.urlOficial}" target="_blank" rel="noopener">Abrir rolo oficial (${selectedBook.fonteOficial}) ↗</a>
+                    ${selectedBook.urlSecundaria ? `<a class="ms-btn-secondary" href="${selectedBook.urlSecundaria}" target="_blank" rel="noopener">${selectedBook.fonteSecundaria} ↗</a>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (selectedBook.tipo === 'atlas_documentos') {
+        previewHtml = `
+          <div class="bib-preview-overlay" id="bib-preview-overlay">
+            <div class="bib-preview-card" role="dialog" aria-modal="true">
+              <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+              <div class="bib-preview-grid">
+                <div class="bib-mini-cover" style="--book-color: ${selectedBook.cor}">
+                  <img src="./assets/icons/icon-192.png" alt="Trama" />
+                  <small>ACERVO VISUAL</small>
+                  <strong>Atlas &amp; Documentos</strong>
+                  <span>HD Interativo</span>
+                </div>
+                <div class="bib-preview-info">
+                  <div class="ms-pill ms-pill-amber">Mesa de Documentos HD</div>
+                  <h3>${selectedBook.titulo}</h3>
+                  <div class="bib-preview-meta">Zoom interativo + índice histórico</div>
+                  <p>${selectedBook.resumo}</p>
+                  <div class="bib-preview-actions">
+                    <button type="button" class="ms-btn-primary" data-bib-atlas="1">🗺️ Abrir Mesa de Documentos HD</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        previewHtml = `
+          <div class="bib-preview-overlay" id="bib-preview-overlay">
+            <div class="bib-preview-card" role="dialog" aria-modal="true">
+              <button type="button" class="bib-preview-close" id="bib-preview-close" aria-label="Fechar">✕</button>
+              <div class="bib-preview-grid">
+                <div class="bib-mini-cover" style="--book-color: ${selectedBook.cor}">
+                  <img src="./assets/icons/icon-192.png" alt="Trama" />
+                  <small>BIBLIOTECA TRAMA</small>
+                  <strong>${selectedBook.tituloLombada}</strong>
+                  <span>${selectedBook.ano}</span>
+                </div>
+                <div class="bib-preview-info">
+                  <div class="ms-pill ms-pill-amber">Domínio Público · ${(selectedBook.paginas || []).length} páginas</div>
+                  <h3>${selectedBook.titulo}</h3>
+                  <div class="bib-preview-meta"><strong>${selectedBook.autor}</strong> · ${selectedBook.ano} · ${selectedBook.origem}</div>
+                  <p>${selectedBook.resumo}</p>
+                  <div class="bib-preview-actions">
+                    <button type="button" class="ms-btn-primary" data-bib-read="${selectedBook.id}">📖 Abrir e Folhear Livro</button>
+                    <button type="button" class="ms-btn-secondary" data-bib-pdf="${selectedBook.id}">⬇ Baixar / Salvar PDF</button>
+                    <a class="ms-btn-secondary" href="${selectedBook.fonteUrl}" target="_blank" rel="noopener">Fonte Original ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
 
     container.innerHTML = `
       <div class="bib-wrap">
@@ -2798,7 +2968,7 @@
               <button type="button" class="ms-filter-btn ${bibState.viewMode === 'estante' ? 'active' : ''}" data-bib-mode="estante">🪵 Estante de Livros</button>
               <button type="button" class="ms-filter-btn ${bibState.viewMode === 'lista' ? 'active' : ''}" data-bib-mode="lista">📑 Lista Detalhada</button>
             </div>
-            <input type="search" id="bib-search-input" class="ms-search" placeholder="Buscar Clemente, Didaquê, Josefo, Plínio..." value="${bibState.search.replace(/"/g, '&quot;')}" />
+            <input type="search" id="bib-search-input" class="ms-search" placeholder="Buscar Clemente, São João, Isaías, Qumran, P.Oxy. 208..." value="${bibState.search.replace(/"/g, '&quot;')}" />
           </div>
         </div>
 
@@ -2853,6 +3023,13 @@
       btn.addEventListener('click', () => {
         const b = livros.find((x) => x.id === btn.dataset.bibPdf);
         if (b) exportBookPdf(b);
+      });
+    });
+
+    container.querySelectorAll('[data-bib-atlas]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        bibState.selectedBookId = null;
+        switchView('mapas');
       });
     });
 
